@@ -1,0 +1,372 @@
+/* PriceVeil Pro — Upgrade landing page. Self-contained: no imagery, no
+   external requests; the hero mockup is pure CSS. */
+
+.qg-up {
+	max-width: 1020px;
+}
+
+.qg-up-h2 {
+	margin: 1.8em 0 0.8em;
+	font-size: 1.5em;
+}
+
+/* ---------- hero ---------- */
+
+.qg-up-hero {
+	display: grid;
+	grid-template-columns: 1.25fr 1fr;
+	gap: 24px;
+	align-items: center;
+	margin: 1.5em 0;
+	padding: 2.6em 2.4em;
+	border-radius: 12px;
+	background:
+		radial-gradient(1100px 420px at 110% -30%, rgba(255, 185, 0, 0.25), transparent 60%),
+		linear-gradient(135deg, #2a1d55 0%, #5a3bd0 55%, #7b56ee 100%);
+	color: #fff;
+	overflow: hidden;
+}
+
+.qg-up-badge {
+	display: inline-block;
+	padding: 0.25em 0.9em;
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	border-radius: 999px;
+	font-size: 0.8em;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	margin-bottom: 0.9em;
+}
+
+.qg-up-hero h1 {
+	color: #fff;
+	font-size: 2.1em;
+	line-height: 1.2;
+	margin: 0 0 0.4em;
+}
+
+.qg-up-hero p {
+	font-size: 1.08em;
+	max-width: 46ch;
+	opacity: 0.92;
+	margin: 0 0 1.2em;
+}
+
+.qg-up-hero-actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.qg-up-hero-note {
+	opacity: 0.85;
+	font-size: 0.95em;
+}
+
+.qg-up-cta,
+.qg-up-cta:visited {
+	display: inline-block;
+	padding: 0.75em 1.9em;
+	border-radius: 7px;
+	background: #ffb900;
+	color: #1d1030;
+	font-weight: 700;
+	font-size: 1.05em;
+	text-decoration: none;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+	transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.qg-up-cta:hover,
+.qg-up-cta:focus {
+	background: #ffcb3d;
+	color: #1d1030;
+	transform: translateY(-2px);
+}
+
+/* ---------- hero mockup (pure CSS) ---------- */
+
+.qg-up-mock {
+	position: relative;
+	min-height: 240px;
+}
+
+.qg-up-mock-card {
+	background: #fff;
+	color: #1d2327;
+	border-radius: 10px;
+	padding: 1.1em 1.2em 1.2em;
+	box-shadow: 0 18px 40px rgba(10, 4, 40, 0.45);
+	max-width: 330px;
+	margin-left: auto;
+	animation: qg-up-float 5s ease-in-out infinite;
+}
+
+.qg-up-mock-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 0.8em;
+}
+
+.qg-up-mock-title {
+	font-weight: 700;
+}
+
+.qg-up-mock-pill {
+	background: #f0ecfc;
+	color: #5a3bd0;
+	border-radius: 999px;
+	padding: 0.15em 0.7em;
+	font-size: 0.78em;
+	font-weight: 600;
+}
+
+.qg-up-mock-row {
+	display: flex;
+	justify-content: space-between;
+	padding: 0.42em 0;
+	border-bottom: 1px dashed #e5e2f2;
+	font-size: 0.92em;
+}
+
+.qg-up-mock-total {
+	border-bottom: 0;
+	font-weight: 700;
+	font-size: 1em;
+}
+
+.qg-up-mock-btn {
+	margin-top: 0.8em;
+	background: linear-gradient(135deg, #5a3bd0, #7b56ee);
+	color: #fff;
+	text-align: center;
+	border-radius: 7px;
+	padding: 0.6em;
+	font-weight: 700;
+}
+
+.qg-up-mock-toast {
+	position: absolute;
+	right: 12px;
+	bottom: -14px;
+	background: #00753e;
+	color: #fff;
+	border-radius: 999px;
+	padding: 0.45em 1.1em;
+	font-weight: 700;
+	font-size: 0.88em;
+	box-shadow: 0 8px 20px rgba(0, 40, 20, 0.35);
+	animation: qg-up-pop 5s ease-in-out infinite;
+}
+
+@keyframes qg-up-float {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-8px); }
+}
+
+@keyframes qg-up-pop {
+	0%, 55% { opacity: 0; transform: translateY(8px); }
+	70%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- feature cards ---------- */
+
+.qg-up-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+	margin: 1.5em 0;
+}
+
+.qg-up-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	padding: 1.25em 1.35em;
+	transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.qg-up-card:hover {
+	box-shadow: 0 8px 24px rgba(40, 20, 90, 0.12);
+	transform: translateY(-2px);
+}
+
+.qg-up-icon {
+	width: 30px;
+	height: 30px;
+	color: #5a3bd0;
+	margin-bottom: 0.4em;
+}
+
+.qg-up-card h3 {
+	margin: 0 0 0.4em;
+}
+
+.qg-up-card p {
+	margin: 0;
+	color: #50575e;
+}
+
+/* ---------- comparison table ---------- */
+
+.qg-up-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	overflow: hidden;
+	margin: 1.5em 0;
+}
+
+.qg-up-table th,
+.qg-up-table td {
+	padding: 0.7em 1.1em;
+	border-bottom: 1px solid #eee;
+	text-align: left;
+}
+
+.qg-up-table th:nth-child(2),
+.qg-up-table th:nth-child(3),
+.qg-up-table td:nth-child(2),
+.qg-up-table td:nth-child(3) {
+	text-align: center;
+	width: 90px;
+}
+
+.qg-up-table thead th {
+	background: #2a1d55;
+	color: #fff;
+}
+
+.qg-up-yes {
+	color: #00753e;
+	font-weight: 700;
+}
+
+.qg-up-no {
+	color: #b5b5b5;
+}
+
+/* ---------- pricing ---------- */
+
+.qg-up-plans {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 18px;
+	max-width: 640px;
+}
+
+.qg-up-plan {
+	position: relative;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+	padding: 1.6em 1.6em 1.4em;
+	text-align: center;
+}
+
+.qg-up-plan--hot {
+	border: 2px solid #5a3bd0;
+	box-shadow: 0 10px 30px rgba(60, 30, 140, 0.15);
+}
+
+.qg-up-plan-flag {
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: #5a3bd0;
+	color: #fff;
+	border-radius: 999px;
+	padding: 0.2em 1em;
+	font-size: 0.78em;
+	font-weight: 700;
+}
+
+.qg-up-plan h3 {
+	margin: 0 0 0.2em;
+}
+
+.qg-up-price {
+	font-size: 2.2em;
+	font-weight: 800;
+	margin: 0.1em 0 0.4em;
+	color: #2a1d55;
+}
+
+.qg-up-price small {
+	font-size: 0.4em;
+	font-weight: 600;
+	color: #646970;
+}
+
+.qg-up-plan-list {
+	list-style: none;
+	margin: 0 0 1.2em;
+	padding: 0;
+	color: #50575e;
+}
+
+.qg-up-plan-list li {
+	padding: 0.25em 0;
+}
+
+.qg-up-guarantee {
+	margin: 1.2em 0 0;
+	color: #646970;
+	max-width: 640px;
+}
+
+/* ---------- purchase FAQ ---------- */
+
+.qg-up-faq {
+	max-width: 760px;
+}
+
+/* ---------- closing band ---------- */
+
+.qg-up-band {
+	margin: 2.2em 0;
+	padding: 2em 2.2em;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #1d1030 0%, #2a1d55 100%);
+	color: #fff;
+	text-align: center;
+}
+
+.qg-up-band p {
+	font-size: 1.15em;
+	margin: 0 0 1em;
+}
+
+/* ---------- responsive + motion ---------- */
+
+@media (max-width: 900px) {
+	.qg-up-hero {
+		grid-template-columns: 1fr;
+	}
+
+	.qg-up-mock-card {
+		margin: 0 auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qg-up-cta,
+	.qg-up-card {
+		transition: none;
+	}
+
+	.qg-up-mock-card,
+	.qg-up-mock-toast {
+		animation: none;
+	}
+
+	.qg-up-mock-toast {
+		opacity: 1;
+	}
+}

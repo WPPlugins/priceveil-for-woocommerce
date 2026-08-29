@@ -1,0 +1,535 @@
+<?php
+/**
+ * Front-end quote request flow: the form on the product page (auto-injected +
+ * shortcode), and the secured AJAX submit that turns it into a quote order.
+ *
+ * Abuse controls on the public endpoint: nonce, honeypot (silent drop), and a
+ * per-IP rate limit — a public form without them is a spam funnel.
+ *
+ * @package ErenLabs\PriceVeil
+ */
+
+namespace ErenLabs\PriceVeil\Quote;
+
+use ErenLabs\PriceVeil\Support\Gate;
+use ErenLabs\PriceVeil\Support\Mailer;
+use ErenLabs\PriceVeil\Vendor\Hakki\WooCore\Core;
+
+defined( 'ABSPATH' ) || exit;
+
+final class RequestForm {
+
+	/** @var Core */
+	private $core;
+
+	/** @var Gate */
+	private $gate;
+
+	public function __construct( Core $core, Gate $gate ) {
+		$this->core = $core;
+		$this->gate = $gate;
+
+		add_action( 'woocommerce_single_product_summary', array( $this, 'render_product_form' ), 35 );
+		add_shortcode( 'priceveil_form', array( $this, 'shortcode' ) );
+
+		$action = $this->core->id( 'submit_quote' );
+		add_action( 'wp_ajax_' . $action, array( $this, 'ajax_submit' ) );
+		add_action( 'wp_ajax_nopriv_' . $action, array( $this, 'ajax_submit' ) );
+
+		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ) );
+		add_action( 'init', array( $this, 'register_block' ) );
+	}
+
+	/**
+	 * Gutenberg block (third placement layer besides the hook and shortcode):
+	 * server-rendered through the same shortcode pipeline.
+	 */
+	public function register_block(): void {
+		if ( ! function_exists( 'register_block_type' ) ) {
+			return;
+		}
+		$handle = $this->core->slug() . '-block';
+		wp_register_script(
+			$handle,
+			plugin_dir_url( $this->core->file() ) . 'assets/block.js',
+			array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-i18n' ),
+			$this->core->version(),
+			true
+		);
+		register_block_type(
+			'priceveil/request-form',
+			array(
+				'api_version'     => 2,
+				'title'           => __( 'PriceVeil Quote Form', 'priceveil-for-woocommerce' ),
+				'editor_script'   => $handle,
+				'attributes'      => array(
+					'productId' => array(
+						'type'    => 'number',
+						'default' => 0,
+					),
+				),
+				'render_callback' => array( $this, 'render_block' ),
+			)
+		);
+	}
+
+	/**
+	 * @param array $attributes Block attributes.
+	 */
+	public function render_block( $attributes ): string {
+		return $this->shortcode( array( 'product_id' => absint( $attributes['productId'] ?? 0 ) ) );
+	}
+
+	/**
+	 * Front assets only where the form can appear (product pages / shortcode posts).
+	 */
+	public function assets(): void {
+		if ( ! $this->should_render() ) {
+			return;
+		}
+		$post = get_post();
+		if ( is_product() || ( $post instanceof \WP_Post && has_shortcode( (string) $post->post_content, 'priceveil_form' ) ) ) {
+			$assets = $this->core->assets();
+			$assets->style( 'front', 'assets/front.css' );
+			$assets->script( 'front', 'assets/front.js' );
+		}
+	}
+
+	/**
+	 * Whether the quote form is available to the current visitor at all.
+	 */
+	private function should_render(): bool {
+		return $this->gate->front_active() && $this->gate->quote_button_enabled();
+	}
+
+	/**
+	 * Auto-inject the form on the single product page (below the summary, where
+	 * the add-to-cart block used to be while catalog mode is on).
+	 */
+	public function render_product_form(): void {
+		if ( ! $this->should_render() ) {
+			return;
+		}
+		$product = wc_get_product( get_the_ID() );
+		if ( ! $product ) {
+			return;
+		}
+		echo wp_kses( $this->form_html( $product->get_id() ), $this->allowed_form_tags() );
+	}
+
+	/**
+	 * `[priceveil_form product_id="123"]` — for landing pages and custom layouts.
+	 *
+	 * @param array|string $atts Shortcode attributes.
+	 * @return string
+	 */
+	public function shortcode( $atts ): string {
+		if ( ! $this->should_render() ) {
+			return '';
+		}
+		$atts       = shortcode_atts( array( 'product_id' => 0 ), (array) $atts, 'priceveil_form' );
+		$product_id = absint( $atts['product_id'] );
+		if ( ! $product_id && is_product() ) {
+			$product_id = (int) get_the_ID();
+		}
+		if ( ! $product_id || ! wc_get_product( $product_id ) ) {
+			return '';
+		}
+		return wp_kses( $this->form_html( $product_id ), $this->allowed_form_tags() );
+	}
+
+	/**
+	 * The form markup. Values are escaped here; the callers run the result
+	 * through wp_kses with the matching allow-list as a second belt.
+	 *
+	 * @param int $product_id Product being quoted.
+	 */
+	private function form_html( int $product_id ): string {
+		$user    = wp_get_current_user();
+		$name    = $user->exists() ? trim( $user->first_name . ' ' . $user->last_name ) : '';
+		$email   = $user->exists() ? $user->user_email : '';
+		$pid     = esc_attr( (string) $product_id );
+		$product = wc_get_product( $product_id );
+		$pname   = $product ? $product->get_name() : '';
+		$title   = $this->gate->quote_button_label();
+
+		$fields  = '<p class="qg-field"><label for="qg-name-' . $pid . '">' . esc_html__( 'Your name', 'priceveil-for-woocommerce' ) . '</label>';
+		$fields .= '<input type="text" id="qg-name-' . $pid . '" name="qg_name" value="' . esc_attr( $name ) . '" required maxlength="200" autocomplete="name"></p>';
+		$fields .= '<p class="qg-field"><label for="qg-email-' . $pid . '">' . esc_html__( 'Email address', 'priceveil-for-woocommerce' ) . '</label>';
+		$fields .= '<input type="email" id="qg-email-' . $pid . '" name="qg_email" value="' . esc_attr( $email ) . '" required maxlength="200" autocomplete="email"></p>';
+		$fields .= '<p class="qg-field qg-field--qty"><label for="qg-qty-' . $pid . '">' . esc_html__( 'Quantity', 'priceveil-for-woocommerce' ) . '</label>';
+		$fields .= '<input type="number" id="qg-qty-' . $pid . '" name="qg_quantity" value="1" min="1" max="9999" step="1"></p>';
+
+		/**
+		 * Extra form fields appended after the built-in ones (before the
+		 * full-width message). Filters receive pre-escaped markup and must return
+		 * pre-escaped markup (the result still passes the wp_kses allow-list).
+		 *
+		 * @param string $extra      Additional fields markup.
+		 * @param int    $product_id Product being quoted.
+		 */
+		$fields .= (string) apply_filters( $this->core->id( 'quote_form_fields' ), '', $product_id );
+
+		$fields .= '<p class="qg-field qg-field--full"><label for="qg-message-' . $pid . '">' . esc_html__( 'Message (optional)', 'priceveil-for-woocommerce' ) . '</label>';
+		$fields .= '<textarea id="qg-message-' . $pid . '" name="qg_message" rows="4" maxlength="2000"></textarea></p>';
+
+		// Honeypot: hidden from humans by CSS + aria-hidden; bots fill it in.
+		$honeypot = '<p class="qg-hp" aria-hidden="true"><label>' . esc_html__( 'Leave this field empty', 'priceveil-for-woocommerce' ) . '<input type="text" name="qg_hp" value="" tabindex="-1" autocomplete="off"></label></p>';
+
+		return '<div class="qg-quote-wrap">'
+			. '<button type="button" class="button qg-quote-button qg-quote-toggle" aria-haspopup="dialog" aria-expanded="false">' . esc_html( $title ) . '</button>'
+			. '<div class="qg-modal" hidden>'
+			. '<div class="qg-modal__backdrop" data-qg-close></div>'
+			. '<div class="qg-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="qg-modal-title-' . $pid . '">'
+			. '<button type="button" class="qg-modal__close" data-qg-close aria-label="' . esc_attr__( 'Close', 'priceveil-for-woocommerce' ) . '">&times;</button>'
+			. '<h2 class="qg-modal__title" id="qg-modal-title-' . $pid . '">' . esc_html( $title ) . '</h2>'
+			. ( '' !== $pname ? '<p class="qg-modal__sub">' . esc_html( $pname ) . '</p>' : '' )
+			. '<form class="qg-quote-form" method="post" action="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '">'
+			. '<input type="hidden" name="action" value="' . esc_attr( $this->core->id( 'submit_quote' ) ) . '">'
+			. '<input type="hidden" name="qg_nonce" value="' . esc_attr( wp_create_nonce( $this->core->nonce_action( 'quote' ) ) ) . '">'
+			. '<input type="hidden" name="qg_product_id" value="' . $pid . '">'
+			. '<div class="qg-fieldgrid">' . $fields . '</div>'
+			. $honeypot
+			. '<p class="qg-actions"><button type="submit" class="button alt qg-quote-submit">' . esc_html__( 'Send request', 'priceveil-for-woocommerce' ) . '</button></p>'
+			. '<p class="qg-feedback" role="status" aria-live="polite"></p>'
+			. '</form></div></div></div>';
+	}
+
+	/**
+	 * wp_kses allow-list matching form_html()'s markup exactly.
+	 *
+	 * @return array<string,array<string,bool>>
+	 */
+	private function allowed_form_tags(): array {
+		$input = array(
+			'type'         => true,
+			'id'           => true,
+			'name'         => true,
+			'value'        => true,
+			'required'     => true,
+			'maxlength'    => true,
+			'min'          => true,
+			'max'          => true,
+			'step'         => true,
+			'autocomplete' => true,
+			'tabindex'     => true,
+			'pattern'      => true,
+			'inputmode'    => true,
+		);
+		return array(
+			'div'      => array(
+				'class'           => true,
+				'id'              => true,
+				'hidden'          => true,
+				'role'            => true,
+				'aria-modal'      => true,
+				'aria-labelledby' => true,
+				'data-qg-close'   => true,
+			),
+			'form'     => array(
+				'class'  => true,
+				'method' => true,
+				'action' => true,
+				'hidden' => true,
+			),
+			'h2'       => array(
+				'class' => true,
+				'id'    => true,
+			),
+			'p'        => array(
+				'class'       => true,
+				'role'        => true,
+				'aria-live'   => true,
+				'aria-hidden' => true,
+			),
+			'label'    => array( 'for' => true ),
+			'input'    => $input,
+			'textarea' => array(
+				'id'        => true,
+				'name'      => true,
+				'rows'      => true,
+				'maxlength' => true,
+				'required'  => true,
+			),
+			'button'   => array(
+				'type'          => true,
+				'class'         => true,
+				'aria-expanded' => true,
+				'aria-haspopup' => true,
+				'aria-label'    => true,
+				'data-qg-close' => true,
+			),
+		);
+	}
+
+	/**
+	 * Public AJAX endpoint: nonce -> honeypot -> rate limit -> validate -> create.
+	 */
+	public function ajax_submit(): void {
+		if ( ! $this->should_render() ) {
+			wp_send_json_error( array( 'message' => __( 'Quote requests are currently disabled.', 'priceveil-for-woocommerce' ) ), 403 );
+		}
+
+		if ( false === check_ajax_referer( $this->core->nonce_action( 'quote' ), 'qg_nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed — please reload the page and try again.', 'priceveil-for-woocommerce' ) ), 403 );
+		}
+
+		// Honeypot: filled means bot. Report success so the bot learns nothing.
+		if ( '' !== $this->post_field( 'qg_hp' ) ) {
+			wp_send_json_success( array( 'message' => $this->success_message() ) );
+		}
+
+		if ( ! $this->within_rate_limit() ) {
+			wp_send_json_error( array( 'message' => __( 'Too many requests — please try again in a few minutes.', 'priceveil-for-woocommerce' ) ), 429 );
+		}
+
+		$result = $this->process(
+			array(
+				'product_id' => absint( $this->post_field( 'qg_product_id' ) ),
+				'quantity'   => absint( $this->post_field( 'qg_quantity' ) ),
+				'name'       => $this->post_field( 'qg_name' ),
+				'email'      => $this->post_field( 'qg_email' ),
+				'message'    => $this->post_field( 'qg_message', true ),
+			)
+		);
+
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
+		}
+
+		wp_send_json_success( array( 'message' => $this->success_message() ) );
+	}
+
+	/**
+	 * Validate + create the quote order + notify the merchant. Kept separate from
+	 * the JSON envelope so the live smoke suite can exercise it directly.
+	 *
+	 * @param array $data Raw (unsanitized values are sanitized in QuoteOrder).
+	 * @return array|\WP_Error
+	 */
+	public function process( array $data ) {
+		$name  = sanitize_text_field( (string) ( $data['name'] ?? '' ) );
+		$email = sanitize_email( (string) ( $data['email'] ?? '' ) );
+
+		if ( '' === $name ) {
+			return new \WP_Error( 'qg_name_required', __( 'Please enter your name.', 'priceveil-for-woocommerce' ) );
+		}
+		if ( ! is_email( $email ) ) {
+			return new \WP_Error( 'qg_email_invalid', __( 'Please enter a valid email address.', 'priceveil-for-woocommerce' ) );
+		}
+
+		/**
+		 * Extra validation before the order is created (extra form fields hook
+		 * here). Return a WP_Error to reject the request.
+		 *
+		 * @param \WP_Error|null $error Null to proceed.
+		 * @param array          $data  The raw request data.
+		 */
+		$error = apply_filters( $this->core->id( 'quote_validate' ), null, $data );
+		if ( is_wp_error( $error ) ) {
+			return $error;
+		}
+
+		/**
+		 * The item rows this request quotes. A multi-product quote list can
+		 * replace the single product the form was rendered for.
+		 *
+		 * @param array $items Rows of {product_id, quantity}.
+		 * @param array $data  The raw request data.
+		 */
+		$items = (array) apply_filters(
+			$this->core->id( 'quote_request_items' ),
+			array(
+				array(
+					'product_id' => absint( $data['product_id'] ?? 0 ),
+					'quantity'   => absint( $data['quantity'] ?? 1 ),
+				),
+			),
+			$data
+		);
+
+		$result = QuoteOrder::create_quote(
+			array(
+				'items'   => $items,
+				'name'    => $name,
+				'email'   => $email,
+				'message' => sanitize_textarea_field( (string) ( $data['message'] ?? '' ) ),
+			)
+		);
+
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		/**
+		 * Fires after a quote request order was created from the public form.
+		 * (Extra form fields hook here to persist their sanitized values.)
+		 *
+		 * @param int   $order_id The created order.
+		 * @param array $data     The raw request data.
+		 */
+		do_action( $this->core->id( 'quote_created' ), (int) $result['order_id'], $data );
+
+		$this->notify_merchant( (int) $result['order_id'], $name, $email );
+		$this->confirm_customer( (int) $result['order_id'], $name, $email );
+
+		return $result;
+	}
+
+	/**
+	 * Confirmation email to the customer with their quote-tracking link (the
+	 * order-received URL — secured by the WooCommerce order key, so it works
+	 * for guests and shows the request without prices until a quote is sent).
+	 *
+	 * @param int    $order_id Created quote order.
+	 * @param string $name     Customer name.
+	 * @param string $email    Customer email.
+	 */
+	private function confirm_customer( int $order_id, string $name, string $email ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order || ! is_email( $email ) ) {
+			return;
+		}
+		// Already answered (e.g. auto-quoted the moment it arrived): the priced
+		// quote email supersedes the plain confirmation — don't send both.
+		if ( ! $order->has_status( QuoteOrder::STATUS ) ) {
+			return;
+		}
+
+		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+
+		$rows = array();
+		foreach ( $order->get_items() as $item ) {
+			$rows[] = array( esc_html( $item->get_name() ), esc_html( '× ' . $item->get_quantity() ) );
+		}
+
+		$subject = sprintf(
+			/* translators: 1: site name, 2: order number */
+			__( '[%1$s] We received your quote request #%2$s', 'priceveil-for-woocommerce' ),
+			$site,
+			$order->get_order_number()
+		);
+
+		/* translators: %s: customer name */
+		$body  = '<p>' . esc_html( sprintf( __( 'Hi %s,', 'priceveil-for-woocommerce' ), $name ) ) . '</p>';
+		$body .= '<p>' . esc_html__( 'Thank you — your quote request has been received. We will get back to you with prices shortly.', 'priceveil-for-woocommerce' ) . '</p>';
+		$body .= Mailer::table( $rows, __( 'Requested products', 'priceveil-for-woocommerce' ) );
+		$body .= Mailer::button( $order->get_checkout_order_received_url(), __( 'Follow your request', 'priceveil-for-woocommerce' ) );
+		$body .= '<p>' . esc_html( $order->get_checkout_order_received_url() ) . '</p>';
+
+		Mailer::send(
+			$email,
+			$subject,
+			__( 'We received your request', 'priceveil-for-woocommerce' ),
+			$body
+		);
+	}
+
+	/**
+	 * Plain-text notification to the shop owner. Reply-To is the customer, so
+	 * answering the quote is one click.
+	 *
+	 * @param int    $order_id Created quote order.
+	 * @param string $name     Customer name.
+	 * @param string $email    Customer email.
+	 */
+	private function notify_merchant( int $order_id, string $name, string $email ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order ) {
+			return;
+		}
+
+		$rows = array();
+		foreach ( $order->get_items() as $item ) {
+			$rows[] = array( esc_html( $item->get_name() ), esc_html( '× ' . $item->get_quantity() ) );
+		}
+
+		$subject = sprintf(
+			/* translators: 1: site name, 2: order number */
+			__( '[%1$s] New quote request #%2$s', 'priceveil-for-woocommerce' ),
+			wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			$order->get_order_number()
+		);
+
+		$body  = '<p>' . esc_html__( 'A new quote request has arrived.', 'priceveil-for-woocommerce' ) . '</p>';
+		$body .= Mailer::table( $rows, __( 'Products', 'priceveil-for-woocommerce' ) );
+		/* translators: %s: customer name */
+		$body .= '<p>' . esc_html( sprintf( __( 'Name: %s', 'priceveil-for-woocommerce' ), $name ) ) . '<br>';
+		/* translators: %s: customer email */
+		$body .= esc_html( sprintf( __( 'Email: %s', 'priceveil-for-woocommerce' ), $email ) ) . '</p>';
+		$note  = (string) $order->get_customer_note();
+		if ( '' !== $note ) {
+			/* translators: %s: customer message */
+			$body .= '<p>' . nl2br( esc_html( sprintf( __( 'Message: %s', 'priceveil-for-woocommerce' ), $note ) ) ) . '</p>';
+		}
+		/**
+		 * Extra lines for the merchant notification (extra form fields hook here).
+		 *
+		 * @param string    $extra Additional plain-text lines.
+		 * @param \WC_Order $order The quote order.
+		 */
+		$extra = (string) apply_filters( $this->core->id( 'quote_email_body_extra' ), '', $order );
+		if ( '' !== $extra ) {
+			$body .= '<p>' . nl2br( esc_html( $extra ) ) . '</p>';
+		}
+		$body .= Mailer::button( $order->get_edit_order_url(), __( 'Review & send a quote', 'priceveil-for-woocommerce' ) );
+
+		Mailer::send(
+			$this->gate->notify_email(),
+			$subject,
+			__( 'New quote request', 'priceveil-for-woocommerce' ),
+			$body,
+			array( 'Reply-To: ' . $name . ' <' . $email . '>' )
+		);
+	}
+
+	/**
+	 * Sliding per-IP window: max N submissions per period (filterable).
+	 */
+	private function within_rate_limit(): bool {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		if ( '' === $ip ) {
+			return true;
+		}
+		$key   = $this->core->id( 'rl_' . md5( $ip ) );
+		$count = (int) get_transient( $key );
+
+		/**
+		 * Max quote submissions per IP per window (default 5 per 10 minutes).
+		 *
+		 * @param int $limit Submission cap.
+		 */
+		$limit = (int) apply_filters( $this->core->id( 'rate_limit' ), 5 );
+		if ( $count >= $limit ) {
+			return false;
+		}
+		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
+		return true;
+	}
+
+	/**
+	 * Sanitized POST field (nonce is verified before any of these are read).
+	 *
+	 * @param string $key       POST key.
+	 * @param bool   $multiline Preserve newlines (textarea).
+	 */
+	private function post_field( string $key, bool $multiline = false ): string {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in ajax_submit() before any field is read.
+		if ( ! isset( $_POST[ $key ] ) ) {
+			return '';
+		}
+		// Sanitize inline (at the point of access) so the value is never handled raw.
+		$value = $multiline
+			? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) )
+			: sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		return $value;
+	}
+
+	private function success_message(): string {
+		return (string) apply_filters(
+			$this->core->id( 'quote_success_message' ),
+			__( 'Thank you! Your quote request has been sent — we will get back to you shortly.', 'priceveil-for-woocommerce' )
+		);
+	}
+}

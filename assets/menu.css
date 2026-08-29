@@ -1,0 +1,11 @@
+/* PriceVeil: make the Upgrade menu entry stand out on the dark sidebar. */
+
+#adminmenu a[href*="priceveil-for-woocommerce-upgrade"] {
+	color: #ffb900 !important;
+	font-weight: 700;
+}
+
+#adminmenu a[href*="priceveil-for-woocommerce-upgrade"]:hover,
+#adminmenu a[href*="priceveil-for-woocommerce-upgrade"]:focus {
+	color: #ffcb3d !important;
+}

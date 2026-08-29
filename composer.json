@@ -1,0 +1,20 @@
+{
+    "name": "erenlabs/priceveil-for-woocommerce",
+    "description": "PriceVeil for WooCommerce — leak-tested price hiding, catalog mode and request-a-quote. Hides prices across the storefront, Store API, structured data, feeds and more.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "files": [
+            "vendor-prefixed/autoload.php"
+        ],
+        "psr-4": {
+            "ErenLabs\\PriceVeil\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": false
+    }
+}
