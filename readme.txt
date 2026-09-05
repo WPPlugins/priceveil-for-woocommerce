@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,9 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 5. Honest coverage reporting — every surface the plugin protects automatically, and the few you should check yourself.
 
 == Changelog ==
+
+= 1.0.4 =
+* Fixed: Pro group pricing reached the WooCommerce order editor — a shop manager in a customer group was adding lines to a customer's order at their own discount; the order editor now prices at list, like the till.
 
 = 1.0.3 =
 * Now installs on PHP 7.4 and 8.0 (was 8.1 or later); verified with PHPCompatibilityWP.
