@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name:       PriceVeil – Hide Prices & Request a Quote for WooCommerce
- * Plugin URI:        https://erenlabs.net/
+ * Plugin URI:        https://erenlabs.net/plugins/priceveil/
  * Description:       Leak-tested price hiding for WooCommerce: hides prices across the storefront, Store API, structured data and more, and lets customers request a quote instead of buying.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.4
- * Requires PHP:      8.1
+ * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * Author:            Eren Labs
  * Author URI:        https://erenlabs.net
@@ -22,11 +22,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRICEVEIL_VERSION', '1.0.2' );
-define( 'PRICEVEIL_FILE', __FILE__ );
-define( 'PRICEVEIL_DIR', plugin_dir_path( __FILE__ ) );
-define( 'PRICEVEIL_URL', plugin_dir_url( __FILE__ ) );
-define( 'PRICEVEIL_BASENAME', plugin_basename( __FILE__ ) );
+// defined()/function_exists() guards throughout this file: the free and Pro builds
+// are separate installable artifacts of the SAME plugin. While Freemius switches a
+// site from free to Pro, both can briefly be installed together; the guards keep
+// that window free of redeclaration fatals and "already defined" notices so the
+// plugins_loaded yield (Core::should_boot) can run.
+if ( ! defined( 'PRICEVEIL_VERSION' ) ) {
+	define( 'PRICEVEIL_VERSION', '1.0.3' );
+	define( 'PRICEVEIL_FILE', __FILE__ );
+	define( 'PRICEVEIL_DIR', plugin_dir_path( __FILE__ ) );
+	define( 'PRICEVEIL_URL', plugin_dir_url( __FILE__ ) );
+	define( 'PRICEVEIL_BASENAME', plugin_basename( __FILE__ ) );
+}
 
 
 
@@ -137,7 +144,16 @@ endif;
 if ( ! function_exists( 'priceveil_effective_locale' ) ) :
 	function priceveil_effective_locale() {
 		$pref = priceveil_user_locale_pref();
-		return ( 'auto' !== $pref ) ? $pref : priceveil_match_locale( get_locale() );
+		// determine_locale(), not get_locale(): WordPress's OWN per-user profile
+		// language is what actually renders wp-admin, and get_locale() cannot see it.
+		// Reading the site language left an admin whose profile is Arabic reading
+		// Arabic strings -- the just-in-time loader resolves them under
+		// determine_locale() -- inside a left-to-right layout, and told them the
+		// wrong language in the switcher. Measured: site en_US, profile ar,
+		// get_locale() en_US and determine_locale() ar. The sibling plugin fixed
+		// this in the same function.
+		$site = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+		return ( 'auto' !== $pref ) ? $pref : priceveil_match_locale( $site );
 	}
 endif;
 

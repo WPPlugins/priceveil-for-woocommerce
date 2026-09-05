@@ -118,5 +118,14 @@ final class Ui {
 		}
 
 		echo '</div>';
+
+		// WordPress relocates every other plugin's, the theme's and core's admin
+		// notices to just after this marker. Without it they land after the first
+		// <h1> instead -- which is INSIDE this branded header, where they were
+		// measured overlapping the plugin's own version line at 375px wide.
+		// Stocktake and Quick Variable Products already print it, with the same
+		// reason written next to it; this header never did. The notices stay
+		// visible, they simply sit below the header rather than on top of it.
+		echo '<hr class="wp-header-end">';
 	}
 }

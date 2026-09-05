@@ -727,6 +727,10 @@ msgstr ""
 msgid "Up to 5 sites"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:404
+msgid "Up to 20 sites"
+msgstr ""
+
 #: src/Admin/SettingsPage.php:364
 msgid "Best value"
 msgstr ""

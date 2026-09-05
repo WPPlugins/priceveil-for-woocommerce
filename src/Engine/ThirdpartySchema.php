@@ -28,11 +28,38 @@ final class ThirdpartySchema {
 	}
 
 	/**
+	 * Should these callbacks strip on THIS page?
+	 *
+	 * front_active() answers the global question; targeting can narrow hiding to
+	 * a few categories, and every price surface narrows itself with
+	 * Gate::hides_product(). WooCommerce's own structured data already does --
+	 * these third-party callbacks kept the old shape and asked only the global
+	 * one, so a product the shop sells normally rendered its real price on the
+	 * page while its schema carried no offers at all.
+	 *
+	 * The filters fire while a page is rendered, so the product in context is
+	 * the queried object. On anything that is not a single product -- a shop or
+	 * category archive -- the offers are still stripped, which is the same
+	 * fail-closed choice the other engines make when they cannot identify the
+	 * product.
+	 */
+	private function strips_here(): bool {
+		if ( ! $this->gate->front_active() ) {
+			return false;
+		}
+		$qg_id = (int) get_queried_object_id();
+		if ( $qg_id <= 0 || 'product' !== get_post_type( $qg_id ) ) {
+			return true;
+		}
+		return $this->gate->hides_product( $qg_id );
+	}
+
+	/**
 	 * @param array $entity Rank Math product entity.
 	 * @return array
 	 */
 	public function rankmath_strip( $entity ) {
-		if ( $this->gate->front_active() && is_array( $entity ) ) {
+		if ( $this->strips_here() && is_array( $entity ) ) {
 			unset( $entity['offers'], $entity['priceSpecification'] );
 		}
 		return $entity;
@@ -43,7 +70,7 @@ final class ThirdpartySchema {
 	 * @return array
 	 */
 	public function yoast_strip( $graph ) {
-		if ( ! $this->gate->front_active() || ! is_array( $graph ) ) {
+		if ( ! $this->strips_here() || ! is_array( $graph ) ) {
 			return $graph;
 		}
 		foreach ( $graph as $i => $piece ) {
@@ -77,7 +104,7 @@ final class ThirdpartySchema {
 	 * @return array
 	 */
 	public function saswp_strip( $schema ) {
-		if ( $this->gate->front_active() && is_array( $schema ) ) {
+		if ( $this->strips_here() && is_array( $schema ) ) {
 			unset( $schema['offers'], $schema['priceSpecification'] );
 		}
 		return $schema;

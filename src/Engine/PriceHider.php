@@ -36,8 +36,38 @@ final class PriceHider {
 
 		add_filter( 'woocommerce_available_variation', array( $this, 'hide_variation' ), 9999, 2 );
 
-		add_filter( 'woocommerce_structured_data_product_offer', array( $this, 'empty_offer' ), 9999 );
-		add_filter( 'woocommerce_structured_data_product', array( $this, 'strip_product_offers' ), 9999 );
+		// The classic Price Filter widget prints the catalogue's cheapest and
+		// dearest items -- the two most telling numbers about a price list this
+		// plugin is hiding item by item. Core suppresses the widget entirely when
+		// min and max come back equal (class-wc-widget-price-filter.php:115, and
+		// it returns BEFORE widget_start(), so nothing is left on the page), so
+		// flattening the range is the whole fix. The block "Filter by price" reads
+		// the Store API instead, and StoreApiHider already nulls price_range
+		// there.
+		add_filter( 'woocommerce_price_filter_widget_min_amount', array( $this, 'flatten_filter_range' ), 9999 );
+		add_filter( 'woocommerce_price_filter_widget_max_amount', array( $this, 'flatten_filter_range' ), 9999 );
+
+		add_filter( 'woocommerce_structured_data_product_offer', array( $this, 'empty_offer' ), 9999, 2 );
+		add_filter( 'woocommerce_structured_data_product', array( $this, 'strip_product_offers' ), 9999, 2 );
+	}
+
+	/**
+	 * Collapse the price-filter range so core drops the widget.
+	 *
+	 * This one cannot narrow per product the way the other engines do: the
+	 * filter is a catalogue-wide aggregate and the hook is handed no product.
+	 * Targeting a single category does not make it safe either -- core computes
+	 * the range across every product in the result set, hidden ones included, so
+	 * a narrowed rule can still have its extremes read straight off the slider.
+	 * The cost of collapsing it is a filter widget that a shop hiding prices has
+	 * little use for; the cost of leaving it is the top and bottom of the price
+	 * list.
+	 *
+	 * @param mixed $amount Range end computed by core.
+	 * @return mixed
+	 */
+	public function flatten_filter_range( $amount ) {
+		return $this->gate->front_active() ? 0 : $amount;
 	}
 
 	/**
@@ -90,18 +120,31 @@ final class PriceHider {
 	 * @param array $markup Offer node of the core JSON-LD.
 	 * @return array
 	 */
-	public function empty_offer( $markup ) {
-		return $this->gate->front_active() ? array() : $markup;
+	public function empty_offer( $markup, $product = null ) {
+		if ( ! $this->gate->front_active() ) {
+			return $markup;
+		}
+		// Same narrowing every other engine applies. Without it, targeting that
+		// hides ONE category stripped the offer node from the whole catalogue --
+		// including products whose price is rendering normally on the page.
+		if ( $product instanceof \WC_Product && ! $this->gate->hides_product( $this->target_id( $product ) ) ) {
+			return $markup;
+		}
+		return array();
 	}
 
 	/**
 	 * @param array $markup Product node of the core JSON-LD.
 	 * @return array
 	 */
-	public function strip_product_offers( $markup ) {
-		if ( $this->gate->front_active() && is_array( $markup ) ) {
-			unset( $markup['offers'] );
+	public function strip_product_offers( $markup, $product = null ) {
+		if ( ! $this->gate->front_active() || ! is_array( $markup ) ) {
+			return $markup;
 		}
+		if ( $product instanceof \WC_Product && ! $this->gate->hides_product( $this->target_id( $product ) ) ) {
+			return $markup;
+		}
+		unset( $markup['offers'] );
 		return $markup;
 	}
 }

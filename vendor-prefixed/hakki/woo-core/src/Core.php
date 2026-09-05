@@ -121,7 +121,7 @@ final class Core {
 		return $this->guard;
 	}
 
-	/** Underscored prefix for option/meta/hook identifiers, e.g. "my_plugin_for_woocommerce_". */
+	/** Underscored prefix for option/meta/hook identifiers, e.g. "quoteguard_for_woocommerce_". */
 	public function prefix(): string {
 		return str_replace( '-', '_', $this->slug ) . '_';
 	}
@@ -136,7 +136,7 @@ final class Core {
 		return $this->prefix() . 'nonce_' . $suffix;
 	}
 
-	/** UPPER_SNAKE constant name derived from slug, e.g. MY_PLUGIN_FOR_WOOCOMMERCE_PRO_ACTIVE. */
+	/** UPPER_SNAKE constant name derived from slug, e.g. QUOTEGUARD_FOR_WOOCOMMERCE_PRO_ACTIVE. */
 	public function const_name( string $suffix ): string {
 		return strtoupper( str_replace( '-', '_', $this->slug ) ) . '_' . $suffix;
 	}

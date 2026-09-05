@@ -1,25 +1,25 @@
 === PriceVeil – Hide Prices & Request a Quote for WooCommerce ===
 Contributors: erenlabs
-Tags: hide price, request a quote, catalog mode, b2b, wholesale
+Tags: hide price, request a quote, catalog mode
 Requires at least: 6.4
 Tested up to: 7.1
-Requires PHP: 8.1
+Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Hide WooCommerce prices everywhere — storefront, blocks, REST and schema — switch on catalog mode and collect quote requests instead.
+Hide price and request a quote for WooCommerce: catalog mode, B2B quotes, prices hidden in storefront, blocks, REST API and schema.
 
 == Description ==
+
+PriceVeil lets you hide price information at every surface a price can leak and request a quote in its place — not only the visible label, but the numeric fields in the Store API JSON that block themes ship to every visitor, in SEO schema, in feeds and in GraphQL.
 
 https://www.youtube.com/watch?v=ECj_PoPlaxI
 
 The five-minute tour: hiding every price, catalog mode, variable products, the quote request, and pricing a request into a paid order.
 
 Turn your WooCommerce store into a price-free catalogue: hide every price, replace **Add to cart** with a **Request a quote** button, and answer each enquiry yourself. Built for B2B, wholesale, made-to-order and dealer stores that publish a catalogue but price every customer individually.
-
-PriceVeil hides WooCommerce prices at every surface a price can leak — not only the visible label, but the numeric fields in the Store API JSON that block themes ship to every visitor, in SEO schema, in feeds and in GraphQL.
 
 The approach: **find every surface that leaks a price, close it, and prove it stays closed.**
 
@@ -28,7 +28,10 @@ settings, what gets hidden and what you should check yourself, catalog mode, who
 prices, the quote request form and quote orders, and verifying every surface with WP-CLI.
 
 Feature comparison and pricing: [erenlabs.net/plugins/priceveil](https://erenlabs.net/plugins/priceveil/)
+
 = What it covers =
+
+PriceVeil hides prices on every one of these surfaces:
 
 * **Storefront**: single product, shop loop, related products, grouped products, variable price ranges and the inline variation JSON — numeric fields included, not just the label.
 * **Store API (block themes)**: product prices, `price_html`, the collection price-range aggregation and cart totals are blanked server-side, so client-rendered themes have nothing to show.
@@ -36,11 +39,11 @@ Feature comparison and pricing: [erenlabs.net/plugins/priceveil](https://erenlab
 * **WooCommerce REST API** (`wc/v3`, `wc/v2`): product and variation price fields, so a read-scoped API key handed to a third-party service reveals nothing.
 * **GraphQL** (WPGraphQL / WooGraphQL): product price fields blanked at field resolution.
 * **Cart, mini-cart, checkout, emails**: classic PHP-rendered price output and quote-order customer emails.
-* **Catalog mode**: add-to-cart disappears from classic *and* block templates, and the Store API rejects cart writes — the API cannot be used as a side door around the missing button.
+* **Catalog mode**: hide prices and the add-to-cart button together — it disappears from classic *and* block templates, and the Store API rejects cart writes — the API cannot be used as a side door around the missing button.
 
 = Request a quote =
 
-A configurable button and form replace the price on product pages (also available as the `[priceveil_form]` shortcode). Requests arrive as **Quote Request orders** in your normal WooCommerce orders screen — HPOS-compatible, never counted as revenue, never in reports — and you get an email with one-click reply to the customer.
+Wherever you hide prices, a configurable button and form replace the price on product pages (also available as the `[priceveil_form]` shortcode). Requests arrive as **Quote Request orders** in your normal WooCommerce orders screen — HPOS-compatible, never counted as revenue, never in reports — and you get an email with one-click reply to the customer.
 
 The public form is protected by a nonce, a honeypot and a per-IP rate limit.
 
@@ -50,7 +53,7 @@ PriceVeil ships in **8 languages** — English, Turkish, Spanish, German, French
 
 = Honest coverage reporting =
 
-The settings screen shows exactly which surfaces are protected automatically and which you should check once yourself (product feed plugins, custom themes calling `get_price()` directly, edge caches). With WP-CLI you can run `wp priceveil selftest` after every WooCommerce update — it re-verifies every server-reachable surface and fails loudly on any leak.
+The settings screen shows exactly which surfaces hide prices automatically and which you should check once yourself (product feed plugins, custom themes calling `get_price()` directly, edge caches). With WP-CLI you can run `wp priceveil selftest` after every WooCommerce update — it re-verifies every server-reachable surface and fails loudly on any leak.
 
 = Choose your audience =
 
@@ -97,6 +100,18 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 5. Honest coverage reporting — every surface the plugin protects automatically, and the few you should check yourself.
 
 == Changelog ==
+
+= 1.0.3 =
+* Now installs on PHP 7.4 and 8.0 (was 8.1 or later); verified with PHPCompatibilityWP.
+* Fixed: the Pro pricing table listed two outdated plans; it now shows all three at current prices.
+* Fixed: Pro group pricing reached the till through the AJAX exception — the till gets list prices, the storefront keeps group prices.
+* Fixed: catalog mode removes the add-to-cart form in block themes too, and a cart line loses its totals on every Store API route.
+* Fixed: a quote was offered on products the shop sells normally; the quote list appears only where the price is hidden; My Account no longer quotes a price the customer would never pay.
+* Fixed: the JSON-LD offer and the GraphQL and third-party SEO schema hiders follow the same per-product targeting as the price; the price filter no longer publishes the range it hides; a category rule covers what is filed under it; changing targeting purges caches.
+* Fixed: a quote email WordPress refused is no longer recorded as sent; an answered quote cannot be re-sent; the email goes out in the language the quote opens in; the expiry picker uses the shop's day; the quote nonce outlives page caches.
+* Fixed: an empty cart is not treated as a hidden cart; uninstall removes the per-user preference and completes on multisite.
+* Improved: the Free vs Pro table meets WCAG AA contrast.
+* Tested with WooCommerce 11 and WordPress 7.1.
 
 = 1.0.2 =
 * Tested with WooCommerce 11.

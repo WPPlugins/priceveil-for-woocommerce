@@ -23,7 +23,7 @@ final class Assets {
 		$this->core = $core;
 	}
 
-	/** Slug-scoped handle, e.g. "my-plugin-for-woocommerce-admin". */
+	/** Slug-scoped handle, e.g. "quoteguard-for-woocommerce-admin". */
 	public function handle( string $name ): string {
 		return $this->core->slug() . '-' . $name;
 	}

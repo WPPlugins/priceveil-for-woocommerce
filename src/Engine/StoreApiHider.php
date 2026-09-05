@@ -236,12 +236,24 @@ final class StoreApiHider {
 			if ( array_key_exists( 'price_html', $product ) ) {
 				$product['price_html'] = '';
 			}
+			// A CART LINE also lands here: /cart/items and /cart/items/{key}
+			// return bare item nodes, which carry id+prices and so satisfy
+			// is_product_node(). blank_cart() clears their totals for the /cart
+			// payload; without this the same money shipped unblanked one route
+			// over -- measured at totals.line_total '1560' while /cart returned
+			// ''. A product node has no totals member, so this is inert there.
+			if ( array_key_exists( 'totals', $product ) ) {
+				$product['totals'] = $this->blank_totals( $product['totals'] );
+			}
 		} elseif ( is_object( $product ) ) {
 			if ( isset( $product->prices ) ) {
 				$product->prices = $this->blank_prices( $product->prices );
 			}
 			if ( property_exists( $product, 'price_html' ) ) {
 				$product->price_html = '';
+			}
+			if ( property_exists( $product, 'totals' ) ) {
+				$product->totals = $this->blank_totals( $product->totals );
 			}
 		}
 		++self::$blanked;

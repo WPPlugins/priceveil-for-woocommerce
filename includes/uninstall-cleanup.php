@@ -54,10 +54,17 @@ if ( ! function_exists( 'priceveil_sibling_install_exists' ) ) {
 
 if ( ! function_exists( 'priceveil_uninstall_cleanup' ) ) {
 	/**
-	 * Remove every trace of the plugin from the database for the CURRENT site.
-	 * The multisite fan-out lives in the callers (uninstall.php loops per site;
-	 * the Freemius after_uninstall hook fires in the network context). Order and
-	 * product meta written into WooCommerce data stays — it documents real
+	 * Remove every trace of the plugin from the database, on EVERY site.
+	 *
+	 * The fan-out lives here rather than in the callers because there are two
+	 * callers and only one of them ever had it: uninstall.php looped per site,
+	 * but the pro build ships no uninstall.php (Freemius rejects one) and reaches
+	 * this through the SDK's after_uninstall hook. Running "in the network
+	 * context" is not the same as iterating blogs -- $wpdb->prefix, wp_roles()
+	 * and the cron array still point at ONE site -- so uninstalling the paid
+	 * build left every other site's options, role caps and scheduled events
+	 * behind, the cron hook firing forever with nothing to handle it. Order and
+	 * product meta written into WooCommerce data stays: it documents real
 	 * transactions.
 	 */
 	function priceveil_uninstall_cleanup() {
@@ -67,34 +74,62 @@ if ( ! function_exists( 'priceveil_uninstall_cleanup' ) ) {
 			return;
 		}
 
-		global $wpdb;
-		$prefix = 'priceveil_for_woocommerce_';
+		// Options, role caps and the cron array are all per site and follow
+		// switch_to_blog(); the user meta below is network-wide and simply repeats,
+		// harmlessly. Same shape as the four siblings that already fan out here.
+		$priceveil_site_cleanup = static function () {
+			global $wpdb;
+			$prefix = 'priceveil_for_woocommerce_';
 
-		// Every option this plugin ever wrote is slug-prefixed (Core::id()).
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall-scope cleanup by prefix.
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) );
+			// Every option this plugin ever wrote is slug-prefixed (Core::id()).
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall-scope cleanup by prefix.
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) );
 
-		// User meta (e.g. the Pro customer-group assignment) is prefixed the same way.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall-scope cleanup by prefix.
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) );
+			// User meta (e.g. the Pro customer-group assignment) is prefixed the same way.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall-scope cleanup by prefix.
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) );
 
-		// Capabilities granted on activation (slug-scoped — matches Core::id()).
-		foreach ( array_keys( (array) wp_roles()->roles ) as $role_key ) {
-			$role = get_role( $role_key );
-			if ( $role && $role->has_cap( $prefix . 'manage' ) ) {
-				$role->remove_cap( $prefix . 'manage' );
-			}
-		}
+			// ...with one exception the prefix sweep above cannot reach: the admin
+			// language preference is stored under a short key, not a slug-derived one
+			// (SettingsPage writes 'priceveil_locale'), so it outlived every uninstall.
+			// Named explicitly, the way Stocktake and Quick Variable Products already
+			// name theirs.
+			delete_metadata( 'user', 0, 'priceveil_locale', '', true );
 
-		// Scheduled events: clear EVERY cron hook carrying our prefix (no guessed names).
-		foreach ( (array) _get_cron_array() as $timestamp => $hooks ) {
-			foreach ( (array) $hooks as $hook => $events ) {
-				if ( 0 === strpos( (string) $hook, $prefix ) ) {
-					wp_clear_scheduled_hook( $hook );
+			// Capabilities granted on activation (slug-scoped — matches Core::id()).
+			foreach ( array_keys( (array) wp_roles()->roles ) as $role_key ) {
+				$role = get_role( $role_key );
+				if ( $role && $role->has_cap( $prefix . 'manage' ) ) {
+					$role->remove_cap( $prefix . 'manage' );
 				}
 			}
-		}
 
-		wp_cache_flush(); // The direct DELETE bypassed the options cache.
+			// Scheduled events: clear EVERY cron hook carrying our prefix (no guessed names).
+			foreach ( (array) _get_cron_array() as $timestamp => $hooks ) {
+				foreach ( (array) $hooks as $hook => $events ) {
+					if ( 0 === strpos( (string) $hook, $prefix ) ) {
+						wp_clear_scheduled_hook( $hook );
+					}
+				}
+			}
+
+			wp_cache_flush(); // The direct DELETE bypassed the options cache.
+		};
+
+		if ( is_multisite() ) {
+			$priceveil_site_ids = get_sites(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			);
+			foreach ( $priceveil_site_ids as $priceveil_site_id ) {
+				switch_to_blog( (int) $priceveil_site_id );
+				$priceveil_site_cleanup();
+				restore_current_blog();
+			}
+		} else {
+			$priceveil_site_cleanup();
+		}
 	}
 }

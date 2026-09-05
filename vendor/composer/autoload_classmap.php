@@ -9,6 +9,7 @@ return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'ErenLabs\\PriceVeil\\Admin\\HelpPage' => $baseDir . '/src/Admin/HelpPage.php',
     'ErenLabs\\PriceVeil\\Admin\\Notices' => $baseDir . '/src/Admin/Notices.php',
+    'ErenLabs\\PriceVeil\\Admin\\Review' => $baseDir . '/src/Admin/Review.php',
     'ErenLabs\\PriceVeil\\Admin\\SettingsPage' => $baseDir . '/src/Admin/SettingsPage.php',
     'ErenLabs\\PriceVeil\\Admin\\Ui' => $baseDir . '/src/Admin/Ui.php',
     'ErenLabs\\PriceVeil\\Bootstrap' => $baseDir . '/src/Bootstrap.php',

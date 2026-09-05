@@ -55,19 +55,25 @@ final class Scanner {
 	 * @return string[]
 	 */
 	public static function out_of_scope(): array {
-		$notes       = array(
+		$notes = array(
 			__( 'Product feed plugins (CTX Feed, Google Product Feed, Merchant integrations) export prices on purpose — disable product feeds while in quote mode.', 'priceveil-for-woocommerce' ),
 			__( 'Theme or custom code that calls $product->get_price() directly bypasses display filters — check custom templates once.', 'priceveil-for-woocommerce' ),
 			__( 'Page-builder or object caches can re-serve markup rendered before activation — purge them once after enabling.', 'priceveil-for-woocommerce' ),
 		);
+		// One entry per filter ThirdpartySchema actually registers -- and no more.
+		// 'The SEO Framework' and 'Slim SEO' used to sit here with nothing behind
+		// them: this method exists to be "always shown, never implied safe", yet a
+		// shop running either was told "price/offers actively stripped" while its
+		// schema kept printing the Offer. Slim SEO emits through
+		// slim_seo_schema_graph, which nothing here hooks. They now fall to the
+		// "NOT auto-stripped" branch, which is what the merchant needs in order to
+		// go and check.
 		$neutralized = array(
 			'Rank Math',
 			'Yoast SEO',
 			'Yoast WooCommerce SEO',
 			'All in One SEO',
 			'Schema & Structured Data for WP',
-			'The SEO Framework',
-			'Slim SEO',
 		);
 		foreach ( ThirdpartySchema::detect() as $name ) {
 			$notes[] = in_array( $name, $neutralized, true )

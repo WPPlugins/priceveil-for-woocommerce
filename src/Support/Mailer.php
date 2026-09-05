@@ -22,15 +22,19 @@ final class Mailer {
 	 * @param string   $heading   Heading inside the WooCommerce template.
 	 * @param string   $html_body Pre-escaped HTML body (paragraphs/tables).
 	 * @param string[] $headers   Extra headers (e.g. Reply-To).
+	 * @return bool Whether the site's mail transport accepted it. Both routes
+	 *              answer: WC_Emails::send() returns WC_Email::send(), which
+	 *              returns wp_mail()'s own bool. Throwing that away is how a
+	 *              shop with broken SMTP came to show a quote marked sent, a
+	 *              success toast, and a customer who heard nothing.
 	 */
-	public static function send( string $to, string $subject, string $heading, string $html_body, array $headers = array() ): void {
+	public static function send( string $to, string $subject, string $heading, string $html_body, array $headers = array() ): bool {
 		if ( function_exists( 'WC' ) && WC()->mailer() ) {
 			$mailer  = WC()->mailer();
 			$wrapped = $mailer->wrap_message( $heading, $html_body );
-			$mailer->send( $to, $subject, $wrapped, array_merge( array( 'Content-Type: text/html; charset=UTF-8' ), $headers ) );
-			return;
+			return (bool) $mailer->send( $to, $subject, $wrapped, array_merge( array( 'Content-Type: text/html; charset=UTF-8' ), $headers ) );
 		}
-		wp_mail( $to, $subject, wp_strip_all_tags( str_replace( array( '</p>', '<br>' ), "\n", $html_body ) ), $headers );
+		return (bool) wp_mail( $to, $subject, wp_strip_all_tags( str_replace( array( '</p>', '<br>' ), "\n", $html_body ) ), $headers );
 	}
 
 	/**

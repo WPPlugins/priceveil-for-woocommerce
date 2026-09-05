@@ -12,6 +12,7 @@ namespace ErenLabs\PriceVeil;
 
 use ErenLabs\PriceVeil\Admin\HelpPage;
 use ErenLabs\PriceVeil\Admin\Notices;
+use ErenLabs\PriceVeil\Admin\Review;
 use ErenLabs\PriceVeil\Admin\SettingsPage;
 use ErenLabs\PriceVeil\Engine\Cache;
 use ErenLabs\PriceVeil\Engine\CartHider;
@@ -74,6 +75,7 @@ final class Plugin {
 		// Keep our own branded screens free of third-party notice clutter.
 		if ( is_admin() ) {
 			new Notices( $this->core );
+			new Review( $this->core );
 		}
 
 		// Health scanner + WP-CLI regression guard.

@@ -69,6 +69,11 @@ final class Bootstrap {
 	public static function activate(): void {
 		$core = self::core();
 		$core->caps()->grant( array( $core->id( 'manage' ) ) );
+		// When this shop started using the plugin. The review engine measures days
+		// of use against it, and an install that predates the stamp backfills it
+		// from its first quote request rather than starting the clock again.
+		// add_option, not update_option: re-activating must not restart the clock.
+		add_option( $core->id( 'activated_at' ), time(), '', false );
 		( new Settings( $core ) )->seed_defaults();
 		Cache::purge_all();
 		self::migrations( $core )->run();

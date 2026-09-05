@@ -36,8 +36,54 @@ final class RequestForm {
 		add_action( 'wp_ajax_' . $action, array( $this, 'ajax_submit' ) );
 		add_action( 'wp_ajax_nopriv_' . $action, array( $this, 'ajax_submit' ) );
 
+		// Registered here, in the constructor, so it governs BOTH ends: the nonce
+		// minted into the form and the one checked on the way back — including
+		// the Pro basket, which submits under the same action.
+		add_filter( 'nonce_life', array( $this, 'quote_nonce_life' ), 10, 2 );
+
 		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'init', array( $this, 'register_block' ) );
+	}
+
+	/**
+	 * Give the quote nonce a life that outlasts the page cache carrying it.
+	 *
+	 * The form lives on a product page — the most aggressively cached page a shop
+	 * has, and this plugin's own help text sells that as the point ("a cached page
+	 * never contained a price in the first place"). Baking a nonce into that HTML
+	 * puts a 12–24 hour token inside a document the cache is told to keep far
+	 * longer: measured on a stock LiteSpeed install, a public TTL of 604800
+	 * seconds against nonce_life 86400. So for six days out of seven the page a
+	 * shopper is served carries a dead nonce, every submission is refused, and the
+	 * refusal tells them to reload — which serves the same cached page and the
+	 * same dead nonce. The advice cannot work, and the free plugin's only
+	 * conversion path is shut without a line in any log.
+	 *
+	 * Widening the window is the fix, NOT dropping the check. A forged value and
+	 * an absent one are refused exactly as before, so the public endpoint keeps
+	 * the guarantee it was built with; what changes is only how long a rendered
+	 * form stays usable. Since WP 6.4 nonce_life is handed the action, so this
+	 * reaches the quote nonce alone — every other nonce on the site keeps core's
+	 * day.
+	 *
+	 * @param int    $life   Lifetime in seconds.
+	 * @param string $action Nonce action being created or verified.
+	 * @return int
+	 */
+	public function quote_nonce_life( $life, $action = '' ) {
+		if ( $this->core->nonce_action( 'quote' ) !== $action ) {
+			return $life;
+		}
+
+		/**
+		 * How long a rendered quote form stays submittable.
+		 *
+		 * Two weeks clears the week-long public TTL that full-page caches ship
+		 * with. Raise it on a shop that caches for longer than that.
+		 *
+		 * @param int $life Lifetime in seconds.
+		 */
+		return (int) apply_filters( $this->core->id( 'quote_nonce_life' ), 2 * WEEK_IN_SECONDS );
 	}
 
 	/**
@@ -103,6 +149,22 @@ final class RequestForm {
 	}
 
 	/**
+	 * Whether the form belongs on THIS product.
+	 *
+	 * should_render() answers only the global questions. Targeting can narrow
+	 * hiding to a few categories or products, and every price-hiding engine
+	 * narrows itself with Gate::hides_product() — this did not, so a product
+	 * targeting excluded showed its price, its add-to-cart button, and a
+	 * "Request a quote" button beside them. Offering to quote for something the
+	 * customer can simply buy reads as a broken shop.
+	 *
+	 * @param int $product_id Product being rendered or submitted.
+	 */
+	private function should_render_for( int $product_id ): bool {
+		return $this->should_render() && $this->gate->hides_product( $product_id );
+	}
+
+	/**
 	 * Auto-inject the form on the single product page (below the summary, where
 	 * the add-to-cart block used to be while catalog mode is on).
 	 */
@@ -111,7 +173,7 @@ final class RequestForm {
 			return;
 		}
 		$product = wc_get_product( get_the_ID() );
-		if ( ! $product ) {
+		if ( ! $product || ! $this->should_render_for( (int) $product->get_id() ) ) {
 			return;
 		}
 		echo wp_kses( $this->form_html( $product->get_id() ), $this->allowed_form_tags() );
@@ -133,6 +195,9 @@ final class RequestForm {
 			$product_id = (int) get_the_ID();
 		}
 		if ( ! $product_id || ! wc_get_product( $product_id ) ) {
+			return '';
+		}
+		if ( ! $this->should_render_for( $product_id ) ) {
 			return '';
 		}
 		return wp_kses( $this->form_html( $product_id ), $this->allowed_form_tags() );
@@ -283,9 +348,17 @@ final class RequestForm {
 			wp_send_json_error( array( 'message' => __( 'Too many requests — please try again in a few minutes.', 'priceveil-for-woocommerce' ) ), 429 );
 		}
 
+		// The button is gone for these products, but a form posted from a stale
+		// page — or by hand — must be refused too: a screen check is not a
+		// permission check.
+		$qg_product_id = absint( $this->post_field( 'qg_product_id' ) );
+		if ( $qg_product_id && ! $this->should_render_for( $qg_product_id ) ) {
+			wp_send_json_error( array( 'message' => __( 'Quote requests are not available for this product.', 'priceveil-for-woocommerce' ) ), 403 );
+		}
+
 		$result = $this->process(
 			array(
-				'product_id' => absint( $this->post_field( 'qg_product_id' ) ),
+				'product_id' => $qg_product_id,
 				'quantity'   => absint( $this->post_field( 'qg_quantity' ) ),
 				'name'       => $this->post_field( 'qg_name' ),
 				'email'      => $this->post_field( 'qg_email' ),

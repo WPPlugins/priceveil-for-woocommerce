@@ -326,7 +326,12 @@ final class SettingsPage {
 		if ( ! current_user_can( $this->cap() ) ) {
 			return;
 		}
-		$url = 'https://erenlabs.net/';
+		// The plugin's own product page, not the studio homepage. All three CTAs
+		// on this screen read this one value, and a merchant who clicks "Get
+		// PriceVeil Pro" should land on PriceVeil -- from the homepage they have
+		// to go and find it again. Measured: this URL answers 200 directly, with
+		// no redirect, and carries the pricing and checkout the CTA promises.
+		$url = 'https://erenlabs.net/plugins/priceveil/';
 
 		echo '<div class="wrap qg-wrap qg-up">';
 		Ui::header( $this->core, 'upgrade' );
@@ -393,8 +398,11 @@ final class SettingsPage {
 		/* ---- pricing ---- */
 		echo '<h2 class="qg-up-h2">' . esc_html__( 'Simple pricing', 'priceveil-for-woocommerce' ) . '</h2>';
 		$plans = array(
-			array( __( 'Single site', 'priceveil-for-woocommerce' ), '$59', __( 'per year', 'priceveil-for-woocommerce' ), false ),
-			array( __( 'Up to 5 sites', 'priceveil-for-woocommerce' ), '$99', __( 'per year', 'priceveil-for-woocommerce' ), true ),
+			// The three plans erenlabs.net actually sells, at the prices it charges. This
+			// table listed two of them at figures the site had stopped using.
+			array( __( 'Single site', 'priceveil-for-woocommerce' ), '$69', __( 'per year', 'priceveil-for-woocommerce' ), false ),
+			array( __( 'Up to 5 sites', 'priceveil-for-woocommerce' ), '$149', __( 'per year', 'priceveil-for-woocommerce' ), true ),
+			array( __( 'Up to 20 sites', 'priceveil-for-woocommerce' ), '$299', __( 'per year', 'priceveil-for-woocommerce' ), false ),
 		);
 		echo '<div class="qg-up-plans">';
 		foreach ( $plans as $plan ) {

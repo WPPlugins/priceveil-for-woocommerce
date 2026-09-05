@@ -134,7 +134,8 @@ body.qg-locale-rtl .qg-head-lang {
 
 .qg-head-link,
 .qg-head-link:visited {
-	color: rgba(255, 255, 255, 0.85);
+	/* Solid white: at 85% over the header gradient the nav read 3.91:1. */
+	color: #fff;
 	text-decoration: none;
 	padding: 0.5em 0.95em;
 	border-radius: 8px;

@@ -23,6 +23,12 @@ final class EmailHider {
 		$this->gate = $gate;
 		add_filter( 'woocommerce_order_formatted_line_subtotal', array( $this, 'line_subtotal' ), 9999, 3 );
 		add_filter( 'woocommerce_get_order_item_totals', array( $this, 'order_item_totals' ), 9999, 2 );
+		// The orders LIST is a customer-facing view too: myaccount/orders.php prints
+		// the order-total column with get_formatted_order_total(). Without this the
+		// same request answered "Price on request" when opened and "$60.00" in the
+		// list it was opened from -- the catalogue number this plugin exists to
+		// withhold until the merchant quotes. Core passes 2 args here.
+		add_filter( 'woocommerce_get_formatted_order_total', array( $this, 'formatted_total' ), 9999, 2 );
 	}
 
 	/**
@@ -60,6 +66,17 @@ final class EmailHider {
 	 * @param \WC_Order $order      Order.
 	 * @return array
 	 */
+	/**
+	 * The order-total column of My Account -> Orders.
+	 *
+	 * @param string    $formatted Formatted total markup.
+	 * @param \WC_Order $order     Order.
+	 * @return string
+	 */
+	public function formatted_total( $formatted, $order ) {
+		return $this->should_hide( $order ) ? $this->gate->hidden_label_html() : $formatted;
+	}
+
 	public function order_item_totals( $total_rows, $order ) {
 		if ( ! $this->should_hide( $order ) ) {
 			return $total_rows;

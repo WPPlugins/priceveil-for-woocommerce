@@ -24,6 +24,7 @@ class ComposerStaticInitpriceveilforwoocommerce_free
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'ErenLabs\\PriceVeil\\Admin\\HelpPage' => __DIR__ . '/../..' . '/src/Admin/HelpPage.php',
         'ErenLabs\\PriceVeil\\Admin\\Notices' => __DIR__ . '/../..' . '/src/Admin/Notices.php',
+        'ErenLabs\\PriceVeil\\Admin\\Review' => __DIR__ . '/../..' . '/src/Admin/Review.php',
         'ErenLabs\\PriceVeil\\Admin\\SettingsPage' => __DIR__ . '/../..' . '/src/Admin/SettingsPage.php',
         'ErenLabs\\PriceVeil\\Admin\\Ui' => __DIR__ . '/../..' . '/src/Admin/Ui.php',
         'ErenLabs\\PriceVeil\\Bootstrap' => __DIR__ . '/../..' . '/src/Bootstrap.php',

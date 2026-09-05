@@ -31,6 +31,53 @@ final class CatalogMode {
 		// Drop the whole single add-to-cart template on hidden products so no "add
 		// to cart" survives — the quote form/basket take its place.
 		add_action( 'woocommerce_single_product_summary', array( $this, 'strip_add_to_cart' ), 1 );
+		// That covers CLASSIC themes, which reach the form through the summary
+		// action. A block theme does not: the add-to-cart-form block calls
+		// do_action( 'woocommerce_' . $type . '_add_to_cart' ) itself
+		// (Blocks/BlockTypes/AddToCartForm.php:224), so removing the summary
+		// callback never runs. Measured on a hidden variable product with catalog
+		// mode on and is_purchasable already false: the classic path rendered
+		// nothing, the block path rendered the whole variations_form with a
+		// single_add_to_cart_button in it.
+		foreach ( array( 'simple', 'variable', 'grouped', 'external' ) as $type ) {
+			add_action( 'woocommerce_' . $type . '_add_to_cart', array( $this, 'open_buffer' ), 1 );
+		}
+	}
+
+	/**
+	 * Swallow the type-specific add-to-cart output for a hidden product, whichever
+	 * template layer asked for it.
+	 *
+	 * Buffered rather than unhooked. remove_action() would have taken the renderer
+	 * out of the GLOBAL registry, so the first hidden product in a request would
+	 * silently kill the add-to-cart form of every product rendered after it --
+	 * including the ones this shop still sells. The buffer is scoped to this one
+	 * do_action run and leaves the hooks exactly as it found them.
+	 */
+	public function open_buffer(): void {
+		if ( ! $this->gate->catalog_active() ) {
+			return;
+		}
+		$product = isset( $GLOBALS['product'] ) && $GLOBALS['product'] instanceof \WC_Product
+			? $GLOBALS['product']
+			: wc_get_product( get_the_ID() );
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+		$parent = (int) $product->get_parent_id();
+		if ( ! $this->gate->hides_product( $parent > 0 ? $parent : (int) $product->get_id() ) ) {
+			return;
+		}
+		ob_start();
+		// WP_Hook re-sorts a running iteration, so a callback added here at a later
+		// priority still runs in this same pass.
+		add_action( (string) current_action(), array( $this, 'discard_buffer' ), PHP_INT_MAX );
+	}
+
+	/** Close the buffer opened by open_buffer() and throw its contents away. */
+	public function discard_buffer(): void {
+		ob_end_clean();
+		remove_action( (string) current_action(), array( $this, 'discard_buffer' ), PHP_INT_MAX );
 	}
 
 	/**
