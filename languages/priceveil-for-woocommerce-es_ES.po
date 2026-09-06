@@ -1,0 +1,1451 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PriceVeil for WooCommerce 1.0.0\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: wp-factory\n"
+
+#: priceveil-for-woocommerce.php
+msgid "PriceVeil – Hide Prices & Request a Quote for WooCommerce"
+msgstr ""
+"PriceVeil – Oculta precios y solicita un presupuesto para WooCommerce"
+
+#: priceveil-for-woocommerce.php
+msgid ""
+"Leak-tested price hiding for WooCommerce: hides prices across the "
+"storefront, Store API, structured data and more, and lets customers request "
+"a quote instead of buying."
+msgstr ""
+"Ocultación de precios a prueba de fugas para WooCommerce: oculta los precios"
+" en la tienda, la Store API, los datos estructurados y más, y permite que "
+"los clientes soliciten un presupuesto en lugar de comprar."
+
+#: priceveil-for-woocommerce.php
+msgid "Eren Labs"
+msgstr "Eren Labs"
+
+#: priceveil-for-woocommerce.php
+msgid "https://erenlabs.net"
+msgstr "https://erenlabs.net"
+
+#: priceveil-for-woocommerce.php:52
+msgid ""
+"PriceVeil for WooCommerce: vendor/autoload.php is missing — this is an "
+"incomplete build. Reinstall the plugin from a release zip (or run composer "
+"install in development)."
+msgstr ""
+"PriceVeil para WooCommerce: falta vendor/autoload.php; esta es una versión "
+"incompleta. Reinstala el plugin desde un zip de publicación (o ejecuta "
+"composer install en desarrollo)."
+
+#: src/Admin/HelpPage.php:41
+msgid "PriceVeil Help & FAQ"
+msgstr "Ayuda y preguntas frecuentes de PriceVeil"
+
+#: src/Admin/HelpPage.php:42 src/Admin/Ui.php:77
+msgid "Help & FAQ"
+msgstr "Ayuda y preguntas frecuentes"
+
+#: src/Admin/HelpPage.php:70
+msgid "Getting started"
+msgstr "Primeros pasos"
+
+#: src/Admin/HelpPage.php:72
+msgid "What happens right after I activate the plugin?"
+msgstr "¿Qué ocurre justo después de activar el plugin?"
+
+#: src/Admin/HelpPage.php:73
+msgid ""
+"Price hiding and catalog mode switch ON immediately for the whole catalog: "
+"prices disappear from the storefront and every machine-readable surface, "
+"add-to-cart buttons are removed, and a \"Request a quote\" button with a "
+"form appears on product pages. Every switch lives under WooCommerce → "
+"PriceVeil."
+msgstr ""
+"La ocultación de precios y el modo catálogo se ACTIVAN de inmediato para "
+"todo el catálogo: los precios desaparecen de la tienda y de toda superficie "
+"legible por máquina, se eliminan los botones de añadir al carrito y aparece "
+"un botón «Solicitar un presupuesto» con un formulario en las páginas de "
+"producto. Todos los interruptores están en WooCommerce → PriceVeil."
+
+#: src/Admin/HelpPage.php:76
+msgid "How do I change the text shown instead of the price?"
+msgstr "¿Cómo cambio el texto que se muestra en lugar del precio?"
+
+#: src/Admin/HelpPage.php:77
+msgid ""
+"WooCommerce → PriceVeil → \"Hidden price label\". The quote button text is "
+"configurable on the same screen. Both are translatable strings, so "
+"multilingual plugins can translate them too."
+msgstr ""
+"WooCommerce → PriceVeil → «Etiqueta de precio oculto». El texto del botón "
+"de presupuesto se configura en la misma pantalla. Ambos son cadenas "
+"traducibles, así que los plugins multilingües también pueden traducirlos."
+
+#: src/Admin/HelpPage.php:80
+msgid "Can logged-in customers see prices while guests cannot?"
+msgstr ""
+"¿Pueden los clientes que han iniciado sesión ver los precios mientras que "
+"los invitados no?"
+
+#: src/Admin/HelpPage.php:81
+msgid ""
+"Yes. Set \"Hide prices for\" to \"Guests only\" — visitors see the hidden-"
+"price label, while any logged-in user gets normal prices and can buy as "
+"usual."
+msgstr ""
+"Sí. Configura «Ocultar precios para» en «Solo invitados»: los visitantes ven"
+" la etiqueta de precio oculto, mientras que cualquier usuario con sesión "
+"iniciada obtiene los precios normales y puede comprar como siempre."
+
+#: src/Admin/HelpPage.php:84
+msgid "Does it work with my theme and with block themes?"
+msgstr "¿Funciona con mi tema y con los temas de bloques?"
+
+#: src/Admin/HelpPage.php:85
+msgid ""
+"Yes. Classic themes render prices through WooCommerce template filters, "
+"which we cover. Block themes fetch prices as raw JSON from the Store API — "
+"PriceVeil blanks the numeric fields inside those responses on the server, "
+"which is exactly the surface most price-hiding plugins miss. The engine is "
+"verified against Storefront, Twenty Twenty-Four/Five, Astra, GeneratePress, "
+"Kadence, OceanWP, Botiga, Flatsome and Elementor."
+msgstr ""
+"Sí. Los temas clásicos muestran los precios mediante los filtros de "
+"plantilla de WooCommerce, que cubrimos. Los temas de bloques obtienen los "
+"precios como JSON en bruto desde la Store API — PriceVeil vacía los campos "
+"numéricos dentro de esas respuestas en el servidor, que es justo la "
+"superficie que la mayoría de plugins para ocultar precios pasan por alto. El"
+" motor está verificado con Storefront, Twenty Twenty-Four/Five, Astra, "
+"GeneratePress, Kadence, OceanWP, Botiga, Flatsome y Elementor."
+
+#: src/Admin/HelpPage.php:89
+msgid "What exactly is hidden (coverage)"
+msgstr "Qué se oculta exactamente (cobertura)"
+
+#: src/Admin/HelpPage.php:91
+msgid "Which surfaces does PriceVeil cover?"
+msgstr "¿Qué superficies cubre PriceVeil?"
+
+#: src/Admin/HelpPage.php:92
+msgid ""
+"Storefront price HTML (single product, shop loop, related, grouped, variable"
+" ranges, the inline variation JSON), the Store API used by block themes "
+"(product prices, price_html, collection price-range, cart totals), "
+"WooCommerce core JSON-LD structured data plus Rank Math / Yoast / All in One"
+" SEO / SASWP product schema, the WooCommerce REST API (wc/v3 and wc/v2), "
+"GraphQL (WPGraphQL / WooGraphQL), the classic cart, mini-cart and checkout, "
+"and quote-order emails and My Account views. The full live list is on the "
+"settings screen under \"Coverage & health\"."
+msgstr ""
+"El HTML de precios de Storefront (producto individual, bucle de tienda, "
+"relacionados, agrupados, rangos variables, el JSON de variaciones en línea),"
+" la Store API que usan los temas de bloques (precios de producto, "
+"price_html, rango de precios de colección, totales del carrito), los datos "
+"estructurados JSON-LD del núcleo de WooCommerce más el esquema de producto "
+"de Rank Math / Yoast / All in One SEO / SASWP, la WooCommerce REST API "
+"(wc/v3 y wc/v2), GraphQL (WPGraphQL / WooGraphQL), el carrito clásico, el "
+"minicarrito y la finalización de compra, y los correos de pedidos de "
+"presupuesto y las vistas de Mi cuenta. La lista completa en vivo está en la "
+"pantalla de ajustes, en «Cobertura y estado»."
+
+#: src/Admin/HelpPage.php:95
+msgid "Are the numbers really removed, or just hidden with CSS?"
+msgstr "¿Los números se eliminan de verdad o solo se ocultan con CSS?"
+
+#: src/Admin/HelpPage.php:96
+msgid ""
+"Removed server-side, before the HTML or JSON leaves your server. View-"
+"source, cached copies and API responses contain no price at all. CSS-based "
+"hiding (what many plugins do) leaves the numbers one right-click away — "
+"PriceVeil never relies on it."
+msgstr ""
+"Se elimina en el servidor, antes de que el HTML o el JSON salgan de tu "
+"servidor. El código fuente, las copias en caché y las respuestas de la API "
+"no contienen ningún precio. La ocultación basada en CSS (lo que hacen muchos"
+" plugins) deja los números a un clic derecho de distancia; PriceVeil nunca "
+"depende de ella."
+
+#: src/Admin/HelpPage.php:99
+msgid "Can someone read prices through the REST API with an API key?"
+msgstr ""
+"¿Alguien puede leer los precios a través de la REST API con una API key?"
+
+#: src/Admin/HelpPage.php:100
+msgid ""
+"No. Product and variation price fields are blanked in wc/v3 and wc/v2 "
+"responses too, so even a read-scoped API key handed to a third-party service"
+" reveals nothing while hiding is on."
+msgstr ""
+"No. Los campos de precio de producto y de variación también se vacían en las"
+" respuestas de wc/v3 y wc/v2, así que incluso una API key con permisos de "
+"solo lectura entregada a un servicio de terceros no revela nada mientras la "
+"ocultación está activada."
+
+#: src/Admin/HelpPage.php:103
+msgid "What is NOT covered automatically?"
+msgstr "¿Qué NO se cubre automáticamente?"
+
+#: src/Admin/HelpPage.php:104
+msgid ""
+"Three things, by design: (1) product feed plugins (Google Shopping / CTX "
+"Feed and similar) exist to export prices — disable feeds while in quote "
+"mode; (2) custom theme or snippet code that calls $product->get_price() "
+"directly and prints the raw number bypasses display filters — check custom "
+"templates once; (3) edge caches primed BEFORE activation can keep serving "
+"old HTML — purge them once after enabling. The settings screen lists these "
+"same items under \"Check manually\"."
+msgstr ""
+"Tres cosas, por diseño: (1) los plugins de feed de productos (Google "
+"Shopping / CTX Feed y similares) existen para exportar precios: desactiva "
+"los feeds mientras estés en modo presupuesto; (2) el código personalizado "
+"del tema o de snippets que llama a $product->get_price() directamente e "
+"imprime el número en bruto se salta los filtros de visualización: revisa una"
+" vez tus plantillas personalizadas; (3) las cachés de borde generadas ANTES "
+"de la activación pueden seguir sirviendo HTML antiguo: vacíalas una vez tras"
+" activar. La pantalla de ajustes enumera estos mismos elementos bajo "
+"«Comprobar manualmente»."
+
+#: src/Admin/HelpPage.php:107
+msgid "How can I PROVE nothing leaks on my site?"
+msgstr "¿Cómo puedo DEMOSTRAR que no se filtra nada en mi sitio?"
+
+#: src/Admin/HelpPage.php:108
+msgid ""
+"If you have WP-CLI, run \"wp priceveil selftest\". It walks every product "
+"across every server-reachable surface (price HTML, structured data, Store "
+"API product + collection price-range) and exits with an error listing any "
+"leak. Run it after every WooCommerce update. \"wp priceveil scan\" prints a"
+" detailed per-product report."
+msgstr ""
+"Si tienes WP-CLI, ejecuta «wp priceveil selftest». Recorre cada producto en"
+" todas las superficies accesibles desde el servidor (HTML de precios, datos "
+"estructurados, producto de la Store API + rango de precios de la colección) "
+"y termina con un error que enumera cualquier filtración. Ejecútalo después "
+"de cada actualización de WooCommerce. «wp priceveil scan» imprime un "
+"informe detallado por producto."
+
+#: src/Admin/HelpPage.php:111
+msgid "Does hiding apply inside wp-admin too?"
+msgstr "¿La ocultación se aplica también dentro de wp-admin?"
+
+#: src/Admin/HelpPage.php:112
+msgid ""
+"No — you and your staff always see full prices in the WordPress admin, "
+"including order screens and reports. Hiding applies to the storefront and "
+"public APIs only."
+msgstr ""
+"No: tú y tu personal siempre veis los precios completos en la administración"
+" de WordPress, incluidas las pantallas de pedidos y los informes. La "
+"ocultación se aplica solo a la tienda y a las API públicas."
+
+#: src/Admin/HelpPage.php:116
+msgid "Quote requests"
+msgstr "Solicitudes de presupuesto"
+
+#: src/Admin/HelpPage.php:118
+msgid "Where do quote requests end up?"
+msgstr "¿Dónde acaban las solicitudes de presupuesto?"
+
+#: src/Admin/HelpPage.php:119
+msgid ""
+"Each request becomes a native WooCommerce order with the special \"Quote "
+"Request\" status: you see it in WooCommerce → Orders like any order, but it "
+"is never counted as revenue, never marked paid, and never appears in sales "
+"reports. No extra tables are created and HPOS (High-Performance Order "
+"Storage) is fully supported."
+msgstr ""
+"Cada solicitud se convierte en un pedido nativo de WooCommerce con el estado"
+" especial «Solicitud de presupuesto»: lo ves en WooCommerce → Pedidos como "
+"cualquier pedido, pero nunca se cuenta como ingreso, nunca se marca como "
+"pagado y nunca aparece en los informes de ventas. No se crean tablas "
+"adicionales y HPOS (almacenamiento de pedidos de alto rendimiento) es "
+"totalmente compatible."
+
+#: src/Admin/HelpPage.php:122
+msgid "Who gets notified of a new request, and how do I reply?"
+msgstr "¿Quién recibe el aviso de una nueva solicitud y cómo respondo?"
+
+#: src/Admin/HelpPage.php:123
+msgid ""
+"Two emails go out instantly: one to the address set under \"Notification "
+"email\" (defaults to the site admin email) with Reply-To set to the customer"
+" — so answering is literally hitting Reply — and a confirmation to the "
+"customer that includes their personal quote-tracking link."
+msgstr ""
+"Se envían dos correos electrónicos al instante: uno a la dirección "
+"configurada en «Correo electrónico de notificación» (por defecto, el correo "
+"del administrador del sitio) con el Responder a apuntando al cliente (así, "
+"para responder solo tienes que pulsar Responder) y una confirmación al "
+"cliente que incluye su enlace personal de seguimiento del presupuesto."
+
+#: src/Admin/HelpPage.php:126
+msgid "What is the quote link the customer receives?"
+msgstr "¿Qué es el enlace de presupuesto que recibe el cliente?"
+
+#: src/Admin/HelpPage.php:127
+msgid ""
+"Each request has a private tracking page secured by a long secret key in the"
+" URL (the same mechanism WooCommerce uses for guest order pages) — no "
+"account needed. While the request is pending it shows the items without "
+"prices; when you send a priced quote it shows your prices with Accept and "
+"Decline buttons. The link is in the customer's confirmation email, and you "
+"can copy it from the order screen."
+msgstr ""
+"Cada solicitud tiene una página de seguimiento privada protegida por una "
+"clave secreta larga en la URL (el mismo mecanismo que usa WooCommerce para "
+"las páginas de pedidos de invitados) — no hace falta cuenta. Mientras la "
+"solicitud está pendiente, muestra los artículos sin precios; cuando envías "
+"un presupuesto con precios, muestra tus precios con botones de Aceptar y "
+"Rechazar. El enlace está en el correo de confirmación del cliente, y puedes "
+"copiarlo desde la pantalla del pedido."
+
+#: src/Admin/HelpPage.php:130
+msgid "Does the quote link require login or email verification?"
+msgstr ""
+"¿El enlace del presupuesto requiere iniciar sesión o verificar el correo "
+"electrónico?"
+
+#: src/Admin/HelpPage.php:131
+msgid ""
+"No — deliberately. B2B quotes get forwarded inside companies, and a login "
+"wall kills deals. While the order is in the quote flow, the secret key in "
+"the URL is the only credential (the same trust model as a password-reset "
+"link); WooCommerce's guest email-verification prompt is suppressed. The page"
+" shows only items, prices and a name, accepting still leads to payment, and "
+"an expired quote link stops working. Once the quote becomes a payable or "
+"paid order, WooCommerce's normal guest protections apply again."
+msgstr ""
+"No, a propósito. Los presupuestos B2B se reenvían dentro de las empresas, y "
+"un muro de inicio de sesión mata las ventas. Mientras el pedido está en el "
+"flujo de presupuesto, la clave secreta de la URL es la única credencial (el "
+"mismo modelo de confianza que un enlace de restablecimiento de contraseña); "
+"se suprime el aviso de verificación de correo de invitado de WooCommerce. La"
+" página muestra solo los artículos, los precios y un nombre, aceptar sigue "
+"llevando al pago, y un enlace de presupuesto caducado deja de funcionar. Una"
+" vez que el presupuesto se convierte en un pedido pagable o pagado, vuelven "
+"a aplicarse las protecciones normales de invitado de WooCommerce."
+
+#: src/Admin/HelpPage.php:134
+msgid "How is the public form protected from spam?"
+msgstr "¿Cómo se protege el formulario público frente al spam?"
+
+#: src/Admin/HelpPage.php:135
+msgid ""
+"Three layers: a WordPress nonce (blocks cross-site posts), a honeypot field "
+"invisible to humans (bots that fill it are silently dropped), and a per-IP "
+"rate limit (default 5 submissions per 10 minutes, filterable via the "
+"rate_limit hook). No CAPTCHA is needed for typical stores."
+msgstr ""
+"Tres capas: un nonce de WordPress (bloquea los envíos entre sitios), un "
+"campo trampa invisible para las personas (los bots que lo rellenan se "
+"descartan en silencio) y un límite de frecuencia por IP (por defecto, 5 "
+"envíos cada 10 minutos, filtrable mediante el hook rate_limit). No hace "
+"falta ningún CAPTCHA para las tiendas habituales."
+
+#: src/Admin/HelpPage.php:138
+msgid ""
+"Can I place the quote form somewhere else (landing page, custom layout)?"
+msgstr ""
+"¿Puedo colocar el formulario de presupuesto en otro sitio (página de "
+"destino, diseño personalizado)?"
+
+#: src/Admin/HelpPage.php:139
+msgid ""
+"Yes — use the [priceveil_form product_id=\"123\"] shortcode on any page or "
+"post. Without product_id it picks up the current product on product pages."
+msgstr ""
+"Sí — usa el shortcode [priceveil_form product_id=\"123\"] en cualquier "
+"página o entrada. Sin product_id toma el producto actual en las páginas de "
+"producto."
+
+#: src/Admin/HelpPage.php:142
+msgid "Can I keep purchasing enabled and still collect quotes?"
+msgstr "¿Puedo mantener la compra activada y aun así recopilar presupuestos?"
+
+#: src/Admin/HelpPage.php:143
+msgid ""
+"Yes. \"Catalog mode\" and the quote form are independent switches: turn "
+"catalog mode off and customers can both buy at hidden-until-login prices (in"
+" Guests-only mode) and request quotes."
+msgstr ""
+"Sí. El «modo catálogo» y el formulario de presupuesto son interruptores "
+"independientes: desactiva el modo catálogo y los clientes podrán tanto "
+"comprar a precios ocultos hasta iniciar sesión (en modo solo invitados) como"
+" solicitar un presupuesto."
+
+#: src/Admin/HelpPage.php:147 src/Admin/SettingsPage.php:149 src/Admin/SettingsPage.php:204
+msgid "Catalog mode"
+msgstr "Modo catálogo"
+
+#: src/Admin/HelpPage.php:149
+msgid "What exactly does catalog mode disable?"
+msgstr "¿Qué desactiva exactamente el modo catálogo?"
+
+#: src/Admin/HelpPage.php:150
+msgid ""
+"Products stop being purchasable: add-to-cart buttons disappear from classic "
+"AND block templates, shop-loop buttons become links to the product page "
+"(where the quote form lives), and the Store API rejects cart writes with an "
+"error — so the API cannot be used as a side door around the missing button."
+msgstr ""
+"Los productos dejan de ser comprables: los botones de añadir al carrito "
+"desaparecen tanto de las plantillas clásicas COMO de las de bloques, los "
+"botones del listado de la tienda se convierten en enlaces a la página del "
+"producto (donde está el formulario de presupuesto), y la Store API rechaza "
+"las escrituras al carrito con un error — así que la API no puede usarse como"
+" puerta trasera para sortear el botón ausente."
+
+#: src/Admin/HelpPage.php:153
+msgid "A customer had items in the cart before I enabled it — what happens?"
+msgstr ""
+"Un cliente tenía artículos en el carrito antes de que lo activara, ¿qué "
+"pasa?"
+
+#: src/Admin/HelpPage.php:154
+msgid ""
+"Existing cart lines show the hidden-price label instead of amounts, and "
+"checkout cannot complete because the products are no longer purchasable. New"
+" add-to-cart attempts are rejected."
+msgstr ""
+"Las líneas del carrito existentes muestran la etiqueta de precio oculto en "
+"lugar de los importes, y no se puede finalizar la compra porque los "
+"productos ya no son comprables. Los nuevos intentos de añadir al carrito se "
+"rechazan."
+
+#: src/Admin/HelpPage.php:158
+msgid "Caching, SEO & performance"
+msgstr "Caché, SEO y rendimiento"
+
+#: src/Admin/HelpPage.php:160
+msgid "Is PriceVeil safe with page caching?"
+msgstr "¿Es seguro PriceVeil con la caché de páginas?"
+
+#: src/Admin/HelpPage.php:161
+msgid ""
+"Yes — safer than CSS-based hiders, because a cached page never contained a "
+"price in the first place. The only risk is cache primed BEFORE activation. "
+"PriceVeil purges LiteSpeed, WP Rocket, W3 Total Cache, WP Super Cache, "
+"SiteGround and Cloudflare (via their hooks) automatically when you save "
+"settings; purge external CDN caches (Cloudflare APO, Varnish) once yourself "
+"after enabling."
+msgstr ""
+"Sí, es más seguro que los que ocultan con CSS, porque una página cacheada "
+"nunca llegó a contener un precio. El único riesgo es una caché generada "
+"ANTES de la activación. PriceVeil purga LiteSpeed, WP Rocket, W3 Total "
+"Cache, WP Super Cache, SiteGround y Cloudflare (mediante sus hooks) "
+"automáticamente al guardar los ajustes; purga tú mismo las cachés de CDN "
+"externas (Cloudflare APO, Varnish) una vez tras activarlo."
+
+#: src/Admin/HelpPage.php:164
+msgid "Will hiding prices hurt my Google rankings?"
+msgstr "¿Ocultar los precios perjudicará mi posicionamiento en Google?"
+
+#: src/Admin/HelpPage.php:165
+msgid ""
+"Hiding prices removes price rich-results (that is the point — otherwise "
+"Google would keep showing your prices). PriceVeil strips the Offer nodes "
+"cleanly instead of leaving invalid schema, so the rest of your product "
+"markup stays valid. Rank Math, Yoast SEO, All in One SEO and Schema & "
+"Structured Data for WP are neutralized automatically; other SEO plugins are "
+"detected and listed on the settings screen for a one-time manual check."
+msgstr ""
+"Ocultar los precios elimina los resultados enriquecidos de precio (esa es la"
+" idea: de lo contrario Google seguiría mostrando tus precios). PriceVeil "
+"elimina los nodos Offer de forma limpia en lugar de dejar un schema no "
+"válido, así que el resto del marcado de tu producto sigue siendo válido. "
+"Rank Math, Yoast SEO, All in One SEO y Schema & Structured Data for WP se "
+"neutralizan automáticamente; otros plugins de SEO se detectan y se enumeran "
+"en la pantalla de ajustes para una comprobación manual puntual."
+
+#: src/Admin/HelpPage.php:168
+msgid "Does it slow the site down?"
+msgstr "¿Ralentiza el sitio?"
+
+#: src/Admin/HelpPage.php:169
+msgid ""
+"No measurable impact: the engines are thin WordPress filters with one "
+"autoloaded settings row; there are no extra database tables and no external "
+"requests. The plugin sends nothing to any third-party service."
+msgstr ""
+"Sin impacto medible: los motores son filtros ligeros de WordPress con una "
+"única fila de ajustes autocargada; no hay tablas de base de datos "
+"adicionales ni peticiones externas. El plugin no envía nada a ningún "
+"servicio de terceros."
+
+#: src/Admin/HelpPage.php:173
+msgid "Troubleshooting"
+msgstr "Resolución de problemas"
+
+#: src/Admin/HelpPage.php:175
+msgid "I still see a price somewhere — what should I check first?"
+msgstr "Sigo viendo un precio en algún sitio, ¿qué debo comprobar primero?"
+
+#: src/Admin/HelpPage.php:176
+msgid ""
+"In order: (1) purge every cache layer (page cache, object cache, CDN) once; "
+"(2) run \"wp priceveil selftest\" — if it passes, the remaining source is "
+"outside the server-reachable set; (3) check the \"Check manually\" list on "
+"the settings screen: product feeds, custom template code calling get_price()"
+" directly, or an SEO/schema plugin we flag as not auto-stripped; (4) if you "
+"use \"Guests only\", make sure you are logged out (or use a private window) "
+"when testing."
+msgstr ""
+"Por orden: (1) vacía cada capa de caché (caché de página, caché de objetos, "
+"CDN) una vez; (2) ejecuta «wp priceveil selftest»: si pasa, el origen "
+"restante está fuera del conjunto accesible desde el servidor; (3) revisa la "
+"lista «Comprobar manualmente» de la pantalla de ajustes: feeds de productos,"
+" código de plantilla personalizado que llama a get_price() directamente o un"
+" plugin de SEO/schema que marcamos como no depurado automáticamente; (4) si "
+"usas «Solo invitados», asegúrate de haber cerrado sesión (o usa una ventana "
+"privada) al hacer las pruebas."
+
+#: src/Admin/HelpPage.php:179
+msgid "The quote form does not appear on product pages."
+msgstr "El formulario de presupuesto no aparece en las páginas de producto."
+
+#: src/Admin/HelpPage.php:180
+msgid ""
+"Check that \"Hide prices\" and \"Quote request form\" are both enabled, and "
+"that you are in the hidden audience (in Guests-only mode, log out to test). "
+"Themes that heavily rebuild the product summary may move the hook position; "
+"the [priceveil_form] shortcode works anywhere as a fallback."
+msgstr ""
+"Comprueba que «Ocultar precios» y «Formulario de solicitud de presupuesto» "
+"estén activados y que formes parte del público oculto (en el modo solo "
+"invitados, cierra sesión para probarlo). Los temas que reconstruyen mucho el"
+" resumen del producto pueden mover la posición del hook; el shortcode "
+"[priceveil_form] funciona en cualquier sitio como alternativa."
+
+#: src/Admin/HelpPage.php:183
+msgid "Quote notification emails are not arriving."
+msgstr "Los correos de aviso de presupuesto no llegan."
+
+#: src/Admin/HelpPage.php:184
+msgid ""
+"PriceVeil sends through wp_mail() like WooCommerce itself, so if order "
+"emails work, quote emails work. Test with a plugin like WP Mail Logging, "
+"verify the \"Notification email\" address, and consider an SMTP plugin if "
+"your host's PHP mail is unreliable. The request itself is never lost — it is"
+" always saved as an order first."
+msgstr ""
+"PriceVeil envía mediante wp_mail() igual que el propio WooCommerce, así que"
+" si funcionan los correos de pedido, funcionan los de presupuesto. Pruébalo "
+"con un plugin como WP Mail Logging, verifica la dirección de «Correo de "
+"aviso» y plantéate un plugin SMTP si el correo PHP de tu hosting no es "
+"fiable. La solicitud en sí nunca se pierde — siempre se guarda antes como un"
+" pedido."
+
+#: src/Admin/HelpPage.php:187
+msgid "How do I temporarily show prices again without losing my settings?"
+msgstr ""
+"¿Cómo vuelvo a mostrar los precios temporalmente sin perder mi "
+"configuración?"
+
+#: src/Admin/HelpPage.php:188
+msgid ""
+"Untick \"Hide prices\" and save — every other setting is kept. Re-enable "
+"whenever you are ready; caches are purged automatically on each save."
+msgstr ""
+"Desmarca «Ocultar precios» y guarda — el resto de ajustes se conservan. "
+"Vuelve a activarlo cuando quieras; las cachés se vacían automáticamente en "
+"cada guardado."
+
+#: src/Admin/HelpPage.php:192
+msgid "Data & uninstall"
+msgstr "Datos y desinstalación"
+
+#: src/Admin/HelpPage.php:194
+msgid "What data does the plugin store, and does it phone home?"
+msgstr ""
+"¿Qué datos almacena el plugin y envía información a servidores externos?"
+
+#: src/Admin/HelpPage.php:195
+msgid ""
+"It stores its settings as prefixed WordPress options and quote requests as "
+"normal WooCommerce orders. Nothing is ever sent to an external service — "
+"there is no tracking, no telemetry, no remote requests."
+msgstr ""
+"Guarda sus ajustes como opciones de WordPress con prefijo y las solicitudes "
+"de presupuesto como pedidos normales de WooCommerce. Nunca se envía nada a "
+"un servicio externo — no hay seguimiento, ni telemetría, ni peticiones "
+"remotas."
+
+#: src/Admin/HelpPage.php:198
+msgid "What happens when I uninstall?"
+msgstr "¿Qué ocurre cuando lo desinstalo?"
+
+#: src/Admin/HelpPage.php:199
+msgid ""
+"Deleting the plugin removes every option, capability, scheduled task and "
+"user-meta entry it created (they all share one unique prefix, so the cleanup"
+" is complete). Quote orders are intentionally KEPT — they are your business "
+"records; delete them from WooCommerce → Orders if you do not want them."
+msgstr ""
+"Al eliminar el plugin se borran todas las opciones, capacidades, tareas "
+"programadas y entradas de metadatos de usuario que creó (todas comparten un "
+"mismo prefijo único, por lo que la limpieza es completa). Los pedidos de "
+"presupuesto se CONSERVAN intencionadamente: son tus registros comerciales; "
+"elimínalos desde WooCommerce → Pedidos si no los quieres."
+
+#: src/Admin/HelpPage.php:249
+msgid ""
+"Everything support gets asked, answered once. Still stuck? Post on the "
+"support forum — we read it."
+msgstr ""
+"Todo lo que se le pregunta a soporte, respondido de una vez. ¿Sigues "
+"atascado? Publica en el foro de soporte: lo leemos."
+
+#: src/Admin/HelpPage.php:250
+msgid "Open the support forum"
+msgstr "Abrir el foro de soporte"
+
+#: src/Admin/HelpPage.php:251
+msgid "Go to settings"
+msgstr "Ir a los ajustes"
+
+#: src/Admin/HelpPage.php:263
+msgid ""
+"Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
+"site — detected SEO plugins, cache layers and the surfaces to double-check."
+msgstr ""
+"Consejo: el panel «Cobertura y estado» de la pantalla de ajustes siempre "
+"refleja TU sitio: plugins de SEO detectados, capas de caché y las "
+"superficies que conviene volver a comprobar."
+
+#: src/Admin/HelpPage.php:292
+msgid "Support snapshot"
+msgstr "Instantánea de soporte"
+
+#: src/Admin/HelpPage.php:293
+msgid ""
+"Copy this block into your support post — it answers the \"which versions?\" "
+"questions up front. It contains no personal data."
+msgstr ""
+"Copia este bloque en tu mensaje de soporte: responde de antemano a las "
+"preguntas de «¿qué versiones?». No contiene ningún dato personal."
+
+#: src/Admin/SettingsPage.php:56 src/Admin/SettingsPage.php:57 src/Admin/Ui.php:84
+msgid "PriceVeil"
+msgstr "PriceVeil"
+
+#: src/Admin/SettingsPage.php:67
+msgid "PriceVeil Settings"
+msgstr "Ajustes de PriceVeil"
+
+#: src/Admin/SettingsPage.php:68 src/Admin/Ui.php:67
+msgid "Settings"
+msgstr "Ajustes"
+
+#: src/Admin/SettingsPage.php:83 src/Admin/SettingsPage.php:297
+msgid "PriceVeil Pro"
+msgstr "PriceVeil Pro"
+
+#: src/Admin/SettingsPage.php:84
+msgid "Upgrade to Pro"
+msgstr "Cambia a Pro"
+
+#: src/Admin/SettingsPage.php:120
+msgid "You are not allowed to change these settings."
+msgstr "No tienes permiso para cambiar estos ajustes."
+
+#: src/Admin/SettingsPage.php:148
+msgid "Hiding ON"
+msgstr "Ocultación activada"
+
+#: src/Admin/SettingsPage.php:148
+msgid "Hiding OFF"
+msgstr "Ocultación DESACTIVADA"
+
+#: src/Admin/SettingsPage.php:149
+msgid "Buying enabled"
+msgstr "Compra activada"
+
+#: src/Admin/SettingsPage.php:154
+msgid "Settings saved — product and page caches were purged."
+msgstr "Ajustes guardados: se vaciaron las cachés de productos y páginas."
+
+#: src/Admin/SettingsPage.php:165
+msgid "Price hiding"
+msgstr "Ocultación de precios"
+
+#: src/Admin/SettingsPage.php:166
+msgid ""
+"Server-side removal on every surface — storefront, Store API, REST, GraphQL,"
+" schema."
+msgstr ""
+"Eliminación en el servidor en todas las superficies: tienda, Store API, "
+"REST, GraphQL y schema."
+
+#: src/Admin/SettingsPage.php:171
+msgid "Hide prices"
+msgstr "Ocultar precios"
+
+#: src/Admin/SettingsPage.php:172
+msgid "The master switch. Turning it off restores the normal store instantly."
+msgstr ""
+"El interruptor principal. Desactivarlo restaura la tienda normal al "
+"instante."
+
+#: src/Admin/SettingsPage.php:175
+msgid "Audience"
+msgstr "Audiencia"
+
+#: src/Admin/SettingsPage.php:176
+msgid "Who sees the hidden-price experience."
+msgstr "Quién ve la experiencia de precio oculto."
+
+#: src/Admin/SettingsPage.php:179
+msgid "Everyone"
+msgstr "Todos"
+
+#: src/Admin/SettingsPage.php:180
+msgid "Guests only — logged-in users see prices"
+msgstr "Solo invitados — los usuarios con sesión iniciada ven los precios"
+
+#: src/Admin/SettingsPage.php:190
+msgid "Hidden price label"
+msgstr "Etiqueta de precio oculto"
+
+#: src/Admin/SettingsPage.php:191
+msgid "Shown wherever a price used to be."
+msgstr "Se muestra allí donde antes había un precio."
+
+#: src/Admin/SettingsPage.php:198
+msgid "Catalog mode & quote requests"
+msgstr "Modo catálogo y solicitudes de presupuesto"
+
+#: src/Admin/SettingsPage.php:199
+msgid "Replace buying with a spam-protected quote funnel."
+msgstr ""
+"Sustituye la compra por un embudo de presupuesto protegido contra spam."
+
+#: src/Admin/SettingsPage.php:205
+msgid "Removes add-to-cart everywhere and rejects Store API cart writes."
+msgstr ""
+"Elimina el botón de añadir al carrito en todas partes y rechaza las "
+"escrituras en el carrito de la Store API."
+
+#: src/Admin/SettingsPage.php:211
+msgid "Quote request form"
+msgstr "Formulario de solicitud de presupuesto"
+
+#: src/Admin/SettingsPage.php:212
+msgid ""
+"Button + form on product pages; also the [priceveil_form] shortcode. "
+"Requests become non-revenue Quote orders."
+msgstr ""
+"Botón y formulario en las páginas de producto; también el shortcode "
+"[priceveil_form]. Las solicitudes se convierten en pedidos de presupuesto "
+"sin ingresos."
+
+#: src/Admin/SettingsPage.php:218
+msgid "Quote button label"
+msgstr "Etiqueta del botón de presupuesto"
+
+#: src/Admin/SettingsPage.php:226
+msgid "Notification email"
+msgstr "Correo de notificación"
+
+#: src/Admin/SettingsPage.php:227
+msgid "New requests land here — replies go straight to the customer."
+msgstr ""
+"Las nuevas solicitudes llegan aquí; las respuestas van directamente al "
+"cliente."
+
+#: src/Admin/SettingsPage.php:234
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: src/Admin/SettingsPage.php:235
+msgid "Caches are purged automatically on save."
+msgstr "Las cachés se vacían automáticamente al guardar."
+
+#: src/Admin/SettingsPage.php:298
+msgid "Turn quote requests into paid orders"
+msgstr "Convierte las solicitudes de presupuesto en pedidos pagados"
+
+#: src/Admin/SettingsPage.php:299
+msgid ""
+"Free hides your prices everywhere and fills your inbox with requests. Pro is"
+" what happens next: group pricing for your B2B customers, one-click priced "
+"quotes, and a secure accept link that becomes a paid order."
+msgstr ""
+"La versión gratuita oculta tus precios en todas partes y llena tu bandeja de"
+" entrada de solicitudes. Pro es lo que viene después: precios por grupo para"
+" tus clientes B2B, presupuestos con precio en un clic y un enlace de "
+"aceptación seguro que se convierte en un pedido pagado."
+
+#: src/Admin/SettingsPage.php:300
+msgid "Get PriceVeil Pro"
+msgstr "Consigue PriceVeil Pro"
+
+#: src/Admin/SettingsPage.php:301 src/Admin/SettingsPage.php:371
+msgid "14-day money-back guarantee"
+msgstr "Garantía de devolución de 14 días"
+
+#: src/Admin/SettingsPage.php:306
+msgid "Quote #1042"
+msgstr "Presupuesto n.º 1042"
+
+#: src/Admin/SettingsPage.php:306
+msgid "Valid 14 days"
+msgstr "Válido 14 días"
+
+#: src/Admin/SettingsPage.php:309
+msgid "Total"
+msgstr "Total"
+
+#: src/Admin/SettingsPage.php:310
+msgid "Accept quote & pay"
+msgstr "Aceptar presupuesto y pagar"
+
+#: src/Admin/SettingsPage.php:311
+msgid "Accepted — order paid"
+msgstr "Aceptado: pedido pagado"
+
+#: src/Admin/SettingsPage.php:316
+msgid "Customer groups & group pricing"
+msgstr "Grupos de clientes y precios por grupo"
+
+#: src/Admin/SettingsPage.php:316
+msgid ""
+"Retail −10%, Market −20%, Wholesale −30%: each group logs in to its own "
+"prices — consistent across storefront, Store API, REST and GraphQL — and "
+"buys directly."
+msgstr ""
+"Minorista −10 %, Mercado −20 %, Mayorista −30 %: cada grupo inicia sesión "
+"con sus propios precios (coherentes en la tienda, la Store API, REST y "
+"GraphQL) y compra directamente."
+
+#: src/Admin/SettingsPage.php:317
+msgid "Priced quotes, one click"
+msgstr "Presupuestos con precio, con un clic"
+
+#: src/Admin/SettingsPage.php:317
+msgid ""
+"Set line prices with WooCommerce's own editor, pick an expiry, hit Send. The"
+" customer accepts from a secure link and the quote becomes a payable order."
+msgstr ""
+"Establece los precios de línea con el propio editor de WooCommerce, elige "
+"una caducidad y pulsa Enviar. El cliente acepta desde un enlace seguro y el "
+"presupuesto se convierte en un pedido pagable."
+
+#: src/Admin/SettingsPage.php:318
+msgid "Targeting rules"
+msgstr "Reglas de segmentación"
+
+#: src/Admin/SettingsPage.php:318
+msgid ""
+"Hide only chosen categories or products — or everything except them — and "
+"whitelist roles that always see prices."
+msgstr ""
+"Oculta solo las categorías o productos elegidos —o todo excepto ellos— y "
+"añade a la lista blanca los perfiles que siempre ven los precios."
+
+#: src/Admin/SettingsPage.php:319
+msgid "Multi-product quote lists"
+msgstr "Listas de presupuesto con varios productos"
+
+#: src/Admin/SettingsPage.php:319
+msgid ""
+"Customers collect products into one request instead of sending one form per "
+"product. Fewer emails, bigger deals."
+msgstr ""
+"Los clientes reúnen los productos en una sola solicitud en lugar de enviar "
+"un formulario por producto. Menos correos, tratos más grandes."
+
+#: src/Admin/SettingsPage.php:320
+msgid "Expiry & reminders"
+msgstr "Caducidad y recordatorios"
+
+#: src/Admin/SettingsPage.php:320
+msgid ""
+"Quotes expire on the date you set; customers get a reminder 48 hours before."
+" No deal dies of silence."
+msgstr ""
+"Los presupuestos caducan en la fecha que establezcas; los clientes reciben "
+"un recordatorio 48 horas antes. Ningún trato muere por silencio."
+
+#: src/Admin/SettingsPage.php:321
+msgid "Extra form fields"
+msgstr "Campos de formulario adicionales"
+
+#: src/Admin/SettingsPage.php:321
+msgid ""
+"Phone, company and VAT number on the quote form, each with its own required "
+"switch — qualified leads from the first message."
+msgstr ""
+"Teléfono, empresa y número de VAT en el formulario de presupuesto, cada uno "
+"con su propio interruptor de obligatorio — leads cualificados desde el "
+"primer mensaje."
+
+#: src/Admin/SettingsPage.php:331
+msgid ""
+"Leak-tested price hiding (storefront, Store API, REST, GraphQL, schema)"
+msgstr ""
+"Ocultación de precios a prueba de fugas (tienda, Store API, REST, GraphQL, "
+"schema)"
+
+#: src/Admin/SettingsPage.php:332
+msgid "Catalog mode with Store API write rejection"
+msgstr "Modo catálogo con rechazo de escritura de la Store API"
+
+#: src/Admin/SettingsPage.php:333
+msgid "Quote request form + email notification"
+msgstr "Formulario de solicitud de presupuesto y notificación por correo"
+
+#: src/Admin/SettingsPage.php:334
+msgid "Coverage panel + WP-CLI selftest"
+msgstr "Panel de cobertura y autoprueba de WP-CLI"
+
+#: src/Admin/SettingsPage.php:335
+msgid "Hide for everyone or guests only"
+msgstr "Ocultar para todos o solo para invitados"
+
+#: src/Admin/SettingsPage.php:336
+msgid "Customer groups with percentage pricing"
+msgstr "Grupos de clientes con precios porcentuales"
+
+#: src/Admin/SettingsPage.php:337
+msgid "Category / product / role targeting rules"
+msgstr "Reglas de segmentación por categoría / producto / rol"
+
+#: src/Admin/SettingsPage.php:338
+msgid "Send priced quotes with expiry dates"
+msgstr "Envía presupuestos con precio y fechas de caducidad"
+
+#: src/Admin/SettingsPage.php:339
+msgid "Customer accept / reject → payable order"
+msgstr "El cliente acepta / rechaza → pedido pagable"
+
+#: src/Admin/SettingsPage.php:340
+msgid "Automatic instant quotes (auto-priced, auto-emailed)"
+msgstr ""
+"Presupuestos instantáneos automáticos (con precio y envío por correo "
+"automáticos)"
+
+#: src/Admin/SettingsPage.php:341
+msgid "Quote reminders before expiry"
+msgstr "Recordatorios de presupuesto antes de caducar"
+
+#: src/Admin/SettingsPage.php:342
+msgid "My Account “Quotes” page"
+msgstr "Página «Presupuestos» de Mi cuenta"
+
+#: src/Admin/SettingsPage.php:343
+msgid "Multi-product quote list"
+msgstr "Lista de presupuesto con varios productos"
+
+#: src/Admin/SettingsPage.php:344
+msgid "Extra form fields (phone, company, VAT)"
+msgstr "Campos de formulario adicionales (teléfono, empresa, VAT)"
+
+#: src/Admin/SettingsPage.php:346
+msgid "Feature"
+msgstr "Función"
+
+#: src/Admin/SettingsPage.php:346
+msgid "Free"
+msgstr "Gratis"
+
+#: src/Admin/SettingsPage.php:346
+msgid "Pro"
+msgstr "Pro"
+
+#: src/Admin/SettingsPage.php:355
+msgid "Simple pricing"
+msgstr "Precios sencillos"
+
+#: src/Admin/SettingsPage.php:357
+msgid "Single site"
+msgstr "Sitio único"
+
+#: src/Admin/SettingsPage.php:357 src/Admin/SettingsPage.php:358
+msgid "per year"
+msgstr "al año"
+
+#: src/Admin/SettingsPage.php:358
+msgid "Up to 5 sites"
+msgstr "Hasta 5 sitios"
+
+#: src/Admin/SettingsPage.php:404
+msgid "Up to 20 sites"
+msgstr "Hasta 20 sitios"
+
+#: src/Admin/SettingsPage.php:364
+msgid "Best value"
+msgstr "Mejor relación calidad-precio"
+
+#: src/Admin/SettingsPage.php:369
+msgid "Every Pro feature"
+msgstr "Todas las funciones Pro"
+
+#: src/Admin/SettingsPage.php:370
+msgid "Updates & priority support"
+msgstr "Actualizaciones y soporte prioritario"
+
+#: src/Admin/SettingsPage.php:373
+msgid "Get Pro"
+msgstr "Consigue Pro"
+
+#: src/Admin/SettingsPage.php:377
+msgid ""
+"Not for you? Every licence comes with a no-questions 14-day money-back "
+"guarantee. Keep using the free version — it stays fully functional either "
+"way."
+msgstr ""
+"¿No es para ti? Cada licencia incluye una garantía de devolución de dinero "
+"de 14 días sin preguntas. Sigue usando la versión gratuita: se mantiene "
+"totalmente funcional en cualquier caso."
+
+#: src/Admin/SettingsPage.php:380
+msgid "Purchase FAQ"
+msgstr "Preguntas frecuentes sobre la compra"
+
+#: src/Admin/SettingsPage.php:383
+msgid "What happens to my settings and quotes when I upgrade?"
+msgstr ""
+"¿Qué pasa con mis ajustes y presupuestos cuando actualizo a la versión Pro?"
+
+#: src/Admin/SettingsPage.php:384
+msgid ""
+"Everything carries over. Pro installs alongside your data — settings, "
+"existing quote orders and labels stay exactly as they are; the free plugin "
+"steps aside automatically."
+msgstr ""
+"Todo se conserva. Pro se instala junto a tus datos: los ajustes, los pedidos"
+" de presupuesto existentes y las etiquetas se mantienen exactamente igual; "
+"el plugin gratuito se aparta automáticamente."
+
+#: src/Admin/SettingsPage.php:387
+msgid "What if I let the licence expire?"
+msgstr "¿Y si dejo que la licencia caduque?"
+
+#: src/Admin/SettingsPage.php:388
+msgid ""
+"Pro features stop, updates stop, but nothing breaks: hiding, catalog mode "
+"and quote collection keep working exactly like the free version, and your "
+"data is untouched."
+msgstr ""
+"Las funciones Pro dejan de estar disponibles y las actualizaciones se "
+"detienen, pero nada se rompe: la ocultación, el modo catálogo y la "
+"recopilación de presupuestos siguen funcionando exactamente como en la "
+"versión gratuita, y tus datos permanecen intactos."
+
+#: src/Admin/SettingsPage.php:391
+msgid "Do you charge per quote or per order?"
+msgstr "¿Cobráis por presupuesto o por pedido?"
+
+#: src/Admin/SettingsPage.php:392
+msgid "No. Flat yearly licence, unlimited products, quotes and customers."
+msgstr ""
+"No. Licencia anual fija, productos, presupuestos y clientes ilimitados."
+
+#: src/Admin/SettingsPage.php:395
+msgid "Is Pro compatible with my theme, HPOS and block themes?"
+msgstr "¿Es Pro compatible con mi tema, HPOS y los temas de bloques?"
+
+#: src/Admin/SettingsPage.php:396
+msgid ""
+"Yes — Pro uses the same leak-tested engine as free (verified on Storefront, "
+"Astra, Kadence, GeneratePress, OceanWP, Botiga, Flatsome, Elementor and the "
+"block themes), and is fully HPOS-compatible."
+msgstr ""
+"Sí; Pro usa el mismo motor probado contra fugas que la versión gratuita "
+"(verificado en Storefront, Astra, Kadence, GeneratePress, OceanWP, Botiga, "
+"Flatsome, Elementor y los temas de bloques), y es totalmente compatible con "
+"HPOS."
+
+#: src/Admin/SettingsPage.php:399
+msgid "How do I get support?"
+msgstr "¿Cómo obtengo soporte?"
+
+#: src/Admin/SettingsPage.php:400
+msgid ""
+"Pro licences include priority email support with a real human. Free users "
+"are welcome on the wordpress.org forum."
+msgstr ""
+"Las licencias Pro incluyen soporte prioritario por correo con una persona "
+"real. Los usuarios de la versión gratuita son bienvenidos en el foro de "
+"wordpress.org."
+
+#: src/Admin/SettingsPage.php:410
+msgid ""
+"Every quote request you answer by hand is a sale waiting on you. Pro answers"
+" it in one click."
+msgstr ""
+"Cada solicitud de presupuesto que respondes a mano es una venta que te "
+"espera. Pro la responde con un solo clic."
+
+#: src/Admin/SettingsPage.php:411
+msgid "Upgrade now"
+msgstr "Actualizar ahora"
+
+#: src/Admin/SettingsPage.php:421
+msgid "Protected automatically"
+msgstr "Protegido automáticamente"
+
+#: src/Admin/SettingsPage.php:428
+msgid "Check manually"
+msgstr "Comprobar manualmente"
+
+#: src/Admin/SettingsPage.php:437
+msgid "Detected SEO / schema plugins:"
+msgstr "Plugins de SEO / schema detectados:"
+
+#: src/Admin/SettingsPage.php:439
+msgid ""
+"re-verifies every server-reachable surface after each WooCommerce update and"
+" fails loudly on any leak."
+msgstr ""
+"vuelve a verificar cada superficie accesible desde el servidor tras cada "
+"actualización de WooCommerce y avisa de forma clara ante cualquier "
+"filtración."
+
+#: src/Admin/Ui.php:71
+msgid "Requests"
+msgstr "Solicitudes"
+
+#: src/Admin/Ui.php:72
+msgid "Groups"
+msgstr "Grupos"
+
+#: src/Admin/Ui.php:73
+msgid "Targeting"
+msgstr "Segmentación"
+
+#: src/Admin/Ui.php:74
+msgid "Fields"
+msgstr "Campos"
+
+#: src/Admin/Ui.php:75
+msgid "Automation"
+msgstr "Automatización"
+
+#: src/Admin/Ui.php:79
+msgid "Upgrade"
+msgstr "Mejorar"
+
+#: src/Admin/Ui.php:85
+msgid "Hide Prices & Request a Quote"
+msgstr "Ocultar precios y solicitar un presupuesto"
+
+#: src/Engine/Cache.php:56
+msgid ""
+"Cloudflare APO / \"Cache Everything\": exclude /wp-json/wc/store/* and "
+"product pages, or rely on the WooCommerce cookie bypass — verify a primed "
+"page is not served to anonymous visitors."
+msgstr ""
+"Cloudflare APO / «Cache Everything»: excluye /wp-json/wc/store/* y las "
+"páginas de producto, o confía en el bypass por cookie de WooCommerce; "
+"comprueba que no se sirva una página cacheada a los visitantes anónimos."
+
+#: src/Engine/Cache.php:57
+msgid ""
+"Varnish / host FastCGI cache: ensure product + Store API responses are "
+"purged after activating or changing settings."
+msgstr ""
+"Varnish / caché FastCGI del hosting: asegúrate de que las respuestas de "
+"producto y de la Store API se purguen después de activar o cambiar los "
+"ajustes."
+
+#: src/Engine/Cache.php:58
+msgid ""
+"Hiding is applied server-side, so a freshly cached page never contains a "
+"price; the only risk is cache primed BEFORE activation — purge once after "
+"enabling."
+msgstr ""
+"La ocultación se aplica en el servidor, así que una página recién cacheada "
+"nunca contiene un precio; el único riesgo es la caché generada ANTES de la "
+"activación — vacíala una vez tras habilitarlo."
+
+#: src/Health/Scanner.php:42
+msgid ""
+"Storefront price HTML: single product, shop loop, related, grouped, variable"
+" ranges and the inline variation JSON."
+msgstr ""
+"HTML del precio en la tienda: producto individual, bucle de la tienda, "
+"relacionados, agrupados, rangos variables y el JSON de variaciones en línea."
+
+#: src/Health/Scanner.php:43
+msgid ""
+"Store API (block themes): product prices, price_html, collection price-range"
+" and cart totals — numeric fields included."
+msgstr ""
+"Store API (temas de bloques): precios de producto, price_html, rango de "
+"precios de colección y totales del carrito, incluidos los campos numéricos."
+
+#: src/Health/Scanner.php:44
+msgid ""
+"Structured data: WooCommerce core JSON-LD offers, plus Rank Math, Yoast, All"
+" in One SEO and SASWP product schema."
+msgstr ""
+"Datos estructurados: ofertas JSON-LD del núcleo de WooCommerce, además del "
+"esquema de producto de Rank Math, Yoast, All in One SEO y SASWP."
+
+#: src/Health/Scanner.php:45
+msgid ""
+"WooCommerce REST API (wc/v3, wc/v2) product and variation price fields."
+msgstr ""
+"Campos de precio de productos y variaciones de la REST API de WooCommerce "
+"(wc/v3, wc/v2)."
+
+#: src/Health/Scanner.php:46
+msgid "GraphQL (WPGraphQL / WooGraphQL) product price fields."
+msgstr "Campos de precio de producto de GraphQL (WPGraphQL / WooGraphQL)."
+
+#: src/Health/Scanner.php:47
+msgid ""
+"Cart, mini-cart and checkout price output; quote-order emails and My Account"
+" views."
+msgstr ""
+"Salida de precios en el carrito, el minicarrito y la finalización de compra;"
+" correos de pedidos de presupuesto y vistas de Mi cuenta."
+
+#: src/Health/Scanner.php:48
+msgid ""
+"Catalog mode: add-to-cart removed and Store API cart writes rejected while "
+"quoting is on."
+msgstr ""
+"Modo catálogo: se elimina el añadir al carrito y se rechazan las escrituras "
+"en el carrito de la Store API mientras el presupuesto está activo."
+
+#: src/Health/Scanner.php:59
+msgid ""
+"Product feed plugins (CTX Feed, Google Product Feed, Merchant integrations) "
+"export prices on purpose — disable product feeds while in quote mode."
+msgstr ""
+"Los plugins de feeds de productos (CTX Feed, Google Product Feed, "
+"integraciones de Merchant) exportan los precios a propósito: desactiva los "
+"feeds de productos mientras estés en modo presupuesto."
+
+#: src/Health/Scanner.php:60
+msgid ""
+"Theme or custom code that calls $product->get_price() directly bypasses "
+"display filters — check custom templates once."
+msgstr ""
+"El tema o el código personalizado que llama directamente a "
+"$product->get_price() se salta los filtros de visualización — revisa las "
+"plantillas personalizadas una vez."
+
+#: src/Health/Scanner.php:61
+msgid ""
+"Page-builder or object caches can re-serve markup rendered before activation"
+" — purge them once after enabling."
+msgstr ""
+"Las cachés de maquetadores de páginas o de objetos pueden volver a servir el"
+" marcado renderizado antes de la activación — púrgalas una vez tras "
+"activarlo."
+
+#: src/Health/Scanner.php:75
+msgid "Third-party schema: %s detected — price/offers actively stripped."
+msgstr ""
+"Schema de terceros: %s detectado — precio/ofertas eliminados activamente."
+
+#: src/Health/Scanner.php:77
+msgid ""
+"Third-party schema: %s detected — NOT auto-stripped; verify its product "
+"schema manually."
+msgstr ""
+"Schema de terceros: %s detectado — NO se elimina automáticamente; verifica "
+"su schema de producto manualmente."
+
+#: src/Quote/RequestForm.php:184
+msgid "Close"
+msgstr "Cerrar"
+
+#: src/Quote/RequestForm.php:455
+msgid "Products"
+msgstr "Productos"
+
+#: src/Quote/QuoteOrder.php:79 src/Quote/QuoteOrder.php:100 src/Quote/QuoteOrder.php:104
+msgid "Quote Request"
+msgstr "Solicitud de presupuesto"
+
+#: src/Quote/QuoteOrder.php:86
+msgid "Quote Request <span class=\"count\">(%s)</span>"
+msgid_plural "Quote Requests <span class=\"count\">(%s)</span>"
+msgstr[0] "Solicitudes de presupuesto <span class=\"count\">(%s)</span>"
+msgstr[1] "Solicitud de presupuesto <span class=\"count\">(%s)</span>"
+
+#: src/Quote/QuoteOrder.php:154
+msgid "This product is not available for quotes."
+msgstr "Este producto no está disponible para presupuestos."
+
+#: src/Quote/QuoteOrder.php:190
+msgid "PriceVeil: created from a quote request."
+msgstr "PriceVeil: creado a partir de una solicitud de presupuesto."
+
+#: src/Quote/RequestForm.php:63 assets/block.js:13
+msgid "PriceVeil Quote Form"
+msgstr "Formulario de presupuesto de PriceVeil"
+
+#: src/Quote/RequestForm.php:156
+msgid "Your name"
+msgstr "Tu nombre"
+
+#: src/Quote/RequestForm.php:158
+msgid "Email address"
+msgstr "Dirección de correo electrónico"
+
+#: src/Quote/RequestForm.php:160
+msgid "Quantity"
+msgstr "Cantidad"
+
+#: src/Quote/RequestForm.php:173
+msgid "Message (optional)"
+msgstr "Mensaje (opcional)"
+
+#: src/Quote/RequestForm.php:177
+msgid "Leave this field empty"
+msgstr "Deja este campo vacío"
+
+#: src/Quote/RequestForm.php:193
+msgid "Send request"
+msgstr "Enviar solicitud"
+
+#: src/Quote/RequestForm.php:270
+msgid "Quote requests are currently disabled."
+msgstr "Las solicitudes de presupuesto están desactivadas actualmente."
+
+#: src/Quote/RequestForm.php:274
+msgid "Security check failed — please reload the page and try again."
+msgstr ""
+"La comprobación de seguridad ha fallado — recarga la página e inténtalo de "
+"nuevo."
+
+#: src/Quote/RequestForm.php:283
+msgid "Too many requests — please try again in a few minutes."
+msgstr "Demasiadas solicitudes; inténtalo de nuevo en unos minutos."
+
+#: src/Quote/RequestForm.php:315
+msgid "Please enter your name."
+msgstr "Introduce tu nombre."
+
+#: src/Quote/RequestForm.php:318
+msgid "Please enter a valid email address."
+msgstr "Introduce una dirección de correo electrónico válida."
+
+#: src/Quote/RequestForm.php:408
+msgid "[%1$s] We received your quote request #%2$s"
+msgstr "[%1$s] Hemos recibido tu solicitud de presupuesto n.º %2$s"
+
+#: src/Quote/RequestForm.php:414
+msgid "Hi %s,"
+msgstr "Hola %s,"
+
+#: src/Quote/RequestForm.php:415
+msgid ""
+"Thank you — your quote request has been received. We will get back to you "
+"with prices shortly."
+msgstr ""
+"Gracias: hemos recibido tu solicitud de presupuesto. Te responderemos con "
+"los precios en breve."
+
+#: src/Quote/RequestForm.php:416
+msgid "Requested products"
+msgstr "Productos solicitados"
+
+#: src/Quote/RequestForm.php:417
+msgid "Follow your request"
+msgstr "Sigue tu solicitud"
+
+#: src/Quote/RequestForm.php:423
+msgid "We received your request"
+msgstr "Hemos recibido tu solicitud"
+
+#: src/Quote/RequestForm.php:449
+msgid "[%1$s] New quote request #%2$s"
+msgstr "[%1$s] Nueva solicitud de presupuesto n.º %2$s"
+
+#: src/Quote/RequestForm.php:454
+msgid "A new quote request has arrived."
+msgstr "Ha llegado una nueva solicitud de presupuesto."
+
+#: src/Quote/RequestForm.php:457
+msgid "Name: %s"
+msgstr "Nombre: %s"
+
+#: src/Quote/RequestForm.php:459
+msgid "Email: %s"
+msgstr "Correo: %s"
+
+#: src/Quote/RequestForm.php:463
+msgid "Message: %s"
+msgstr "Mensaje: %s"
+
+#: src/Quote/RequestForm.php:475
+msgid "Review & send a quote"
+msgstr "Revisar y enviar un presupuesto"
+
+#: src/Quote/RequestForm.php:480
+msgid "New quote request"
+msgstr "Nueva solicitud de presupuesto"
+
+#: src/Quote/RequestForm.php:529
+msgid ""
+"Thank you! Your quote request has been sent — we will get back to you "
+"shortly."
+msgstr ""
+"¡Gracias! Tu solicitud de presupuesto se ha enviado; nos pondremos en "
+"contacto contigo en breve."
+
+#: src/Support/Settings.php:51
+msgid "Price on request"
+msgstr "Precio a consultar"
+
+#: src/Support/Settings.php:52
+msgid "Request a quote"
+msgstr "Solicitar un presupuesto"
+
+#: assets/block.js:16
+msgid ""
+"Request-a-quote form. Leave Product ID at 0 to use the current product."
+msgstr ""
+"Formulario para solicitar un presupuesto. Deja el ID de producto en 0 para "
+"usar el producto actual."
+
+#: assets/block.js:30
+msgid "Quote form"
+msgstr "Formulario de presupuesto"
+
+#: assets/block.js:32
+msgid "Product ID (0 = current product)"
+msgstr "ID del producto (0 = producto actual)"
+
+#: assets/block.js:44
+msgid "PriceVeil — Request a quote form"
+msgstr "PriceVeil — Formulario para solicitar un presupuesto"
+
+#: assets/block.js:47
+msgid "Product ID: "
+msgstr "ID del producto: "
+
+#: assets/block.js:48
+msgid "Uses the current product on product pages."
+msgstr "Usa el producto actual en las páginas de producto."
+
+#: vendor-prefixed/hakki/woo-core/src/Activation/Guard.php:103
+msgid ""
+"%1$s needs WooCommerce %2$s or newer to be active. It has paused itself "
+"until then."
+msgstr ""
+"%1$s necesita que WooCommerce %2$s o posterior esté activo. Se ha pausado "
+"hasta entonces."
+
+#: vendor-prefixed/hakki/woo-core/src/Security/Request.php:39
+msgid "Security check failed."
+msgstr "La comprobación de seguridad ha fallado."
+
+#: vendor-prefixed/hakki/woo-core/src/Security/Request.php:43
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: priceveil-for-woocommerce.php
+msgid "Automatic"
+msgstr "Automático"

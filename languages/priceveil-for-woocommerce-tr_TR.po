@@ -1,0 +1,1433 @@
+# Turkish translation for PriceVeil.
+# Copyright (C) 2026 Eren Labs
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: PriceVeil for WooCommerce\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/priceveil-for-woocommerce\n"
+"PO-Revision-Date: 2026-07-18 21:29+0000\n"
+"Last-Translator: Eren Labs <hello@erenlabs.net>\n"
+"Language-Team: Turkish\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: priceveil-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: priceveil-for-woocommerce.php
+msgid "PriceVeil – Hide Prices & Request a Quote for WooCommerce"
+msgstr "PriceVeil – WooCommerce için Fiyatları Gizle ve Teklif İste"
+
+#. Description of the plugin
+#: priceveil-for-woocommerce.php
+msgid ""
+"Leak-tested price hiding for WooCommerce: hides prices across the "
+"storefront, Store API, structured data and more, and lets customers request "
+"a quote instead of buying."
+msgstr ""
+"WooCommerce için sızıntı testli fiyat gizleme: fiyatları mağaza, Store API, "
+"yapılandırılmış veri ve daha fazlasında gizler ve müşterilerin satın almak "
+"yerine teklif istemesine olanak tanır."
+
+#. Author of the plugin
+#: priceveil-for-woocommerce.php
+msgid "Eren Labs"
+msgstr "Eren Labs"
+
+#. Author URI of the plugin
+#: priceveil-for-woocommerce.php
+msgid "https://erenlabs.net"
+msgstr "https://erenlabs.net"
+
+#: priceveil-for-woocommerce.php:52
+msgid ""
+"PriceVeil for WooCommerce: vendor/autoload.php is missing — this is an "
+"incomplete build. Reinstall the plugin from a release zip (or run composer "
+"install in development)."
+msgstr ""
+"WooCommerce için PriceVeil: vendor/autoload.php eksik — bu, tamamlanmamış "
+"bir yapıdır. Eklentiyi bir sürüm zip'inden yeniden yükleyin (veya geliştirme"
+" ortamında composer install çalıştırın)."
+
+#: src/Admin/HelpPage.php:41
+msgid "PriceVeil Help & FAQ"
+msgstr "PriceVeil Yardım ve SSS"
+
+#: src/Admin/HelpPage.php:42 src/Admin/Ui.php:69
+msgid "Help & FAQ"
+msgstr "Yardım ve SSS"
+
+#: src/Admin/HelpPage.php:70
+msgid "Getting started"
+msgstr "Başlarken"
+
+#: src/Admin/HelpPage.php:72
+msgid "What happens right after I activate the plugin?"
+msgstr "Eklentiyi etkinleştirdikten hemen sonra ne olur?"
+
+#: src/Admin/HelpPage.php:73
+msgid ""
+"Price hiding and catalog mode switch ON immediately for the whole catalog: "
+"prices disappear from the storefront and every machine-readable surface, "
+"add-to-cart buttons are removed, and a \"Request a quote\" button with a "
+"form appears on product pages. Every switch lives under WooCommerce → "
+"PriceVeil."
+msgstr ""
+"Fiyat gizleme ve katalog modu, tüm katalog için hemen AÇILIR: fiyatlar "
+"mağazadan ve makine tarafından okunabilir her yüzeyden kaybolur, sepete ekle"
+" düğmeleri kaldırılır ve ürün sayfalarında formuyla birlikte bir \"Teklif "
+"iste\" düğmesi görünür. Her anahtar WooCommerce → PriceVeil altında yer "
+"alır."
+
+#: src/Admin/HelpPage.php:76
+msgid "How do I change the text shown instead of the price?"
+msgstr "Fiyat yerine gösterilen metni nasıl değiştiririm?"
+
+#: src/Admin/HelpPage.php:77
+msgid ""
+"WooCommerce → PriceVeil → \"Hidden price label\". The quote button text is "
+"configurable on the same screen. Both are translatable strings, so "
+"multilingual plugins can translate them too."
+msgstr ""
+"WooCommerce → PriceVeil → \"Gizli fiyat etiketi\". Teklif düğmesi metni "
+"aynı ekranda yapılandırılabilir. Her ikisi de çevrilebilir dizelerdir, bu "
+"nedenle çok dilli eklentiler de bunları çevirebilir."
+
+#: src/Admin/HelpPage.php:80
+msgid "Can logged-in customers see prices while guests cannot?"
+msgstr "Giriş yapmış müşteriler fiyatları görebilirken misafirler göremez mi?"
+
+#: src/Admin/HelpPage.php:81
+msgid ""
+"Yes. Set \"Hide prices for\" to \"Guests only\" — visitors see the hidden-"
+"price label, while any logged-in user gets normal prices and can buy as "
+"usual."
+msgstr ""
+"Evet. \"Fiyatları şunun için gizle\" seçeneğini \"Yalnızca misafirler\" "
+"olarak ayarlayın — ziyaretçiler gizli fiyat etiketini görür, giriş yapmış "
+"herhangi bir kullanıcı ise normal fiyatları alır ve her zamanki gibi satın "
+"alabilir."
+
+#: src/Admin/HelpPage.php:84
+msgid "Does it work with my theme and with block themes?"
+msgstr "Temam ve blok temalarla çalışır mı?"
+
+#: src/Admin/HelpPage.php:85
+msgid ""
+"Yes. Classic themes render prices through WooCommerce template filters, "
+"which we cover. Block themes fetch prices as raw JSON from the Store API — "
+"PriceVeil blanks the numeric fields inside those responses on the server, "
+"which is exactly the surface most price-hiding plugins miss. The engine is "
+"verified against Storefront, Twenty Twenty-Four/Five, Astra, GeneratePress, "
+"Kadence, OceanWP, Botiga, Flatsome and Elementor."
+msgstr ""
+"Evet. Klasik temalar fiyatları, bizim kapsadığımız WooCommerce şablon "
+"filtreleri aracılığıyla işler. Blok temalar fiyatları Store API'den ham JSON"
+" olarak çeker — PriceVeil bu yanıtların içindeki sayısal alanları sunucuda "
+"boşaltır ki bu, çoğu fiyat gizleme eklentisinin tam da kaçırdığı yüzeydir. "
+"Motor; Storefront, Twenty Twenty-Four/Five, Astra, GeneratePress, Kadence, "
+"OceanWP, Botiga, Flatsome ve Elementor'a karşı doğrulanmıştır."
+
+#: src/Admin/HelpPage.php:89
+msgid "What exactly is hidden (coverage)"
+msgstr "Tam olarak ne gizlenir (kapsam)"
+
+#: src/Admin/HelpPage.php:91
+msgid "Which surfaces does PriceVeil cover?"
+msgstr "PriceVeil hangi yüzeyleri kapsar?"
+
+#: src/Admin/HelpPage.php:92
+msgid ""
+"Storefront price HTML (single product, shop loop, related, grouped, variable"
+" ranges, the inline variation JSON), the Store API used by block themes "
+"(product prices, price_html, collection price-range, cart totals), "
+"WooCommerce core JSON-LD structured data plus Rank Math / Yoast / All in One"
+" SEO / SASWP product schema, the WooCommerce REST API (wc/v3 and wc/v2), "
+"GraphQL (WPGraphQL / WooGraphQL), the classic cart, mini-cart and checkout, "
+"and quote-order emails and My Account views. The full live list is on the "
+"settings screen under \"Coverage & health\"."
+msgstr ""
+"Mağaza fiyat HTML'i (tekil ürün, mağaza döngüsü, ilgili, gruplanmış, "
+"değişken aralıklar, satır içi varyasyon JSON'u), blok temaların kullandığı "
+"Store API (ürün fiyatları, price_html, koleksiyon fiyat aralığı, sepet "
+"toplamları), WooCommerce çekirdek JSON-LD yapılandırılmış verisi ile "
+"birlikte Rank Math / Yoast / All in One SEO / SASWP ürün şeması, WooCommerce"
+" REST API (wc/v3 ve wc/v2), GraphQL (WPGraphQL / WooGraphQL), klasik sepet, "
+"mini sepet ve ödeme ile teklif siparişi e-postaları ve Hesabım görünümleri. "
+"Tam canlı liste, ayarlar ekranında \"Kapsam ve sağlık\" altındadır."
+
+#: src/Admin/HelpPage.php:95
+msgid "Are the numbers really removed, or just hidden with CSS?"
+msgstr ""
+"Sayılar gerçekten kaldırılıyor mu, yoksa yalnızca CSS ile mi gizleniyor?"
+
+#: src/Admin/HelpPage.php:96
+msgid ""
+"Removed server-side, before the HTML or JSON leaves your server. View-"
+"source, cached copies and API responses contain no price at all. CSS-based "
+"hiding (what many plugins do) leaves the numbers one right-click away — "
+"PriceVeil never relies on it."
+msgstr ""
+"HTML veya JSON sunucunuzdan ayrılmadan önce sunucu tarafında kaldırılır. "
+"Kaynağı görüntüle, önbelleğe alınmış kopyalar ve API yanıtları hiçbir fiyat "
+"içermez. CSS tabanlı gizleme (birçok eklentinin yaptığı) sayıları bir sağ "
+"tık uzaklıkta bırakır — PriceVeil buna asla güvenmez."
+
+#: src/Admin/HelpPage.php:99
+msgid "Can someone read prices through the REST API with an API key?"
+msgstr ""
+"Birisi bir API anahtarıyla REST API üzerinden fiyatları okuyabilir mi?"
+
+#: src/Admin/HelpPage.php:100
+msgid ""
+"No. Product and variation price fields are blanked in wc/v3 and wc/v2 "
+"responses too, so even a read-scoped API key handed to a third-party service"
+" reveals nothing while hiding is on."
+msgstr ""
+"Hayır. Ürün ve varyasyon fiyat alanları wc/v3 ve wc/v2 yanıtlarında da "
+"boşaltılır, bu nedenle bir üçüncü taraf hizmete verilen okuma kapsamlı bir "
+"API anahtarı bile gizleme açıkken hiçbir şey açığa çıkarmaz."
+
+#: src/Admin/HelpPage.php:103
+msgid "What is NOT covered automatically?"
+msgstr "Otomatik olarak neler kapsanmaz?"
+
+#: src/Admin/HelpPage.php:104
+msgid ""
+"Three things, by design: (1) product feed plugins (Google Shopping / CTX "
+"Feed and similar) exist to export prices — disable feeds while in quote "
+"mode; (2) custom theme or snippet code that calls $product->get_price() "
+"directly and prints the raw number bypasses display filters — check custom "
+"templates once; (3) edge caches primed BEFORE activation can keep serving "
+"old HTML — purge them once after enabling. The settings screen lists these "
+"same items under \"Check manually\"."
+msgstr ""
+"Tasarım gereği üç şey: (1) ürün akışı eklentileri (Google Shopping / CTX "
+"Feed ve benzerleri) fiyatları dışa aktarmak için vardır — teklif modundayken"
+" akışları devre dışı bırakın; (2) doğrudan $product->get_price() çağıran ve "
+"ham sayıyı yazdıran özel tema veya snippet kodu görüntüleme filtrelerini "
+"atlar — özel şablonları bir kez kontrol edin; (3) etkinleştirmeden ÖNCE "
+"doldurulan uç önbellekler eski HTML'i sunmaya devam edebilir — "
+"etkinleştirdikten sonra bir kez temizleyin. Ayarlar ekranı bu aynı öğeleri "
+"\"Manuel kontrol et\" altında listeler."
+
+#: src/Admin/HelpPage.php:107
+msgid "How can I PROVE nothing leaks on my site?"
+msgstr "Sitemde hiçbir şeyin sızmadığını nasıl KANITLAYABİLİRİM?"
+
+#: src/Admin/HelpPage.php:108
+msgid ""
+"If you have WP-CLI, run \"wp priceveil selftest\". It walks every product "
+"across every server-reachable surface (price HTML, structured data, Store "
+"API product + collection price-range) and exits with an error listing any "
+"leak. Run it after every WooCommerce update. \"wp priceveil scan\" prints a"
+" detailed per-product report."
+msgstr ""
+"WP-CLI'niz varsa \"wp priceveil selftest\" komutunu çalıştırın. Her ürünü "
+"sunucudan erişilebilir her yüzeyde (fiyat HTML'i, yapılandırılmış veri, "
+"Store API ürün + koleksiyon fiyat aralığı) dolaşır ve varsa herhangi bir "
+"sızıntıyı listeleyen bir hatayla çıkar. Her WooCommerce güncellemesinden "
+"sonra çalıştırın. \"wp priceveil scan\" ayrıntılı bir ürün başına rapor "
+"yazdırır."
+
+#: src/Admin/HelpPage.php:111
+msgid "Does hiding apply inside wp-admin too?"
+msgstr "Gizleme wp-admin içinde de geçerli mi?"
+
+#: src/Admin/HelpPage.php:112
+msgid ""
+"No — you and your staff always see full prices in the WordPress admin, "
+"including order screens and reports. Hiding applies to the storefront and "
+"public APIs only."
+msgstr ""
+"Hayır — siz ve personeliniz, sipariş ekranları ve raporlar dahil olmak üzere"
+" WordPress yönetici panelinde her zaman tam fiyatları görürsünüz. Gizleme "
+"yalnızca mağaza ve herkese açık API'ler için geçerlidir."
+
+#: src/Admin/HelpPage.php:116
+msgid "Quote requests"
+msgstr "Teklif talepleri"
+
+#: src/Admin/HelpPage.php:118
+msgid "Where do quote requests end up?"
+msgstr "Teklif talepleri nereye gider?"
+
+#: src/Admin/HelpPage.php:119
+msgid ""
+"Each request becomes a native WooCommerce order with the special \"Quote "
+"Request\" status: you see it in WooCommerce → Orders like any order, but it "
+"is never counted as revenue, never marked paid, and never appears in sales "
+"reports. No extra tables are created and HPOS (High-Performance Order "
+"Storage) is fully supported."
+msgstr ""
+"Her talep, özel \"Teklif Talebi\" durumuna sahip yerel bir WooCommerce "
+"siparişine dönüşür: bunu WooCommerce → Siparişler ekranında herhangi bir "
+"sipariş gibi görürsünüz, ancak asla gelir olarak sayılmaz, asla ödendi "
+"olarak işaretlenmez ve satış raporlarında asla görünmez. Ek tablo "
+"oluşturulmaz ve HPOS (High-Performance Order Storage) tam olarak "
+"desteklenir."
+
+#: src/Admin/HelpPage.php:122
+msgid "Who gets notified of a new request, and how do I reply?"
+msgstr "Yeni bir talepten kim haberdar edilir ve nasıl yanıt veririm?"
+
+#: src/Admin/HelpPage.php:123
+msgid ""
+"Two emails go out instantly: one to the address set under \"Notification "
+"email\" (defaults to the site admin email) with Reply-To set to the customer"
+" — so answering is literally hitting Reply — and a confirmation to the "
+"customer that includes their personal quote-tracking link."
+msgstr ""
+"Anında iki e-posta gönderilir: biri, Reply-To müşteriye ayarlanmış şekilde "
+"\"Bildirim e-postası\" altında belirlenen adrese (varsayılan olarak site "
+"yöneticisi e-postası) — böylece yanıtlamak, tam anlamıyla Yanıtla'ya "
+"basmaktan ibarettir — ve müşteriye, kişisel teklif takip bağlantısını içeren"
+" bir onay."
+
+#: src/Admin/HelpPage.php:126
+msgid "What is the quote link the customer receives?"
+msgstr "Müşterinin aldığı teklif bağlantısı nedir?"
+
+#: src/Admin/HelpPage.php:127
+msgid ""
+"Each request has a private tracking page secured by a long secret key in the"
+" URL (the same mechanism WooCommerce uses for guest order pages) — no "
+"account needed. While the request is pending it shows the items without "
+"prices; when you send a priced quote it shows your prices with Accept and "
+"Decline buttons. The link is in the customer's confirmation email, and you "
+"can copy it from the order screen."
+msgstr ""
+"Her talebin, URL içindeki uzun bir gizli anahtarla korunan özel bir takip "
+"sayfası vardır (WooCommerce'in misafir sipariş sayfaları için kullandığı "
+"mekanizmanın aynısı) — hesap gerekmez. Talep beklemedeyken ürünleri fiyatsız"
+" gösterir; fiyatlı bir teklif gönderdiğinizde ise fiyatlarınızı Kabul Et ve "
+"Reddet düğmeleriyle birlikte gösterir. Bağlantı, müşterinin onay "
+"e-postasındadır ve sipariş ekranından kopyalayabilirsiniz."
+
+#: src/Admin/HelpPage.php:130
+msgid "Does the quote link require login or email verification?"
+msgstr ""
+"Teklif bağlantısı giriş yapmayı veya e-posta doğrulaması gerektiriyor mu?"
+
+#: src/Admin/HelpPage.php:131
+msgid ""
+"No — deliberately. B2B quotes get forwarded inside companies, and a login "
+"wall kills deals. While the order is in the quote flow, the secret key in "
+"the URL is the only credential (the same trust model as a password-reset "
+"link); WooCommerce's guest email-verification prompt is suppressed. The page"
+" shows only items, prices and a name, accepting still leads to payment, and "
+"an expired quote link stops working. Once the quote becomes a payable or "
+"paid order, WooCommerce's normal guest protections apply again."
+msgstr ""
+"Hayır — bilinçli olarak. B2B teklifleri şirketlerin içinde iletilir ve bir "
+"giriş engeli anlaşmaları öldürür. Sipariş teklif akışındayken, URL'deki "
+"gizli anahtar tek kimlik bilgisidir (parola sıfırlama bağlantısıyla aynı "
+"güven modeli); WooCommerce'in misafir e-posta doğrulama istemi bastırılır. "
+"Sayfa yalnızca ürünleri, fiyatları ve bir ismi gösterir, kabul etmek yine "
+"ödemeye götürür ve süresi dolmuş bir teklif bağlantısı çalışmayı durdurur. "
+"Teklif ödenebilir veya ödenmiş bir siparişe dönüştüğünde, WooCommerce'in "
+"normal misafir korumaları yeniden geçerli olur."
+
+#: src/Admin/HelpPage.php:134
+msgid "How is the public form protected from spam?"
+msgstr "Herkese açık form spam'e karşı nasıl korunur?"
+
+#: src/Admin/HelpPage.php:135
+msgid ""
+"Three layers: a WordPress nonce (blocks cross-site posts), a honeypot field "
+"invisible to humans (bots that fill it are silently dropped), and a per-IP "
+"rate limit (default 5 submissions per 10 minutes, filterable via the "
+"rate_limit hook). No CAPTCHA is needed for typical stores."
+msgstr ""
+"Üç katman: bir WordPress nonce (siteler arası gönderimleri engeller), "
+"insanların göremediği bir honeypot alanı (onu dolduran botlar sessizce "
+"elenir) ve IP başına bir hız sınırı (varsayılan olarak 10 dakikada 5 "
+"gönderim, rate_limit kancası ile filtrelenebilir). Tipik mağazalar için "
+"CAPTCHA gerekmez."
+
+#: src/Admin/HelpPage.php:138
+msgid ""
+"Can I place the quote form somewhere else (landing page, custom layout)?"
+msgstr ""
+"Teklif formunu başka bir yere (açılış sayfası, özel düzen) yerleştirebilir "
+"miyim?"
+
+#: src/Admin/HelpPage.php:139
+msgid ""
+"Yes — use the [priceveil_form product_id=\"123\"] shortcode on any page or "
+"post. Without product_id it picks up the current product on product pages."
+msgstr ""
+"Evet — herhangi bir sayfada veya yazıda [priceveil_form product_id=\"123\"]"
+" kısa kodunu kullanın. product_id olmadan, ürün sayfalarında geçerli ürünü "
+"otomatik olarak alır."
+
+#: src/Admin/HelpPage.php:142
+msgid "Can I keep purchasing enabled and still collect quotes?"
+msgstr "Satın almayı etkin tutup yine de teklif toplayabilir miyim?"
+
+#: src/Admin/HelpPage.php:143
+msgid ""
+"Yes. \"Catalog mode\" and the quote form are independent switches: turn "
+"catalog mode off and customers can both buy at hidden-until-login prices (in"
+" Guests-only mode) and request quotes."
+msgstr ""
+"Evet. \"Katalog modu\" ve teklif formu bağımsız anahtarlardır: katalog "
+"modunu kapatın; müşteriler hem (Yalnızca misafir modunda) giriş yapılana "
+"kadar gizli fiyatlarla satın alabilir hem de teklif isteyebilir."
+
+#: src/Admin/HelpPage.php:147 src/Admin/SettingsPage.php:149 src/Admin/SettingsPage.php:204
+msgid "Catalog mode"
+msgstr "Katalog modu"
+
+#: src/Admin/HelpPage.php:149
+msgid "What exactly does catalog mode disable?"
+msgstr "Katalog modu tam olarak neyi devre dışı bırakır?"
+
+#: src/Admin/HelpPage.php:150
+msgid ""
+"Products stop being purchasable: add-to-cart buttons disappear from classic "
+"AND block templates, shop-loop buttons become links to the product page "
+"(where the quote form lives), and the Store API rejects cart writes with an "
+"error — so the API cannot be used as a side door around the missing button."
+msgstr ""
+"Ürünler satın alınabilir olmaktan çıkar: sepete ekle düğmeleri hem klasik "
+"HEM DE blok şablonlarından kaybolur, mağaza döngüsü düğmeleri ürün sayfasına"
+" (teklif formunun bulunduğu yere) bağlantılara dönüşür ve Store API sepet "
+"yazma işlemlerini bir hatayla reddeder — böylece API, eksik düğmenin "
+"etrafından dolaşan bir yan kapı olarak kullanılamaz."
+
+#: src/Admin/HelpPage.php:153
+msgid "A customer had items in the cart before I enabled it — what happens?"
+msgstr ""
+"Bir müşterinin, ben etkinleştirmeden önce sepetinde ürünler vardı — ne olur?"
+
+#: src/Admin/HelpPage.php:154
+msgid ""
+"Existing cart lines show the hidden-price label instead of amounts, and "
+"checkout cannot complete because the products are no longer purchasable. New"
+" add-to-cart attempts are rejected."
+msgstr ""
+"Mevcut sepet satırları, tutarlar yerine gizli fiyat etiketini gösterir ve "
+"ürünler artık satın alınabilir olmadığından ödeme tamamlanamaz. Yeni sepete "
+"ekleme denemeleri reddedilir."
+
+#: src/Admin/HelpPage.php:158
+msgid "Caching, SEO & performance"
+msgstr "Önbellekleme, SEO ve performans"
+
+#: src/Admin/HelpPage.php:160
+msgid "Is PriceVeil safe with page caching?"
+msgstr "PriceVeil, sayfa önbelleklemesiyle güvenli mi?"
+
+#: src/Admin/HelpPage.php:161
+msgid ""
+"Yes — safer than CSS-based hiders, because a cached page never contained a "
+"price in the first place. The only risk is cache primed BEFORE activation. "
+"PriceVeil purges LiteSpeed, WP Rocket, W3 Total Cache, WP Super Cache, "
+"SiteGround and Cloudflare (via their hooks) automatically when you save "
+"settings; purge external CDN caches (Cloudflare APO, Varnish) once yourself "
+"after enabling."
+msgstr ""
+"Evet — CSS tabanlı gizleyicilerden daha güvenli, çünkü önbelleğe alınmış bir"
+" sayfa zaten en baştan hiçbir zaman fiyat içermez. Tek risk, "
+"etkinleştirmeden ÖNCE hazırlanan önbellektir. PriceVeil; LiteSpeed, WP "
+"Rocket, W3 Total Cache, WP Super Cache, SiteGround ve Cloudflare "
+"önbelleklerini (kancaları aracılığıyla) ayarları kaydettiğinizde otomatik "
+"olarak temizler; harici CDN önbelleklerini (Cloudflare APO, Varnish) "
+"etkinleştirdikten sonra bir kez kendiniz temizleyin."
+
+#: src/Admin/HelpPage.php:164
+msgid "Will hiding prices hurt my Google rankings?"
+msgstr "Fiyatları gizlemek Google sıralamalarıma zarar verir mi?"
+
+#: src/Admin/HelpPage.php:165
+msgid ""
+"Hiding prices removes price rich-results (that is the point — otherwise "
+"Google would keep showing your prices). PriceVeil strips the Offer nodes "
+"cleanly instead of leaving invalid schema, so the rest of your product "
+"markup stays valid. Rank Math, Yoast SEO, All in One SEO and Schema & "
+"Structured Data for WP are neutralized automatically; other SEO plugins are "
+"detected and listed on the settings screen for a one-time manual check."
+msgstr ""
+"Fiyatları gizlemek, fiyat zengin sonuçlarını kaldırır (asıl amaç budur — "
+"aksi takdirde Google fiyatlarınızı göstermeye devam eder). PriceVeil, "
+"geçersiz şema bırakmak yerine Offer düğümlerini temiz bir şekilde çıkarır; "
+"böylece ürün işaretlemenizin geri kalanı geçerli kalır. Rank Math, Yoast "
+"SEO, All in One SEO ve Schema & Structured Data for WP otomatik olarak "
+"etkisizleştirilir; diğer SEO eklentileri algılanır ve tek seferlik manuel "
+"bir kontrol için ayarlar ekranında listelenir."
+
+#: src/Admin/HelpPage.php:168
+msgid "Does it slow the site down?"
+msgstr "Siteyi yavaşlatır mı?"
+
+#: src/Admin/HelpPage.php:169
+msgid ""
+"No measurable impact: the engines are thin WordPress filters with one "
+"autoloaded settings row; there are no extra database tables and no external "
+"requests. The plugin sends nothing to any third-party service."
+msgstr ""
+"Ölçülebilir bir etki yok: motorlar, otomatik yüklenen tek bir ayar satırına "
+"sahip ince WordPress filtreleridir; ek veritabanı tablosu ve harici istek "
+"yoktur. Eklenti, herhangi bir üçüncü taraf hizmete hiçbir şey göndermez."
+
+#: src/Admin/HelpPage.php:173
+msgid "Troubleshooting"
+msgstr "Sorun giderme"
+
+#: src/Admin/HelpPage.php:175
+msgid "I still see a price somewhere — what should I check first?"
+msgstr "Hâlâ bir yerde fiyat görüyorum — önce neyi kontrol etmeliyim?"
+
+#: src/Admin/HelpPage.php:176
+msgid ""
+"In order: (1) purge every cache layer (page cache, object cache, CDN) once; "
+"(2) run \"wp priceveil selftest\" — if it passes, the remaining source is "
+"outside the server-reachable set; (3) check the \"Check manually\" list on "
+"the settings screen: product feeds, custom template code calling get_price()"
+" directly, or an SEO/schema plugin we flag as not auto-stripped; (4) if you "
+"use \"Guests only\", make sure you are logged out (or use a private window) "
+"when testing."
+msgstr ""
+"Sırayla: (1) her önbellek katmanını (sayfa önbelleği, nesne önbelleği, CDN) "
+"bir kez temizleyin; (2) \"wp priceveil selftest\" komutunu çalıştırın — "
+"geçerse, kalan kaynak sunucudan erişilebilir kümenin dışındadır; (3) ayarlar"
+" ekranındaki \"Manuel olarak kontrol edin\" listesini gözden geçirin: ürün "
+"beslemeleri, doğrudan get_price() çağıran özel şablon kodu ya da otomatik "
+"olarak temizlenmediğini işaretlediğimiz bir SEO/şema eklentisi; (4) "
+"\"Yalnızca misafir\" kullanıyorsanız, test ederken çıkış yapmış olduğunuzdan"
+" (veya gizli bir pencere kullandığınızdan) emin olun."
+
+#: src/Admin/HelpPage.php:179
+msgid "The quote form does not appear on product pages."
+msgstr "Teklif formu ürün sayfalarında görünmüyor."
+
+#: src/Admin/HelpPage.php:180
+msgid ""
+"Check that \"Hide prices\" and \"Quote request form\" are both enabled, and "
+"that you are in the hidden audience (in Guests-only mode, log out to test). "
+"Themes that heavily rebuild the product summary may move the hook position; "
+"the [priceveil_form] shortcode works anywhere as a fallback."
+msgstr ""
+"\"Fiyatları gizle\" ve \"Teklif talep formu\" seçeneklerinin ikisinin de "
+"etkin olduğundan ve gizli kitle içinde bulunduğunuzdan (Yalnızca misafir "
+"modunda, test etmek için çıkış yapın) emin olun. Ürün özetini büyük ölçüde "
+"yeniden oluşturan temalar kanca konumunu değiştirebilir; [priceveil_form] "
+"kısa kodu, yedek olarak her yerde çalışır."
+
+#: src/Admin/HelpPage.php:183
+msgid "Quote notification emails are not arriving."
+msgstr "Teklif bildirimi e-postaları gelmiyor."
+
+#: src/Admin/HelpPage.php:184
+msgid ""
+"PriceVeil sends through wp_mail() like WooCommerce itself, so if order "
+"emails work, quote emails work. Test with a plugin like WP Mail Logging, "
+"verify the \"Notification email\" address, and consider an SMTP plugin if "
+"your host's PHP mail is unreliable. The request itself is never lost — it is"
+" always saved as an order first."
+msgstr ""
+"PriceVeil, tıpkı WooCommerce'in kendisi gibi wp_mail() üzerinden gönderim "
+"yapar; dolayısıyla sipariş e-postaları çalışıyorsa teklif e-postaları da "
+"çalışır. WP Mail Logging gibi bir eklentiyle test edin, \"Bildirim "
+"e-postası\" adresini doğrulayın ve sunucunuzun PHP posta gönderimi güvenilir"
+" değilse bir SMTP eklentisi kullanmayı düşünün. Talebin kendisi asla "
+"kaybolmaz — her zaman önce bir sipariş olarak kaydedilir."
+
+#: src/Admin/HelpPage.php:187
+msgid "How do I temporarily show prices again without losing my settings?"
+msgstr ""
+"Ayarlarımı kaybetmeden fiyatları geçici olarak yeniden nasıl gösteririm?"
+
+#: src/Admin/HelpPage.php:188
+msgid ""
+"Untick \"Hide prices\" and save — every other setting is kept. Re-enable "
+"whenever you are ready; caches are purged automatically on each save."
+msgstr ""
+"\"Fiyatları gizle\" seçeneğinin işaretini kaldırıp kaydedin — diğer tüm "
+"ayarlar korunur. Hazır olduğunuzda dilediğiniz zaman yeniden etkinleştirin; "
+"önbellekler her kayıtta otomatik olarak temizlenir."
+
+#: src/Admin/HelpPage.php:192
+msgid "Data & uninstall"
+msgstr "Veri ve kaldırma"
+
+#: src/Admin/HelpPage.php:194
+msgid "What data does the plugin store, and does it phone home?"
+msgstr "Eklenti hangi verileri saklar ve dışarıya veri gönderir mi?"
+
+#: src/Admin/HelpPage.php:195
+msgid ""
+"It stores its settings as prefixed WordPress options and quote requests as "
+"normal WooCommerce orders. Nothing is ever sent to an external service — "
+"there is no tracking, no telemetry, no remote requests."
+msgstr ""
+"Ayarlarını ön ekli WordPress seçenekleri olarak, teklif taleplerini ise "
+"normal WooCommerce siparişleri olarak saklar. Harici bir hizmete asla hiçbir"
+" şey gönderilmez — hiçbir izleme, telemetri veya uzak istek yoktur."
+
+#: src/Admin/HelpPage.php:198
+msgid "What happens when I uninstall?"
+msgstr "Kaldırdığımda ne olur?"
+
+#: src/Admin/HelpPage.php:199
+msgid ""
+"Deleting the plugin removes every option, capability, scheduled task and "
+"user-meta entry it created (they all share one unique prefix, so the cleanup"
+" is complete). Quote orders are intentionally KEPT — they are your business "
+"records; delete them from WooCommerce → Orders if you do not want them."
+msgstr ""
+"Eklentiyi silmek, oluşturduğu her seçeneği, yeteneği, zamanlanmış görevi ve "
+"kullanıcı meta girdisini kaldırır (hepsi tek bir benzersiz ön eki paylaşır, "
+"bu nedenle temizlik eksiksizdir). Teklif siparişleri bilinçli olarak KORUNUR"
+" — bunlar sizin işletme kayıtlarınızdır; istemiyorsanız WooCommerce → "
+"Siparişler'den silin."
+
+#: src/Admin/HelpPage.php:249
+msgid ""
+"Everything support gets asked, answered once. Still stuck? Post on the "
+"support forum — we read it."
+msgstr ""
+"Desteğe sorulan her şey, bir kez yanıtlandı. Hâlâ takıldınız mı? Destek "
+"forumunda paylaşın — okuyoruz."
+
+#: src/Admin/HelpPage.php:250
+msgid "Open the support forum"
+msgstr "Destek forumunu aç"
+
+#: src/Admin/HelpPage.php:251
+msgid "Go to settings"
+msgstr "Ayarlara git"
+
+#: src/Admin/HelpPage.php:263
+msgid ""
+"Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
+"site — detected SEO plugins, cache layers and the surfaces to double-check."
+msgstr ""
+"İpucu: ayarlar ekranındaki \"Kapsam ve sağlık\" paneli her zaman SİZİN "
+"sitenizi yansıtır — algılanan SEO eklentileri, önbellek katmanları ve iki "
+"kez kontrol edilmesi gereken yüzeyler."
+
+#: src/Admin/HelpPage.php:292
+msgid "Support snapshot"
+msgstr "Destek anlık görüntüsü"
+
+#: src/Admin/HelpPage.php:293
+msgid ""
+"Copy this block into your support post — it answers the \"which versions?\" "
+"questions up front. It contains no personal data."
+msgstr ""
+"Bu bloğu destek gönderinize kopyalayın — \"hangi sürümler?\" sorularını "
+"baştan yanıtlar. Kişisel veri içermez."
+
+#: src/Admin/SettingsPage.php:56 src/Admin/SettingsPage.php:57 src/Admin/Ui.php:76
+msgid "PriceVeil"
+msgstr "PriceVeil"
+
+#: src/Admin/SettingsPage.php:67
+msgid "PriceVeil Settings"
+msgstr "PriceVeil Ayarları"
+
+#: src/Admin/SettingsPage.php:68 src/Admin/Ui.php:63
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: src/Admin/SettingsPage.php:83 src/Admin/SettingsPage.php:297
+msgid "PriceVeil Pro"
+msgstr "PriceVeil Pro"
+
+#: src/Admin/SettingsPage.php:84
+msgid "Upgrade to Pro"
+msgstr "Pro'ya Yükselt"
+
+#: src/Admin/SettingsPage.php:120
+msgid "You are not allowed to change these settings."
+msgstr "Bu ayarları değiştirme izniniz yok."
+
+#: src/Admin/SettingsPage.php:148
+msgid "Hiding ON"
+msgstr "Gizleme AÇIK"
+
+#: src/Admin/SettingsPage.php:148
+msgid "Hiding OFF"
+msgstr "Gizleme KAPALI"
+
+#: src/Admin/SettingsPage.php:149
+msgid "Buying enabled"
+msgstr "Satın alma etkin"
+
+#: src/Admin/SettingsPage.php:154
+msgid "Settings saved — product and page caches were purged."
+msgstr "Ayarlar kaydedildi — ürün ve sayfa önbellekleri temizlendi."
+
+#: src/Admin/SettingsPage.php:165
+msgid "Price hiding"
+msgstr "Fiyat gizleme"
+
+#: src/Admin/SettingsPage.php:166
+msgid ""
+"Server-side removal on every surface — storefront, Store API, REST, GraphQL,"
+" schema."
+msgstr ""
+"Her yüzeyde sunucu tarafında kaldırma — mağaza, Store API, REST, GraphQL, "
+"Schema."
+
+#: src/Admin/SettingsPage.php:171
+msgid "Hide prices"
+msgstr "Fiyatları gizle"
+
+#: src/Admin/SettingsPage.php:172
+msgid "The master switch. Turning it off restores the normal store instantly."
+msgstr "Ana anahtar. Kapatmak normal mağazayı anında geri getirir."
+
+#: src/Admin/SettingsPage.php:175
+msgid "Audience"
+msgstr "Hedef kitle"
+
+#: src/Admin/SettingsPage.php:176
+msgid "Who sees the hidden-price experience."
+msgstr "Gizli fiyat deneyimini kimin göreceği."
+
+#: src/Admin/SettingsPage.php:179
+msgid "Everyone"
+msgstr "Herkes"
+
+#: src/Admin/SettingsPage.php:180
+msgid "Guests only — logged-in users see prices"
+msgstr "Yalnızca misafirler — giriş yapmış kullanıcılar fiyatları görür"
+
+#: src/Admin/SettingsPage.php:190
+msgid "Hidden price label"
+msgstr "Gizli fiyat etiketi"
+
+#: src/Admin/SettingsPage.php:191
+msgid "Shown wherever a price used to be."
+msgstr "Eskiden fiyatın bulunduğu her yerde gösterilir."
+
+#: src/Admin/SettingsPage.php:198
+msgid "Catalog mode & quote requests"
+msgstr "Katalog modu ve teklif talepleri"
+
+#: src/Admin/SettingsPage.php:199
+msgid "Replace buying with a spam-protected quote funnel."
+msgstr "Satın almayı spam korumalı bir teklif hunisiyle değiştirin."
+
+#: src/Admin/SettingsPage.php:205
+msgid "Removes add-to-cart everywhere and rejects Store API cart writes."
+msgstr ""
+"Sepete ekle düğmesini her yerden kaldırır ve Store API sepet yazma "
+"işlemlerini reddeder."
+
+#: src/Admin/SettingsPage.php:211
+msgid "Quote request form"
+msgstr "Teklif talebi formu"
+
+#: src/Admin/SettingsPage.php:212
+msgid ""
+"Button + form on product pages; also the [priceveil_form] shortcode. "
+"Requests become non-revenue Quote orders."
+msgstr ""
+"Ürün sayfalarında düğme + form; ayrıca [priceveil_form] kısa kodu. Talepler"
+" gelir dışı Teklif siparişlerine dönüşür."
+
+#: src/Admin/SettingsPage.php:218
+msgid "Quote button label"
+msgstr "Teklif düğmesi etiketi"
+
+#: src/Admin/SettingsPage.php:226
+msgid "Notification email"
+msgstr "Bildirim e-postası"
+
+#: src/Admin/SettingsPage.php:227
+msgid "New requests land here — replies go straight to the customer."
+msgstr "Yeni talepler buraya gelir — yanıtlar doğrudan müşteriye gider."
+
+#: src/Admin/SettingsPage.php:234
+msgid "Save changes"
+msgstr "Değişiklikleri kaydet"
+
+#: src/Admin/SettingsPage.php:235
+msgid "Caches are purged automatically on save."
+msgstr "Önbellekler kaydetme sırasında otomatik olarak temizlenir."
+
+#: src/Admin/SettingsPage.php:298
+msgid "Turn quote requests into paid orders"
+msgstr "Teklif taleplerini ödenmiş siparişlere dönüştürün"
+
+#: src/Admin/SettingsPage.php:299
+msgid ""
+"Free hides your prices everywhere and fills your inbox with requests. Pro is"
+" what happens next: group pricing for your B2B customers, one-click priced "
+"quotes, and a secure accept link that becomes a paid order."
+msgstr ""
+"Ücretsiz sürüm fiyatlarınızı her yerde gizler ve gelen kutunuzu taleplerle "
+"doldurur. Pro ise bir sonraki adımdır: B2B müşterileriniz için grup "
+"fiyatlandırması, tek tıkla fiyatlandırılmış teklifler ve ödenmiş bir "
+"siparişe dönüşen güvenli bir kabul bağlantısı."
+
+#: src/Admin/SettingsPage.php:300
+msgid "Get PriceVeil Pro"
+msgstr "PriceVeil Pro'yu edinin"
+
+#: src/Admin/SettingsPage.php:301 src/Admin/SettingsPage.php:371
+msgid "14-day money-back guarantee"
+msgstr "14 günlük para iade garantisi"
+
+#: src/Admin/SettingsPage.php:306
+msgid "Quote #1042"
+msgstr "Teklif #1042"
+
+#: src/Admin/SettingsPage.php:306
+msgid "Valid 14 days"
+msgstr "14 gün geçerli"
+
+#: src/Admin/SettingsPage.php:309
+msgid "Total"
+msgstr "Toplam"
+
+#: src/Admin/SettingsPage.php:310
+msgid "Accept quote & pay"
+msgstr "Teklifi kabul et ve öde"
+
+#: src/Admin/SettingsPage.php:311
+msgid "Accepted — order paid"
+msgstr "Kabul edildi — sipariş ödendi"
+
+#: src/Admin/SettingsPage.php:316
+msgid "Customer groups & group pricing"
+msgstr "Müşteri grupları ve grup fiyatlandırması"
+
+#: src/Admin/SettingsPage.php:316
+msgid ""
+"Retail −10%, Market −20%, Wholesale −30%: each group logs in to its own "
+"prices — consistent across storefront, Store API, REST and GraphQL — and "
+"buys directly."
+msgstr ""
+"Perakende −10%, Market −20%, Toptan −30%: her grup kendi fiyatlarıyla giriş "
+"yapar — mağaza, Store API, REST ve GraphQL genelinde tutarlı — ve doğrudan "
+"satın alır."
+
+#: src/Admin/SettingsPage.php:317
+msgid "Priced quotes, one click"
+msgstr "Fiyatlandırılmış teklifler, tek tıkla"
+
+#: src/Admin/SettingsPage.php:317
+msgid ""
+"Set line prices with WooCommerce's own editor, pick an expiry, hit Send. The"
+" customer accepts from a secure link and the quote becomes a payable order."
+msgstr ""
+"Satır fiyatlarını WooCommerce'in kendi düzenleyicisiyle belirleyin, bir "
+"geçerlilik tarihi seçin, Gönder'e basın. Müşteri güvenli bir bağlantıdan "
+"kabul eder ve teklif ödenebilir bir siparişe dönüşür."
+
+#: src/Admin/SettingsPage.php:318
+msgid "Targeting rules"
+msgstr "Hedefleme kuralları"
+
+#: src/Admin/SettingsPage.php:318
+msgid ""
+"Hide only chosen categories or products — or everything except them — and "
+"whitelist roles that always see prices."
+msgstr ""
+"Yalnızca seçilen kategorileri veya ürünleri — ya da bunlar dışındaki her "
+"şeyi — gizleyin ve fiyatları her zaman gören rolleri beyaz listeye ekleyin."
+
+#: src/Admin/SettingsPage.php:319
+msgid "Multi-product quote lists"
+msgstr "Çok ürünlü teklif listeleri"
+
+#: src/Admin/SettingsPage.php:319
+msgid ""
+"Customers collect products into one request instead of sending one form per "
+"product. Fewer emails, bigger deals."
+msgstr ""
+"Müşteriler her ürün için ayrı form göndermek yerine ürünleri tek bir talepte"
+" toplar. Daha az e-posta, daha büyük anlaşmalar."
+
+#: src/Admin/SettingsPage.php:320
+msgid "Expiry & reminders"
+msgstr "Geçerlilik ve hatırlatmalar"
+
+#: src/Admin/SettingsPage.php:320
+msgid ""
+"Quotes expire on the date you set; customers get a reminder 48 hours before."
+" No deal dies of silence."
+msgstr ""
+"Teklifler belirlediğiniz tarihte sona erer; müşteriler 48 saat önce bir "
+"hatırlatma alır. Hiçbir anlaşma sessizlikten ölmez."
+
+#: src/Admin/SettingsPage.php:321
+msgid "Extra form fields"
+msgstr "Ek form alanları"
+
+#: src/Admin/SettingsPage.php:321
+msgid ""
+"Phone, company and VAT number on the quote form, each with its own required "
+"switch — qualified leads from the first message."
+msgstr ""
+"Teklif formunda telefon, şirket ve VAT numarası, her biri kendi zorunlu "
+"anahtarıyla — ilk mesajdan itibaren nitelikli müşteri adayları."
+
+#: src/Admin/SettingsPage.php:331
+msgid ""
+"Leak-tested price hiding (storefront, Store API, REST, GraphQL, schema)"
+msgstr ""
+"Sızıntı testli fiyat gizleme (mağaza, Store API, REST, GraphQL, Schema)"
+
+#: src/Admin/SettingsPage.php:332
+msgid "Catalog mode with Store API write rejection"
+msgstr "Store API yazma reddi ile katalog modu"
+
+#: src/Admin/SettingsPage.php:333
+msgid "Quote request form + email notification"
+msgstr "Teklif talebi formu + e-posta bildirimi"
+
+#: src/Admin/SettingsPage.php:334
+msgid "Coverage panel + WP-CLI selftest"
+msgstr "Kapsam paneli + WP-CLI otomatik testi"
+
+#: src/Admin/SettingsPage.php:335
+msgid "Hide for everyone or guests only"
+msgstr "Herkes için veya yalnızca misafirler için gizleyin"
+
+#: src/Admin/SettingsPage.php:336
+msgid "Customer groups with percentage pricing"
+msgstr "Yüzde fiyatlandırmalı müşteri grupları"
+
+#: src/Admin/SettingsPage.php:337
+msgid "Category / product / role targeting rules"
+msgstr "Kategori / ürün / rol hedefleme kuralları"
+
+#: src/Admin/SettingsPage.php:338
+msgid "Send priced quotes with expiry dates"
+msgstr "Geçerlilik tarihli fiyatlandırılmış teklifler gönderin"
+
+#: src/Admin/SettingsPage.php:339
+msgid "Customer accept / reject → payable order"
+msgstr "Müşteri kabul eder / reddeder → ödenebilir sipariş"
+
+#: src/Admin/SettingsPage.php:340
+msgid "Automatic instant quotes (auto-priced, auto-emailed)"
+msgstr ""
+"Otomatik anlık teklifler (otomatik fiyatlandırılır, otomatik e-postalanır)"
+
+#: src/Admin/SettingsPage.php:341
+msgid "Quote reminders before expiry"
+msgstr "Geçerlilik sona ermeden teklif hatırlatmaları"
+
+#: src/Admin/SettingsPage.php:342
+msgid "My Account “Quotes” page"
+msgstr "Hesabım “Teklifler” sayfası"
+
+#: src/Admin/SettingsPage.php:343
+msgid "Multi-product quote list"
+msgstr "Çoklu ürün teklif listesi"
+
+#: src/Admin/SettingsPage.php:344
+msgid "Extra form fields (phone, company, VAT)"
+msgstr "Ek form alanları (telefon, şirket, VAT)"
+
+#: src/Admin/SettingsPage.php:346
+msgid "Feature"
+msgstr "Özellik"
+
+#: src/Admin/SettingsPage.php:346
+msgid "Free"
+msgstr "Ücretsiz"
+
+#: src/Admin/SettingsPage.php:346
+msgid "Pro"
+msgstr "Pro"
+
+#: src/Admin/SettingsPage.php:355
+msgid "Simple pricing"
+msgstr "Basit fiyatlandırma"
+
+#: src/Admin/SettingsPage.php:357
+msgid "Single site"
+msgstr "Tek site"
+
+#: src/Admin/SettingsPage.php:357 src/Admin/SettingsPage.php:358
+msgid "per year"
+msgstr "yıllık"
+
+#: src/Admin/SettingsPage.php:358
+msgid "Up to 5 sites"
+msgstr "5 siteye kadar"
+
+#: src/Admin/SettingsPage.php:404
+msgid "Up to 20 sites"
+msgstr "20 siteye kadar"
+
+#: src/Admin/SettingsPage.php:364
+msgid "Best value"
+msgstr "En iyi değer"
+
+#: src/Admin/SettingsPage.php:369
+msgid "Every Pro feature"
+msgstr "Tüm Pro özellikleri"
+
+#: src/Admin/SettingsPage.php:370
+msgid "Updates & priority support"
+msgstr "Güncellemeler ve öncelikli destek"
+
+#: src/Admin/SettingsPage.php:373
+msgid "Get Pro"
+msgstr "Pro'yu Al"
+
+#: src/Admin/SettingsPage.php:377
+msgid ""
+"Not for you? Every licence comes with a no-questions 14-day money-back "
+"guarantee. Keep using the free version — it stays fully functional either "
+"way."
+msgstr ""
+"Size uygun değil mi? Her lisans, sorusuz sualsiz 14 günlük para iade "
+"garantisiyle gelir. Ücretsiz sürümü kullanmaya devam edin — her iki durumda "
+"da tamamen işlevsel kalır."
+
+#: src/Admin/SettingsPage.php:380
+msgid "Purchase FAQ"
+msgstr "Satın Alma SSS"
+
+#: src/Admin/SettingsPage.php:383
+msgid "What happens to my settings and quotes when I upgrade?"
+msgstr "Yükseltme yaptığımda ayarlarıma ve tekliflerime ne olur?"
+
+#: src/Admin/SettingsPage.php:384
+msgid ""
+"Everything carries over. Pro installs alongside your data — settings, "
+"existing quote orders and labels stay exactly as they are; the free plugin "
+"steps aside automatically."
+msgstr ""
+"Her şey aktarılır. Pro, verilerinizin yanına kurulur — ayarlar, mevcut "
+"teklif siparişleri ve etiketler olduğu gibi kalır; ücretsiz eklenti otomatik"
+" olarak devreden çekilir."
+
+#: src/Admin/SettingsPage.php:387
+msgid "What if I let the licence expire?"
+msgstr "Lisansımın süresi dolmasına izin verirsem ne olur?"
+
+#: src/Admin/SettingsPage.php:388
+msgid ""
+"Pro features stop, updates stop, but nothing breaks: hiding, catalog mode "
+"and quote collection keep working exactly like the free version, and your "
+"data is untouched."
+msgstr ""
+"Pro özellikleri durur, güncellemeler durur, ancak hiçbir şey bozulmaz: fiyat"
+" gizleme, katalog modu ve teklif toplama tıpkı ücretsiz sürüm gibi çalışmaya"
+" devam eder ve verilerinize dokunulmaz."
+
+#: src/Admin/SettingsPage.php:391
+msgid "Do you charge per quote or per order?"
+msgstr "Teklif başına mı yoksa sipariş başına mı ücret alıyorsunuz?"
+
+#: src/Admin/SettingsPage.php:392
+msgid "No. Flat yearly licence, unlimited products, quotes and customers."
+msgstr "Hayır. Sabit yıllık lisans, sınırsız ürün, teklif ve müşteri."
+
+#: src/Admin/SettingsPage.php:395
+msgid "Is Pro compatible with my theme, HPOS and block themes?"
+msgstr "Pro; temam, HPOS ve blok temalarla uyumlu mu?"
+
+#: src/Admin/SettingsPage.php:396
+msgid ""
+"Yes — Pro uses the same leak-tested engine as free (verified on Storefront, "
+"Astra, Kadence, GeneratePress, OceanWP, Botiga, Flatsome, Elementor and the "
+"block themes), and is fully HPOS-compatible."
+msgstr ""
+"Evet — Pro, ücretsiz sürümle aynı sızıntı testli motoru kullanır "
+"(Storefront, Astra, Kadence, GeneratePress, OceanWP, Botiga, Flatsome, "
+"Elementor ve blok temalarında doğrulanmıştır) ve tamamen HPOS uyumludur."
+
+#: src/Admin/SettingsPage.php:399
+msgid "How do I get support?"
+msgstr "Nasıl destek alırım?"
+
+#: src/Admin/SettingsPage.php:400
+msgid ""
+"Pro licences include priority email support with a real human. Free users "
+"are welcome on the wordpress.org forum."
+msgstr ""
+"Pro lisanslar, gerçek bir insanla öncelikli e-posta desteği içerir. Ücretsiz"
+" kullanıcılar wordpress.org forumunda memnuniyetle karşılanır."
+
+#: src/Admin/SettingsPage.php:410
+msgid ""
+"Every quote request you answer by hand is a sale waiting on you. Pro answers"
+" it in one click."
+msgstr ""
+"Elle yanıtladığınız her teklif talebi, sizi bekleyen bir satıştır. Pro, onu "
+"tek tıklamayla yanıtlar."
+
+#: src/Admin/SettingsPage.php:411
+msgid "Upgrade now"
+msgstr "Şimdi yükseltin"
+
+#: src/Admin/SettingsPage.php:421
+msgid "Protected automatically"
+msgstr "Otomatik olarak korunur"
+
+#: src/Admin/SettingsPage.php:428
+msgid "Check manually"
+msgstr "Manuel olarak kontrol edin"
+
+#: src/Admin/SettingsPage.php:437
+msgid "Detected SEO / schema plugins:"
+msgstr "Algılanan SEO / Schema eklentileri:"
+
+#: src/Admin/SettingsPage.php:439
+msgid ""
+"re-verifies every server-reachable surface after each WooCommerce update and"
+" fails loudly on any leak."
+msgstr ""
+"her WooCommerce güncellemesinden sonra sunucudan erişilebilen her yüzeyi "
+"yeniden doğrular ve herhangi bir sızıntıda yüksek sesle hata verir."
+
+#: src/Admin/Ui.php:66
+msgid "Requests"
+msgstr "Talepler"
+
+#: src/Admin/Ui.php:71
+msgid "Upgrade"
+msgstr "Yükselt"
+
+#: src/Admin/Ui.php:77
+msgid "Hide Prices & Request a Quote"
+msgstr "Fiyatları Gizle ve Teklif İste"
+
+#: src/Engine/Cache.php:56
+msgid ""
+"Cloudflare APO / \"Cache Everything\": exclude /wp-json/wc/store/* and "
+"product pages, or rely on the WooCommerce cookie bypass — verify a primed "
+"page is not served to anonymous visitors."
+msgstr ""
+"Cloudflare APO / \"Cache Everything\": /wp-json/wc/store/* ve ürün "
+"sayfalarını hariç tutun ya da WooCommerce çerez atlamasına güvenin — önceden"
+" hazırlanmış bir sayfanın anonim ziyaretçilere sunulmadığını doğrulayın."
+
+#: src/Engine/Cache.php:57
+msgid ""
+"Varnish / host FastCGI cache: ensure product + Store API responses are "
+"purged after activating or changing settings."
+msgstr ""
+"Varnish / sunucu FastCGI önbelleği: etkinleştirdikten veya ayarları "
+"değiştirdikten sonra ürün + Store API yanıtlarının temizlendiğinden emin "
+"olun."
+
+#: src/Engine/Cache.php:58
+msgid ""
+"Hiding is applied server-side, so a freshly cached page never contains a "
+"price; the only risk is cache primed BEFORE activation — purge once after "
+"enabling."
+msgstr ""
+"Gizleme sunucu tarafında uygulanır, bu nedenle yeni önbelleğe alınmış bir "
+"sayfa asla fiyat içermez; tek risk etkinleştirmeden ÖNCE hazırlanan "
+"önbellektir — etkinleştirdikten sonra bir kez temizleyin."
+
+#: src/Health/Scanner.php:42
+msgid ""
+"Storefront price HTML: single product, shop loop, related, grouped, variable"
+" ranges and the inline variation JSON."
+msgstr ""
+"Mağaza fiyat HTML'i: tekil ürün, mağaza döngüsü, ilgili, gruplu, değişken "
+"aralıklar ve satır içi varyasyon JSON'u."
+
+#: src/Health/Scanner.php:43
+msgid ""
+"Store API (block themes): product prices, price_html, collection price-range"
+" and cart totals — numeric fields included."
+msgstr ""
+"Store API (blok temalar): ürün fiyatları, price_html, koleksiyon fiyat "
+"aralığı ve sepet toplamları — sayısal alanlar dahil."
+
+#: src/Health/Scanner.php:44
+msgid ""
+"Structured data: WooCommerce core JSON-LD offers, plus Rank Math, Yoast, All"
+" in One SEO and SASWP product schema."
+msgstr ""
+"Yapılandırılmış veri: WooCommerce çekirdek JSON-LD teklifleri, ayrıca Rank "
+"Math, Yoast, All in One SEO ve SASWP ürün Schema'sı."
+
+#: src/Health/Scanner.php:45
+msgid ""
+"WooCommerce REST API (wc/v3, wc/v2) product and variation price fields."
+msgstr "WooCommerce REST API (wc/v3, wc/v2) ürün ve varyasyon fiyat alanları."
+
+#: src/Health/Scanner.php:46
+msgid "GraphQL (WPGraphQL / WooGraphQL) product price fields."
+msgstr "GraphQL (WPGraphQL / WooGraphQL) ürün fiyat alanları."
+
+#: src/Health/Scanner.php:47
+msgid ""
+"Cart, mini-cart and checkout price output; quote-order emails and My Account"
+" views."
+msgstr ""
+"Sepet, mini sepet ve ödeme fiyat çıktısı; teklif siparişi e-postaları ve "
+"Hesabım görünümleri."
+
+#: src/Health/Scanner.php:48
+msgid ""
+"Catalog mode: add-to-cart removed and Store API cart writes rejected while "
+"quoting is on."
+msgstr ""
+"Katalog modu: teklif özelliği açıkken sepete ekle kaldırılır ve Store API "
+"sepet yazma işlemleri reddedilir."
+
+#: src/Health/Scanner.php:59
+msgid ""
+"Product feed plugins (CTX Feed, Google Product Feed, Merchant integrations) "
+"export prices on purpose — disable product feeds while in quote mode."
+msgstr ""
+"Ürün besleme eklentileri (CTX Feed, Google Product Feed, Merchant "
+"entegrasyonları) fiyatları bilerek dışa aktarır — teklif modundayken ürün "
+"beslemelerini devre dışı bırakın."
+
+#: src/Health/Scanner.php:60
+msgid ""
+"Theme or custom code that calls $product->get_price() directly bypasses "
+"display filters — check custom templates once."
+msgstr ""
+"Doğrudan $product->get_price() çağıran tema veya özel kod, görüntüleme "
+"filtrelerini atlar — özel şablonları bir kez kontrol edin."
+
+#: src/Health/Scanner.php:61
+msgid ""
+"Page-builder or object caches can re-serve markup rendered before activation"
+" — purge them once after enabling."
+msgstr ""
+"Sayfa oluşturucu veya nesne önbellekleri, etkinleştirmeden önce oluşturulan "
+"işaretlemeyi yeniden sunabilir — etkinleştirdikten sonra bir kez temizleyin."
+
+#. translators: %s: plugin name
+#: src/Health/Scanner.php:75
+msgid "Third-party schema: %s detected — price/offers actively stripped."
+msgstr ""
+"Üçüncü taraf Schema: %s algılandı — fiyat/teklifler etkin şekilde "
+"kaldırılıyor."
+
+#. translators: %s: plugin name
+#: src/Health/Scanner.php:77
+msgid ""
+"Third-party schema: %s detected — NOT auto-stripped; verify its product "
+"schema manually."
+msgstr ""
+"Üçüncü taraf Schema: %s algılandı — otomatik kaldırılMIYOR; ürün Schema'sını"
+" manuel olarak doğrulayın."
+
+#: src/Quote/RequestForm.php:428
+msgid "Products"
+msgstr "Ürünler"
+
+msgctxt "Order status"
+#: src/Quote/QuoteOrder.php:79 src/Quote/QuoteOrder.php:100 src/Quote/QuoteOrder.php:104
+msgid "Quote Request"
+msgstr "Teklif Talebi"
+
+#. translators: %s: order count
+#: src/Quote/QuoteOrder.php:86
+msgid "Quote Request <span class=\"count\">(%s)</span>"
+msgid_plural "Quote Requests <span class=\"count\">(%s)</span>"
+msgstr[0] "Teklif Talebi <span class=\"count\">(%s)</span>"
+msgstr[1] "Teklif Talepleri <span class=\"count\">(%s)</span>"
+
+#: src/Quote/QuoteOrder.php:154
+msgid "This product is not available for quotes."
+msgstr "Bu ürün teklif için uygun değil."
+
+#: src/Quote/QuoteOrder.php:190
+msgid "PriceVeil: created from a quote request."
+msgstr "PriceVeil: bir teklif talebinden oluşturuldu."
+
+#: src/Quote/RequestForm.php:63 assets/block.js:13
+msgid "PriceVeil Quote Form"
+msgstr "PriceVeil Teklif Formu"
+
+#: src/Quote/RequestForm.php:152
+msgid "Your name"
+msgstr "Adınız"
+
+#: src/Quote/RequestForm.php:154
+msgid "Email address"
+msgstr "E-posta adresi"
+
+#: src/Quote/RequestForm.php:156
+msgid "Quantity"
+msgstr "Miktar"
+
+#: src/Quote/RequestForm.php:158
+msgid "Message (optional)"
+msgstr "Mesaj (isteğe bağlı)"
+
+#: src/Quote/RequestForm.php:172
+msgid "Leave this field empty"
+msgstr "Bu alanı boş bırakın"
+
+#: src/Quote/RequestForm.php:182
+msgid "Send request"
+msgstr "Talep gönder"
+
+#: src/Quote/RequestForm.php:243
+msgid "Quote requests are currently disabled."
+msgstr "Teklif talepleri şu anda devre dışı."
+
+#: src/Quote/RequestForm.php:247
+msgid "Security check failed — please reload the page and try again."
+msgstr ""
+"Güvenlik kontrolü başarısız oldu — lütfen sayfayı yeniden yükleyip tekrar "
+"deneyin."
+
+#: src/Quote/RequestForm.php:256
+msgid "Too many requests — please try again in a few minutes."
+msgstr "Çok fazla talep — lütfen birkaç dakika sonra tekrar deneyin."
+
+#: src/Quote/RequestForm.php:288
+msgid "Please enter your name."
+msgstr "Lütfen adınızı girin."
+
+#: src/Quote/RequestForm.php:291
+msgid "Please enter a valid email address."
+msgstr "Lütfen geçerli bir e-posta adresi girin."
+
+#. translators: 1: site name, 2: order number
+#: src/Quote/RequestForm.php:381
+msgid "[%1$s] We received your quote request #%2$s"
+msgstr "[%1$s] Teklif talebinizi aldık #%2$s"
+
+#. translators: %s: customer name
+#: src/Quote/RequestForm.php:387
+msgid "Hi %s,"
+msgstr "Merhaba %s,"
+
+#: src/Quote/RequestForm.php:388
+msgid ""
+"Thank you — your quote request has been received. We will get back to you "
+"with prices shortly."
+msgstr ""
+"Teşekkürler — teklif talebiniz alındı. Kısa süre içinde fiyatlarla size geri"
+" döneceğiz."
+
+#: src/Quote/RequestForm.php:389
+msgid "Requested products"
+msgstr "Talep edilen ürünler"
+
+#: src/Quote/RequestForm.php:390
+msgid "Follow your request"
+msgstr "Talebinizi takip edin"
+
+#: src/Quote/RequestForm.php:396
+msgid "We received your request"
+msgstr "Talebinizi aldık"
+
+#. translators: 1: site name, 2: order number
+#: src/Quote/RequestForm.php:422
+msgid "[%1$s] New quote request #%2$s"
+msgstr "[%1$s] Yeni teklif talebi #%2$s"
+
+#: src/Quote/RequestForm.php:427
+msgid "A new quote request has arrived."
+msgstr "Yeni bir teklif talebi geldi."
+
+#. translators: %s: customer name
+#: src/Quote/RequestForm.php:430
+msgid "Name: %s"
+msgstr "Ad: %s"
+
+#. translators: %s: customer email
+#: src/Quote/RequestForm.php:432
+msgid "Email: %s"
+msgstr "E-posta: %s"
+
+#. translators: %s: customer message
+#: src/Quote/RequestForm.php:436
+msgid "Message: %s"
+msgstr "Mesaj: %s"
+
+#: src/Quote/RequestForm.php:448
+msgid "Review & send a quote"
+msgstr "Teklifi inceleyip gönderin"
+
+#: src/Quote/RequestForm.php:453
+msgid "New quote request"
+msgstr "Yeni teklif talebi"
+
+#: src/Quote/RequestForm.php:502
+msgid ""
+"Thank you! Your quote request has been sent — we will get back to you "
+"shortly."
+msgstr ""
+"Teşekkürler! Teklif talebiniz gönderildi — kısa süre içinde size geri "
+"döneceğiz."
+
+#: src/Support/Settings.php:51
+msgid "Price on request"
+msgstr "Fiyat için teklif isteyin"
+
+#: src/Support/Settings.php:52
+msgid "Request a quote"
+msgstr "Teklif iste"
+
+#. translators: 1: plugin name, 2: minimum WooCommerce version
+#: vendor-prefixed/hakki/woo-core/src/Activation/Guard.php:103
+msgid ""
+"%1$s needs WooCommerce %2$s or newer to be active. It has paused itself "
+"until then."
+msgstr ""
+"%1$s, etkin olabilmek için WooCommerce %2$s veya daha yeni bir sürüme "
+"ihtiyaç duyuyor. O zamana kadar kendini duraklattı."
+
+#: vendor-prefixed/hakki/woo-core/src/Security/Request.php:39
+msgid "Security check failed."
+msgstr "Güvenlik kontrolü başarısız oldu."
+
+#: vendor-prefixed/hakki/woo-core/src/Security/Request.php:43
+msgid "You are not allowed to do this."
+msgstr "Bunu yapmanıza izin verilmiyor."
+
+#: assets/block.js:16
+msgid ""
+"Request-a-quote form. Leave Product ID at 0 to use the current product."
+msgstr ""
+"Teklif isteme formu. Geçerli ürünü kullanmak için Ürün Kimliği'ni 0 olarak "
+"bırakın."
+
+#: assets/block.js:30
+msgid "Quote form"
+msgstr "Teklif formu"
+
+#: assets/block.js:32
+msgid "Product ID (0 = current product)"
+msgstr "Ürün Kimliği (0 = geçerli ürün)"
+
+#: assets/block.js:44
+msgid "PriceVeil — Request a quote form"
+msgstr "PriceVeil — Teklif isteme formu"
+
+#: assets/block.js:47
+msgid "Product ID: "
+msgstr "Ürün Kimliği: "
+
+#: assets/block.js:48
+msgid "Uses the current product on product pages."
+msgstr "Ürün sayfalarında geçerli ürünü kullanır."
+
+#: src/Admin/Ui.php:73
+msgid "Targeting"
+msgstr "Hedefleme"
+
+#: src/Admin/Ui.php:72
+msgid "Groups"
+msgstr "Gruplar"
+
+#: src/Admin/Ui.php:74
+msgid "Fields"
+msgstr "Alanlar"
+
+#: src/Quote/RequestForm.php:184
+msgid "Close"
+msgstr "Kapat"
+
+#: priceveil-for-woocommerce.php
+msgid "Automatic"
+msgstr "Otomatik"
