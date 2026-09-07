@@ -374,3 +374,48 @@
 		opacity: 1;
 	}
 }
+
+/* ---------------------------------------------------------------------------
+   Eren Labs Store Suite — the one cross-sell on this page. Logical properties
+   throughout so it flips with the RTL locales we ship; no images and no
+   external requests, matching the rest of this stylesheet.
+   --------------------------------------------------------------------------- */
+.qg-up-suite {
+	margin: 40px 0 0;
+	padding: 28px;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+	background: #fbfbfc;
+}
+.qg-up-suite h2 { margin: 0 0 6px; font-size: 20px; }
+.qg-up-suite-sub { margin: 0 0 18px; max-width: 62ch; color: #50575e; }
+.qg-up-suite-grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 240px, 1fr ) );
+	gap: 12px;
+	margin: 0 0 18px;
+	padding: 0;
+	list-style: none;
+}
+.qg-up-suite-item {
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid #e6e7e9;
+	border-radius: 8px;
+	background: #fff;
+}
+.qg-up-suite-item strong { display: block; font-size: 14px; }
+.qg-up-suite-item span { display: block; margin-block-start: 3px; font-size: 13px; color: #50575e; }
+.qg-up-suite-item.is-mine { border-color: #c3c4c7; background: #f6f7f7; }
+.qg-up-suite-have {
+	display: inline-block;
+	margin-block-start: 3px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: #e6f4ea;
+	color: #1e6b3a;
+	font-size: 11px;
+	font-weight: 600;
+}
+.qg-up-suite-price { margin: 0 0 14px; font-weight: 600; }
+.qg-up-suite-cta { margin: 0; }

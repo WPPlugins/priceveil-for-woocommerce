@@ -290,45 +290,10 @@ msgstr ""
 msgid "What is the quote link the customer receives?"
 msgstr "Müşterinin aldığı teklif bağlantısı nedir?"
 
-#: src/Admin/HelpPage.php:127
-msgid ""
-"Each request has a private tracking page secured by a long secret key in the"
-" URL (the same mechanism WooCommerce uses for guest order pages) — no "
-"account needed. While the request is pending it shows the items without "
-"prices; when you send a priced quote it shows your prices with Accept and "
-"Decline buttons. The link is in the customer's confirmation email, and you "
-"can copy it from the order screen."
-msgstr ""
-"Her talebin, URL içindeki uzun bir gizli anahtarla korunan özel bir takip "
-"sayfası vardır (WooCommerce'in misafir sipariş sayfaları için kullandığı "
-"mekanizmanın aynısı) — hesap gerekmez. Talep beklemedeyken ürünleri fiyatsız"
-" gösterir; fiyatlı bir teklif gönderdiğinizde ise fiyatlarınızı Kabul Et ve "
-"Reddet düğmeleriyle birlikte gösterir. Bağlantı, müşterinin onay "
-"e-postasındadır ve sipariş ekranından kopyalayabilirsiniz."
-
 #: src/Admin/HelpPage.php:130
 msgid "Does the quote link require login or email verification?"
 msgstr ""
 "Teklif bağlantısı giriş yapmayı veya e-posta doğrulaması gerektiriyor mu?"
-
-#: src/Admin/HelpPage.php:131
-msgid ""
-"No — deliberately. B2B quotes get forwarded inside companies, and a login "
-"wall kills deals. While the order is in the quote flow, the secret key in "
-"the URL is the only credential (the same trust model as a password-reset "
-"link); WooCommerce's guest email-verification prompt is suppressed. The page"
-" shows only items, prices and a name, accepting still leads to payment, and "
-"an expired quote link stops working. Once the quote becomes a payable or "
-"paid order, WooCommerce's normal guest protections apply again."
-msgstr ""
-"Hayır — bilinçli olarak. B2B teklifleri şirketlerin içinde iletilir ve bir "
-"giriş engeli anlaşmaları öldürür. Sipariş teklif akışındayken, URL'deki "
-"gizli anahtar tek kimlik bilgisidir (parola sıfırlama bağlantısıyla aynı "
-"güven modeli); WooCommerce'in misafir e-posta doğrulama istemi bastırılır. "
-"Sayfa yalnızca ürünleri, fiyatları ve bir ismi gösterir, kabul etmek yine "
-"ödemeye götürür ve süresi dolmuş bir teklif bağlantısı çalışmayı durdurur. "
-"Teklif ödenebilir veya ödenmiş bir siparişe dönüştüğünde, WooCommerce'in "
-"normal misafir korumaları yeniden geçerli olur."
 
 #: src/Admin/HelpPage.php:134
 msgid "How is the public form protected from spam?"
@@ -521,21 +486,6 @@ msgstr ""
 msgid "Quote notification emails are not arriving."
 msgstr "Teklif bildirimi e-postaları gelmiyor."
 
-#: src/Admin/HelpPage.php:184
-msgid ""
-"PriceVeil sends through wp_mail() like WooCommerce itself, so if order "
-"emails work, quote emails work. Test with a plugin like WP Mail Logging, "
-"verify the \"Notification email\" address, and consider an SMTP plugin if "
-"your host's PHP mail is unreliable. The request itself is never lost — it is"
-" always saved as an order first."
-msgstr ""
-"PriceVeil, tıpkı WooCommerce'in kendisi gibi wp_mail() üzerinden gönderim "
-"yapar; dolayısıyla sipariş e-postaları çalışıyorsa teklif e-postaları da "
-"çalışır. WP Mail Logging gibi bir eklentiyle test edin, \"Bildirim "
-"e-postası\" adresini doğrulayın ve sunucunuzun PHP posta gönderimi güvenilir"
-" değilse bir SMTP eklentisi kullanmayı düşünün. Talebin kendisi asla "
-"kaybolmaz — her zaman önce bir sipariş olarak kaydedilir."
-
 #: src/Admin/HelpPage.php:187
 msgid "How do I temporarily show prices again without losing my settings?"
 msgstr ""
@@ -600,15 +550,6 @@ msgstr "Destek forumunu aç"
 #: src/Admin/HelpPage.php:251
 msgid "Go to settings"
 msgstr "Ayarlara git"
-
-#: src/Admin/HelpPage.php:263
-msgid ""
-"Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
-"site — detected SEO plugins, cache layers and the surfaces to double-check."
-msgstr ""
-"İpucu: ayarlar ekranındaki \"Kapsam ve sağlık\" paneli her zaman SİZİN "
-"sitenizi yansıtır — algılanan SEO eklentileri, önbellek katmanları ve iki "
-"kez kontrol edilmesi gereken yüzeyler."
 
 #: src/Admin/HelpPage.php:292
 msgid "Support snapshot"
@@ -812,15 +753,6 @@ msgstr ""
 #: src/Admin/SettingsPage.php:317
 msgid "Priced quotes, one click"
 msgstr "Fiyatlandırılmış teklifler, tek tıkla"
-
-#: src/Admin/SettingsPage.php:317
-msgid ""
-"Set line prices with WooCommerce's own editor, pick an expiry, hit Send. The"
-" customer accepts from a secure link and the quote becomes a payable order."
-msgstr ""
-"Satır fiyatlarını WooCommerce'in kendi düzenleyicisiyle belirleyin, bir "
-"geçerlilik tarihi seçin, Gönder'e basın. Müşteri güvenli bir bağlantıdan "
-"kabul eder ve teklif ödenebilir bir siparişe dönüşür."
 
 #: src/Admin/SettingsPage.php:318
 msgid "Targeting rules"
@@ -1431,3 +1363,47 @@ msgstr "Kapat"
 #: priceveil-for-woocommerce.php
 msgid "Automatic"
 msgstr "Otomatik"
+
+#: src/Admin/SettingsPage.php
+msgid "Eren Labs Store Suite"
+msgstr "Eren Labs Mağaza Paketi"
+
+#: src/Admin/SettingsPage.php
+msgid "One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key."
+msgstr "Tek lisans, tüm arka ofis. Her Eren Labs eklentisi — sayım, satın alma, kasa, varyasyonlar, kategoriler ve teklifler — tek anahtarla etkinleşir."
+
+#: src/Admin/SettingsPage.php
+msgid "$299 a year for all six, instead of $444 bought separately."
+msgstr "Altısı birden yılda 299 $; ayrı ayrı alınsa 444 $."
+
+#: src/Admin/SettingsPage.php
+msgid "Get the Store Suite"
+msgstr "Mağaza Paketini alın"
+
+#: src/Admin/SettingsPage.php
+msgid "You have this"
+msgstr "Bu sizde var"
+
+#: src/Admin/SettingsPage.php
+msgid "Stock counts that reconcile, with a full audit trail."
+msgstr "Tutarlı stok sayımı ve tam denetim izi."
+
+#: src/Admin/SettingsPage.php
+msgid "Purchase orders, supplier prices and goods receipts."
+msgstr "Satın alma siparişleri, tedarikçi fiyatları ve mal kabul."
+
+#: src/Admin/SettingsPage.php
+msgid "Sell at the counter, on the same stock and orders."
+msgstr "Aynı stok ve siparişler üzerinden kasada satış."
+
+#: src/Admin/SettingsPage.php
+msgid "Build and bulk-edit variations in seconds."
+msgstr "Varyasyonları saniyeler içinde oluşturun ve toplu düzenleyin."
+
+#: src/Admin/SettingsPage.php
+msgid "Categories that assign themselves by your rules."
+msgstr "Kurallarınıza göre kendini atayan kategoriler."
+
+#: src/Admin/SettingsPage.php
+msgid "Hide prices and take quote requests instead."
+msgstr "Fiyatları gizleyin, yerine teklif talebi toplayın."

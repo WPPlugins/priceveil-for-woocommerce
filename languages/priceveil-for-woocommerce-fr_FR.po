@@ -291,48 +291,11 @@ msgstr ""
 msgid "What is the quote link the customer receives?"
 msgstr "Qu'est-ce que le lien de devis que le client reçoit ?"
 
-#: src/Admin/HelpPage.php:127
-msgid ""
-"Each request has a private tracking page secured by a long secret key in the"
-" URL (the same mechanism WooCommerce uses for guest order pages) — no "
-"account needed. While the request is pending it shows the items without "
-"prices; when you send a priced quote it shows your prices with Accept and "
-"Decline buttons. The link is in the customer's confirmation email, and you "
-"can copy it from the order screen."
-msgstr ""
-"Chaque demande dispose d'une page de suivi privée sécurisée par une longue "
-"clé secrète dans l'URL (le même mécanisme que WooCommerce utilise pour les "
-"pages de commande des invités) — aucun compte requis. Tant que la demande "
-"est en attente, elle affiche les articles sans prix ; lorsque vous envoyez "
-"un devis chiffré, elle affiche vos prix avec des boutons Accepter et "
-"Refuser. Le lien figure dans l'e-mail de confirmation du client, et vous "
-"pouvez le copier depuis l'écran de la commande."
-
 #: src/Admin/HelpPage.php:130
 msgid "Does the quote link require login or email verification?"
 msgstr ""
 "Le lien de devis nécessite-t-il une connexion ou une vérification par e-mail"
 " ?"
-
-#: src/Admin/HelpPage.php:131
-msgid ""
-"No — deliberately. B2B quotes get forwarded inside companies, and a login "
-"wall kills deals. While the order is in the quote flow, the secret key in "
-"the URL is the only credential (the same trust model as a password-reset "
-"link); WooCommerce's guest email-verification prompt is suppressed. The page"
-" shows only items, prices and a name, accepting still leads to payment, and "
-"an expired quote link stops working. Once the quote becomes a payable or "
-"paid order, WooCommerce's normal guest protections apply again."
-msgstr ""
-"Non — délibérément. Les devis B2B sont transférés au sein des entreprises, "
-"et un mur de connexion tue les affaires. Tant que la commande est dans le "
-"flux de devis, la clé secrète dans l'URL est le seul justificatif (le même "
-"modèle de confiance qu'un lien de réinitialisation de mot de passe) ; "
-"l'invite de vérification d'e-mail invité de WooCommerce est supprimée. La "
-"page n'affiche que les articles, les prix et un nom, l'acceptation mène "
-"toujours au paiement, et un lien de devis expiré cesse de fonctionner. Une "
-"fois que le devis devient une commande à payer ou payée, les protections "
-"invité normales de WooCommerce s'appliquent de nouveau."
 
 #: src/Admin/HelpPage.php:134
 msgid "How is the public form protected from spam?"
@@ -533,21 +496,6 @@ msgstr ""
 msgid "Quote notification emails are not arriving."
 msgstr "Les e-mails de notification de devis n'arrivent pas."
 
-#: src/Admin/HelpPage.php:184
-msgid ""
-"PriceVeil sends through wp_mail() like WooCommerce itself, so if order "
-"emails work, quote emails work. Test with a plugin like WP Mail Logging, "
-"verify the \"Notification email\" address, and consider an SMTP plugin if "
-"your host's PHP mail is unreliable. The request itself is never lost — it is"
-" always saved as an order first."
-msgstr ""
-"PriceVeil envoie via wp_mail() comme WooCommerce lui-même, donc si les "
-"e-mails de commande fonctionnent, les e-mails de devis fonctionnent. Testez "
-"avec une extension comme WP Mail Logging, vérifiez l'adresse « E-mail de "
-"notification », et envisagez une extension SMTP si l'envoi de courrier PHP "
-"de votre hébergeur n'est pas fiable. La demande elle-même n'est jamais "
-"perdue — elle est toujours enregistrée d'abord en tant que commande."
-
 #: src/Admin/HelpPage.php:187
 msgid "How do I temporarily show prices again without losing my settings?"
 msgstr ""
@@ -617,15 +565,6 @@ msgstr "Ouvrir le forum d'assistance"
 #: src/Admin/HelpPage.php:251
 msgid "Go to settings"
 msgstr "Aller aux réglages"
-
-#: src/Admin/HelpPage.php:263
-msgid ""
-"Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
-"site — detected SEO plugins, cache layers and the surfaces to double-check."
-msgstr ""
-"Astuce : le panneau « Couverture et état » de l'écran des réglages reflète "
-"toujours VOTRE site — extensions SEO détectées, couches de cache et surfaces"
-" à revérifier."
 
 #: src/Admin/HelpPage.php:292
 msgid "Support snapshot"
@@ -835,15 +774,6 @@ msgstr ""
 #: src/Admin/SettingsPage.php:317
 msgid "Priced quotes, one click"
 msgstr "Devis chiffrés, en un clic"
-
-#: src/Admin/SettingsPage.php:317
-msgid ""
-"Set line prices with WooCommerce's own editor, pick an expiry, hit Send. The"
-" customer accepts from a secure link and the quote becomes a payable order."
-msgstr ""
-"Définissez les prix des lignes avec l'éditeur intégré de WooCommerce, "
-"choisissez une expiration, cliquez sur Envoyer. Le client accepte depuis un "
-"lien sécurisé et le devis devient une commande à payer."
 
 #: src/Admin/SettingsPage.php:318
 msgid "Targeting rules"
@@ -1460,3 +1390,47 @@ msgstr "Vous n'êtes pas autorisé à effectuer cette action."
 #: priceveil-for-woocommerce.php
 msgid "Automatic"
 msgstr "Automatique"
+
+#: src/Admin/SettingsPage.php
+msgid "Eren Labs Store Suite"
+msgstr "Eren Labs Store Suite"
+
+#: src/Admin/SettingsPage.php
+msgid "One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key."
+msgstr "Une licence, tout le back-office. Chaque extension Eren Labs — inventaire, achats, caisse, variations, catégories et devis — s’active avec une seule clé."
+
+#: src/Admin/SettingsPage.php
+msgid "$299 a year for all six, instead of $444 bought separately."
+msgstr "299 $ par an pour les six, au lieu de 444 $ achetés séparément."
+
+#: src/Admin/SettingsPage.php
+msgid "Get the Store Suite"
+msgstr "Obtenir le Store Suite"
+
+#: src/Admin/SettingsPage.php
+msgid "You have this"
+msgstr "Vous l’avez déjà"
+
+#: src/Admin/SettingsPage.php
+msgid "Stock counts that reconcile, with a full audit trail."
+msgstr "Des inventaires qui tombent juste, avec piste d’audit complète."
+
+#: src/Admin/SettingsPage.php
+msgid "Purchase orders, supplier prices and goods receipts."
+msgstr "Bons de commande, prix fournisseurs et réceptions."
+
+#: src/Admin/SettingsPage.php
+msgid "Sell at the counter, on the same stock and orders."
+msgstr "Vendez au comptoir, sur le même stock et les mêmes commandes."
+
+#: src/Admin/SettingsPage.php
+msgid "Build and bulk-edit variations in seconds."
+msgstr "Créez et modifiez des variations en masse en quelques secondes."
+
+#: src/Admin/SettingsPage.php
+msgid "Categories that assign themselves by your rules."
+msgstr "Des catégories qui s’attribuent selon vos règles."
+
+#: src/Admin/SettingsPage.php
+msgid "Hide prices and take quote requests instead."
+msgstr "Masquez les prix et recevez des demandes de devis."

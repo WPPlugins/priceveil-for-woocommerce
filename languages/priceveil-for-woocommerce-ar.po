@@ -271,42 +271,9 @@ msgstr ""
 msgid "What is the quote link the customer receives?"
 msgstr "ما هو رابط عرض السعر الذي يستلمه العميل؟"
 
-#: src/Admin/HelpPage.php:127
-msgid ""
-"Each request has a private tracking page secured by a long secret key in the"
-" URL (the same mechanism WooCommerce uses for guest order pages) — no "
-"account needed. While the request is pending it shows the items without "
-"prices; when you send a priced quote it shows your prices with Accept and "
-"Decline buttons. The link is in the customer's confirmation email, and you "
-"can copy it from the order screen."
-msgstr ""
-"لكل طلب صفحة تتبع خاصة محمية بمفتاح سري طويل في الـ URL (نفس الآلية التي "
-"تستخدمها WooCommerce لصفحات طلبات الضيوف) — دون الحاجة إلى حساب. أثناء "
-"انتظار الطلب تعرض الصفحة العناصر دون أسعار؛ وعند إرسال عرض سعر مُسعّر تعرض "
-"أسعارك مع زرَّي القبول والرفض. يوجد الرابط في رسالة تأكيد العميل، ويمكنك "
-"نسخه من شاشة الطلب."
-
 #: src/Admin/HelpPage.php:130
 msgid "Does the quote link require login or email verification?"
 msgstr "هل يتطلب رابط عرض السعر تسجيل الدخول أو التحقق من البريد الإلكتروني؟"
-
-#: src/Admin/HelpPage.php:131
-msgid ""
-"No — deliberately. B2B quotes get forwarded inside companies, and a login "
-"wall kills deals. While the order is in the quote flow, the secret key in "
-"the URL is the only credential (the same trust model as a password-reset "
-"link); WooCommerce's guest email-verification prompt is suppressed. The page"
-" shows only items, prices and a name, accepting still leads to payment, and "
-"an expired quote link stops working. Once the quote becomes a payable or "
-"paid order, WooCommerce's normal guest protections apply again."
-msgstr ""
-"لا — عمداً. تُعاد عروض الأسعار بين الشركات (B2B) داخل المؤسسات، وجدار تسجيل "
-"الدخول يُفسد الصفقات. أثناء وجود الطلب في مسار عرض السعر، يكون المفتاح السري"
-" في عنوان URL هو بيانات الاعتماد الوحيدة (نموذج الثقة نفسه المستخدم في رابط "
-"إعادة تعيين كلمة المرور)؛ ويُلغى طلب التحقق من بريد الزائر في WooCommerce. "
-"تعرض الصفحة العناصر والأسعار والاسم فقط، ويظل القبول يقود إلى الدفع، ويتوقف "
-"رابط عرض السعر المنتهي عن العمل. وبمجرد أن يصبح عرض السعر طلباً قابلاً للدفع"
-" أو مدفوعاً، تُطبَّق حماية الزوار المعتادة في WooCommerce من جديد."
 
 #: src/Admin/HelpPage.php:134
 msgid "How is the public form protected from spam?"
@@ -489,20 +456,6 @@ msgstr ""
 msgid "Quote notification emails are not arriving."
 msgstr "رسائل إشعارات عروض الأسعار لا تصل."
 
-#: src/Admin/HelpPage.php:184
-msgid ""
-"PriceVeil sends through wp_mail() like WooCommerce itself, so if order "
-"emails work, quote emails work. Test with a plugin like WP Mail Logging, "
-"verify the \"Notification email\" address, and consider an SMTP plugin if "
-"your host's PHP mail is unreliable. The request itself is never lost — it is"
-" always saved as an order first."
-msgstr ""
-"يُرسِل PriceVeil عبر wp_mail() مثل WooCommerce نفسها، لذا إذا كانت رسائل "
-"الطلبات تعمل، فإن رسائل عروض الأسعار تعمل. اختبر باستخدام إضافة مثل WP Mail "
-"Logging، وتحقق من عنوان \"بريد الإشعار\" الإلكتروني، وفكّر في إضافة SMTP إذا"
-" كان بريد PHP لدى مضيفك غير موثوق. لا يُفقَد الطلب نفسه أبدًا — إذ يُحفَظ "
-"دائمًا كطلب أولًا."
-
 #: src/Admin/HelpPage.php:187
 msgid "How do I temporarily show prices again without losing my settings?"
 msgstr "كيف أُظهر الأسعار مؤقتاً مرة أخرى دون فقدان إعداداتي؟"
@@ -564,15 +517,6 @@ msgstr "افتح منتدى الدعم"
 #: src/Admin/HelpPage.php:251
 msgid "Go to settings"
 msgstr "الانتقال إلى الإعدادات"
-
-#: src/Admin/HelpPage.php:263
-msgid ""
-"Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
-"site — detected SEO plugins, cache layers and the surfaces to double-check."
-msgstr ""
-"نصيحة: تعكس لوحة \"التغطية والصحة\" في شاشة الإعدادات دائماً موقعك أنت — "
-"إضافات SEO المكتشفة، وطبقات التخزين المؤقت، والأسطح التي يجب التحقق منها مرة"
-" أخرى."
 
 #: src/Admin/HelpPage.php:292
 msgid "Support snapshot"
@@ -773,15 +717,6 @@ msgstr ""
 #: src/Admin/SettingsPage.php:317
 msgid "Priced quotes, one click"
 msgstr "عروض أسعار مُسعّرة بنقرة واحدة"
-
-#: src/Admin/SettingsPage.php:317
-msgid ""
-"Set line prices with WooCommerce's own editor, pick an expiry, hit Send. The"
-" customer accepts from a secure link and the quote becomes a payable order."
-msgstr ""
-"حدّد أسعار البنود باستخدام محرّر WooCommerce نفسه، واختر تاريخ انتهاء "
-"الصلاحية، واضغط إرسال. يقبل العميل من رابط آمن ويتحول عرض السعر إلى طلب قابل"
-" للدفع."
 
 #: src/Admin/SettingsPage.php:318
 msgid "Targeting rules"
@@ -1380,3 +1315,47 @@ msgstr "غير مسموح لك بالقيام بذلك."
 #: priceveil-for-woocommerce.php
 msgid "Automatic"
 msgstr "تلقائي"
+
+#: src/Admin/SettingsPage.php
+msgid "Eren Labs Store Suite"
+msgstr "حزمة متجر Eren Labs"
+
+#: src/Admin/SettingsPage.php
+msgid "One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key."
+msgstr "ترخيص واحد لكل المكتب الخلفي. كل إضافة من Eren Labs — الجرد والشراء ونقطة البيع والمتغيرات والفئات وعروض الأسعار — تُفعَّل بمفتاح واحد."
+
+#: src/Admin/SettingsPage.php
+msgid "$299 a year for all six, instead of $444 bought separately."
+msgstr "299 دولارًا سنويًا للستة جميعًا بدلًا من 444 دولارًا عند الشراء منفصلة."
+
+#: src/Admin/SettingsPage.php
+msgid "Get the Store Suite"
+msgstr "احصل على حزمة المتجر"
+
+#: src/Admin/SettingsPage.php
+msgid "You have this"
+msgstr "لديك هذه بالفعل"
+
+#: src/Admin/SettingsPage.php
+msgid "Stock counts that reconcile, with a full audit trail."
+msgstr "جرد مخزون متوافق مع سجل تدقيق كامل."
+
+#: src/Admin/SettingsPage.php
+msgid "Purchase orders, supplier prices and goods receipts."
+msgstr "أوامر الشراء وأسعار المورّدين واستلام البضائع."
+
+#: src/Admin/SettingsPage.php
+msgid "Sell at the counter, on the same stock and orders."
+msgstr "البيع على الطاولة بالاعتماد على المخزون والطلبات نفسها."
+
+#: src/Admin/SettingsPage.php
+msgid "Build and bulk-edit variations in seconds."
+msgstr "أنشئ المتغيرات وحرّرها جماعيًا في ثوانٍ."
+
+#: src/Admin/SettingsPage.php
+msgid "Categories that assign themselves by your rules."
+msgstr "فئات تُسنِد نفسها وفق قواعدك."
+
+#: src/Admin/SettingsPage.php
+msgid "Hide prices and take quote requests instead."
+msgstr "أخفِ الأسعار واستقبل طلبات عروض الأسعار بدلًا منها."

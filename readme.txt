@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,10 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 5. Honest coverage reporting — every surface the plugin protects automatically, and the few you should check yourself.
 
 == Changelog ==
+
+= 1.0.6 =
+* New: Eren Labs Store Suite — the upgrade screen now shows the six-plugin suite and its single-licence bundle.
+* New: the plugin accepts a Store Suite bundle licence; one key activates every Eren Labs plugin installed on the site.
 
 = 1.0.5 =
 * Compatibility: tested up to WooCommerce 11.1.

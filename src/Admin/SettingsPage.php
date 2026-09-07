@@ -332,6 +332,11 @@ final class SettingsPage {
 		// to go and find it again. Measured: this URL answers 200 directly, with
 		// no redirect, and carries the pricing and checkout the CTA promises.
 		$url = 'https://erenlabs.net/plugins/priceveil/';
+		// Store Suite bundle checkout. Hardcoded rather than read off the SDK:
+		// this screen ships in the FREE build, where the bundle ids live in the
+		// init config but no licence context does. Filterable so the landing page
+		// can be swapped without a release.
+		$suite_url = (string) apply_filters( 'priceveil_suite_url', 'https://checkout.freemius.com/bundle/38966/plan/64757/' );
 
 		echo '<div class="wrap qg-wrap qg-up">';
 		Ui::header( $this->core, 'upgrade' );
@@ -456,6 +461,40 @@ final class SettingsPage {
 		/* ---- closing band ---- */
 		echo '<div class="qg-up-band"><p>' . esc_html__( 'Every quote request you answer by hand is a sale waiting on you. Pro answers it in one click.', 'priceveil-for-woocommerce' ) . '</p>';
 		echo '<a class="qg-up-cta" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Upgrade now', 'priceveil-for-woocommerce' ) . '</a></div>';
+		// --- Eren Labs Store Suite: the single cross-sell this screen carries. ---
+		echo '<section class="qg-up-suite">';
+		echo '<h2>' . esc_html__( 'Eren Labs Store Suite', 'priceveil-for-woocommerce' ) . '</h2>';
+		echo '<p class="qg-up-suite-sub">' . esc_html__( 'One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key.', 'priceveil-for-woocommerce' ) . '</p>';
+		echo '<ul class="qg-up-suite-grid">';
+		echo '<li class="qg-up-suite-item">';
+		echo '<strong>Stocktake</strong>';
+		echo '<span>' . esc_html__( 'Stock counts that reconcile, with a full audit trail.', 'priceveil-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="qg-up-suite-item">';
+		echo '<strong>PurchaseDesk</strong>';
+		echo '<span>' . esc_html__( 'Purchase orders, supplier prices and goods receipts.', 'priceveil-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="qg-up-suite-item">';
+		echo '<strong>Retail POS</strong>';
+		echo '<span>' . esc_html__( 'Sell at the counter, on the same stock and orders.', 'priceveil-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="qg-up-suite-item">';
+		echo '<strong>Quick Variable Products</strong>';
+		echo '<span>' . esc_html__( 'Build and bulk-edit variations in seconds.', 'priceveil-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="qg-up-suite-item">';
+		echo '<strong>Smart Categories</strong>';
+		echo '<span>' . esc_html__( 'Categories that assign themselves by your rules.', 'priceveil-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="qg-up-suite-item is-mine">';
+		echo '<strong>PriceVeil</strong>';
+		echo '<span class="qg-up-suite-have">' . esc_html__( 'You have this', 'priceveil-for-woocommerce' ) . '</span>';
+		echo '<span>' . esc_html__( 'Hide prices and take quote requests instead.', 'priceveil-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '</ul>';
+		echo '<p class="qg-up-suite-price">' . esc_html__( '$299 a year for all six, instead of $444 bought separately.', 'priceveil-for-woocommerce' ) . '</p>';
+		echo '<p class="qg-up-suite-cta"><a class="qg-up-up-cta" href="' . esc_url( $suite_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get the Store Suite', 'priceveil-for-woocommerce' ) . '</a></p>';
+		echo '</section>';
 		echo '</div>';
 	}
 

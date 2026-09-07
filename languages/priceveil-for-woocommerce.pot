@@ -220,29 +220,8 @@ msgstr ""
 msgid "What is the quote link the customer receives?"
 msgstr ""
 
-#: src/Admin/HelpPage.php:127
-msgid ""
-"Each request has a private tracking page secured by a long secret key in the"
-" URL (the same mechanism WooCommerce uses for guest order pages) — no "
-"account needed. While the request is pending it shows the items without "
-"prices; when you send a priced quote it shows your prices with Accept and "
-"Decline buttons. The link is in the customer's confirmation email, and you "
-"can copy it from the order screen."
-msgstr ""
-
 #: src/Admin/HelpPage.php:130
 msgid "Does the quote link require login or email verification?"
-msgstr ""
-
-#: src/Admin/HelpPage.php:131
-msgid ""
-"No — deliberately. B2B quotes get forwarded inside companies, and a login "
-"wall kills deals. While the order is in the quote flow, the secret key in "
-"the URL is the only credential (the same trust model as a password-reset "
-"link); WooCommerce's guest email-verification prompt is suppressed. The page"
-" shows only items, prices and a name, accepting still leads to payment, and "
-"an expired quote link stops working. Once the quote becomes a payable or "
-"paid order, WooCommerce's normal guest protections apply again."
 msgstr ""
 
 #: src/Admin/HelpPage.php:134
@@ -384,15 +363,6 @@ msgstr ""
 msgid "Quote notification emails are not arriving."
 msgstr ""
 
-#: src/Admin/HelpPage.php:184
-msgid ""
-"PriceVeil sends through wp_mail() like WooCommerce itself, so if order "
-"emails work, quote emails work. Test with a plugin like WP Mail Logging, "
-"verify the \"Notification email\" address, and consider an SMTP plugin if "
-"your host's PHP mail is unreliable. The request itself is never lost — it is"
-" always saved as an order first."
-msgstr ""
-
 #: src/Admin/HelpPage.php:187
 msgid "How do I temporarily show prices again without losing my settings?"
 msgstr ""
@@ -442,12 +412,6 @@ msgstr ""
 
 #: src/Admin/HelpPage.php:251
 msgid "Go to settings"
-msgstr ""
-
-#: src/Admin/HelpPage.php:263
-msgid ""
-"Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
-"site — detected SEO plugins, cache layers and the surfaces to double-check."
 msgstr ""
 
 #: src/Admin/HelpPage.php:292
@@ -636,12 +600,6 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:317
 msgid "Priced quotes, one click"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:317
-msgid ""
-"Set line prices with WooCommerce's own editor, pick an expiry, hit Send. The"
-" customer accepts from a secure link and the quote becomes a payable order."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:318
@@ -1182,4 +1140,48 @@ msgstr ""
 
 #: priceveil-for-woocommerce.php
 msgid "Automatic"
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Eren Labs Store Suite"
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "$299 a year for all six, instead of $444 bought separately."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Get the Store Suite"
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "You have this"
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Stock counts that reconcile, with a full audit trail."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Purchase orders, supplier prices and goods receipts."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Sell at the counter, on the same stock and orders."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Build and bulk-edit variations in seconds."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Categories that assign themselves by your rules."
+msgstr ""
+
+#: src/Admin/SettingsPage.php
+msgid "Hide prices and take quote requests instead."
 msgstr ""
