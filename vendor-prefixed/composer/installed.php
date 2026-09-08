@@ -2,9 +2,9 @@
   'root' => 
   array (
     'name' => 'erenlabs/priceveil-for-woocommerce',
-    'pretty_version' => '1.0.0+no-version-set',
-    'version' => '1.0.0.0',
-    'reference' => NULL,
+    'pretty_version' => 'dev-backup/2026-08-31-code',
+    'version' => 'dev-backup/2026-08-31-code',
+    'reference' => '69435ed08ce1d2055c39b6b71d3e5fab7d1812cd',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 

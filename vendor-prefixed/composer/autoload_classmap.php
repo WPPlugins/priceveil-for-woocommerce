@@ -9,6 +9,8 @@ return array(
     'ErenLabs\\PriceVeil\\Vendor\\Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'ErenLabs\\PriceVeil\\Vendor\\Hakki\\WooCore\\Activation\\Guard' => $vendorDir . '/hakki/woo-core/src/Activation/Guard.php',
     'ErenLabs\\PriceVeil\\Vendor\\Hakki\\WooCore\\Core' => $vendorDir . '/hakki/woo-core/src/Core.php',
+    'ErenLabs\\PriceVeil\\Vendor\\Hakki\\WooCore\\Ecosystem\\Cost' => $vendorDir . '/hakki/woo-core/src/Ecosystem/Cost.php',
+    'ErenLabs\\PriceVeil\\Vendor\\Hakki\\WooCore\\Ecosystem\\Suite' => $vendorDir . '/hakki/woo-core/src/Ecosystem/Suite.php',
     'ErenLabs\\PriceVeil\\Vendor\\Hakki\\WooCore\\Migration\\Runner' => $vendorDir . '/hakki/woo-core/src/Migration/Runner.php',
     'ErenLabs\\PriceVeil\\Vendor\\Hakki\\WooCore\\Security\\Caps' => $vendorDir . '/hakki/woo-core/src/Security/Caps.php',
     'ErenLabs\\PriceVeil\\Vendor\\Hakki\\WooCore\\Security\\Request' => $vendorDir . '/hakki/woo-core/src/Security/Request.php',

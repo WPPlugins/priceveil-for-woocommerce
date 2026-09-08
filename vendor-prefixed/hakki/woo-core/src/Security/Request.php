@@ -46,6 +46,24 @@ final class Request {
 		return true;
 	}
 
+	/*
+	 * There is deliberately no generic request-sanitizing helper on this class.
+	 *
+	 * Request data is cleaned with a CORE WordPress function on the line that
+	 * reads it, so that both a reader and a static analyser can see the
+	 * sanitization at the point of the read:
+	 *
+	 *   $n   = isset( $_POST['qty'] ) ? absint( wp_unslash( $_POST['qty'] ) ) : 0;
+	 *   $ids = isset( $_POST['ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) : array();
+	 *   $s   = isset( $_POST['note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['note'] ) ) : '';
+	 *
+	 * Read the keys you own, one per line, rather than a whole request body at
+	 * once, and derive that key list from wherever the form is defined so a new
+	 * field cannot be added to a screen and silently never save. Core's
+	 * sanitizers return '' for an array, so an unexpected `field[]` degrades to
+	 * a default instead of raising a warning.
+	 */
+
 	/**
 	 * Create a slug-scoped nonce for output in a form/JS.
 	 */

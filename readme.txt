@@ -1,27 +1,50 @@
-=== PriceVeil – Hide Prices & Request a Quote for WooCommerce ===
+=== PriceVeil – Request a Quote, Hide Price & Wholesale Pricing for WooCommerce ===
 Contributors: erenlabs
-Tags: hide price, request a quote, catalog mode
+Tags: request a quote, wholesale pricing, b2b ecommerce, call for price, catalog mode
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Hide price and request a quote for WooCommerce: catalog mode, B2B quotes, prices hidden in storefront, blocks, REST API and schema.
+Request a quote instead of a price: hide price everywhere, catalog mode, wholesale and B2B quotes, with no leak in blocks, REST or schema.
 
 == Description ==
 
-PriceVeil lets you hide price information at every surface a price can leak and request a quote in its place — not only the visible label, but the numeric fields in the Store API JSON that block themes ship to every visitor, in SEO schema, in feeds and in GraphQL.
+PriceVeil turns a WooCommerce store into a price-free catalogue and puts a
+**Request a quote** button where the price used to be. It is built for B2B
+ecommerce, wholesale, made-to-order and dealer stores — the shops that publish a
+catalogue but price every customer individually.
 
 https://www.youtube.com/watch?v=ECj_PoPlaxI
 
-The five-minute tour: hiding every price, catalog mode, variable products, the quote request, and pricing a request into a paid order.
+The five-minute tour: hiding every price, catalog mode, variable products, the
+quote request, and pricing a request into a paid order.
 
-Turn your WooCommerce store into a price-free catalogue: hide every price, replace **Add to cart** with a **Request a quote** button, and answer each enquiry yourself. Built for B2B, wholesale, made-to-order and dealer stores that publish a catalogue but price every customer individually.
+It hides price information at **every surface a price can leak** — not only the
+visible label, but the numeric fields in the Store API JSON that block themes
+ship to every visitor, in SEO schema, in feeds and in GraphQL.
 
-The approach: **find every surface that leaks a price, close it, and prove it stays closed.**
+The approach: **find every surface that leaks a price, close it, and prove it
+stays closed.**
+
+= Wholesale pricing, handled by quote =
+
+Wholesale pricing is rarely one number. The trade customer, the distributor and
+the walk-in each pay something different, and publishing any of it on a public
+product page is the thing most B2B ecommerce stores actually want to avoid.
+
+PriceVeil's answer is not a second price list. It removes the public number
+entirely — a call for price / price on request catalogue — and routes the
+customer into a quotation system you answer yourself: they ask, you price it,
+they pay. Turn WooCommerce catalog mode on and the button goes with the price: hide add to
+cart everywhere, so nobody can buy at a number you never agreed to.
+
+If you would rather keep selling to the public and only hide prices from
+strangers, switch to guests-only: a login to see price catalogue where signed-in
+customers still see prices and check out normally.
 
 [Read the full documentation](https://erenlabs.net/priceveil-for-woocommerce/docs/) — setup and
 settings, what gets hidden and what you should check yourself, catalog mode, who sees
@@ -67,6 +90,32 @@ Hide prices for everyone, or for guests only so logged-in customers can see pric
 
 == Frequently Asked Questions ==
 
+= Does PriceVeil set wholesale price tiers or per-customer price lists? =
+
+No, and it is worth being clear about it. PriceVeil does not publish a second
+set of numbers for trade customers. It handles wholesale pricing the other way
+round: the public price comes off the catalogue entirely, the customer requests
+a quote, and you price that request individually before it becomes a payable
+order. If you need automatic tiered or role-based price lists, that is a
+different kind of plugin — and the two can sit side by side.
+
+= Is this a call for price / price on request plugin? =
+
+Yes, that is exactly the pattern. The price is removed and a button you label
+yourself — "Request a quote", "Call for price", "Price on request", whatever
+suits your trade — takes its place, with a form behind it. The difference from
+most plugins of this kind is where the hiding happens: the number is gone from
+the Store API, the JSON-LD schema, the REST API and GraphQL as well as the
+visible label, so a block theme or a feed cannot quietly reveal it.
+
+= Can I hide the add to cart button too, and show prices only to logged-in customers? =
+
+Both. WooCommerce catalog mode hides the price and the add to cart button together — hide
+add to cart and it disappears from classic and block templates, and the Store API rejects cart
+writes, so the API cannot be used as a side door around the missing button. And
+the audience control lets you run a login to see price catalogue instead: guests
+see no prices, signed-in customers see them and buy normally.
+
 = Are the actual numbers removed, or just hidden with CSS? =
 
 Removed server-side. The price fields are blanked before the HTML or JSON leaves your server, so cached pages, API responses and view-source contain no price at all.
@@ -101,6 +150,12 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 
 == Changelog ==
 
+
+= 1.0.7 =
+* New: the Upgrade screen carries a full Eren Labs Store Suite section - what each of the six plugins does, a sample screen, who it is for, its own price, the bundle arithmetic beside the purchase box, and five questions.
+* New: an "Upgrading takes a minute" block - pick a licence, activate in WordPress, and what appears once Pro is on. Your settings, your hidden prices and every quote already taken carry over untouched.
+* Translations: 178 strings that had no entry in the translation template now have one, in all seven bundled languages - the new section plus older customer-facing quote messages that had always shown in English.
+* Hardened: values submitted from the settings form are now sanitized where they are read from the request.
 = 1.0.6 =
 * New: Eren Labs Store Suite — the upgrade screen now shows the six-plugin suite and its single-licence bundle.
 * New: the plugin accepts a Store Suite bundle licence; one key activates every Eren Labs plugin installed on the site.
