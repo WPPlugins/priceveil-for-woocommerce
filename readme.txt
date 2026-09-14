@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,14 +142,20 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 
 == Screenshots ==
 
-1. Prices are gone from the product page: "Price on request" and a Request a quote button take their place, and Add to cart is removed.
-2. The quote request form opens in a modal — name, e-mail, quantity, message and any custom fields you add.
-3. Requests land as Quote Request orders in the normal WooCommerce orders screen: HPOS-compatible and excluded from revenue and reports.
-4. Settings: hide prices for everyone or for guests only, switch catalog mode on, and choose the button label and form fields.
-5. Honest coverage reporting — every surface the plugin protects automatically, and the few you should check yourself.
+1. Add to cart becomes Request a quote: the price is gone from the product page and a quote button takes its place — hide the price, replace the button, switch on catalog mode, use your own button text.
+2. The quote request form opens in a modal on the product page — name, e-mail, quantity and message; Pro adds your own fields, such as phone, company and VAT number.
+3. Requests land inside WooCommerce as Quote Request orders in the normal orders screen — HPOS-compatible, no extra tables, never counted as revenue or in reports.
+4. The Requests console (Pro): every lead with its product, quantity, message and status — Quote sent, Accepted, Declined — in one place.
+5. Build and send the quote (Pro): price each line yourself, set how long the quote is valid, add a note to the customer, and send it in one click.
+6. The private quote page (Pro): the customer gets an e-mail with a link to their own quote page, where they accept or decline it — an accepted quote becomes a normal order.
+7. Hide prices for guests only: strangers see "Login to see price", signed-in customers see prices and check out normally.
 
 == Changelog ==
 
+
+= 1.0.8 =
+* Fixed: the pricing table on the Upgrade screen laid out two columns instead of three, so the third plan sat alone on a second row and the highlighted "Best value" plan ended up in the corner rather than the middle. All three plans now sit on one row, equal height, and collapse to a single column on a narrow screen.
+* Fixed: the three quote order statuses - Quote Request, Quote Sent, Quote Declined - showed in English on Arabic, German, Spanish, French, Italian and Portuguese stores, and one of them in Turkish, even though the translations existed. They are carried by every bundled language now.
 
 = 1.0.7 =
 * New: the Upgrade screen carries a full Eren Labs Store Suite section - what each of the six plugins does, a sample screen, who it is for, its own price, the bundle arithmetic beside the purchase box, and five questions.

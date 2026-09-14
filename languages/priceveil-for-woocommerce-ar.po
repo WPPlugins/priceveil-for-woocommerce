@@ -1199,6 +1199,11 @@ msgstr "المنتجات"
 msgid "Quote Request"
 msgstr "طلب عرض سعر"
 
+msgctxt "Order status"
+#: src/Quote/QuoteOrder.php:79 src/Quote/QuoteOrder.php:100 src/Quote/QuoteOrder.php:104
+msgid "Quote Request"
+msgstr "طلب عرض سعر"
+
 #: src/Quote/QuoteOrder.php:86
 msgid "Quote Request <span class=\"count\">(%s)</span>"
 msgid_plural "Quote Requests <span class=\"count\">(%s)</span>"

@@ -257,15 +257,31 @@
 
 /* ---------- pricing ---------- */
 
+/* Three plans, three columns.
+   `repeat(auto-fit, minmax(260px, 1fr))` could never make three tracks inside
+   this rule's own cap: three of them plus two gaps is 816px and the cap was
+   640px. So auto-fit resolved to TWO, and the third plan sat alone on a second
+   row with an empty cell beside it -- with the highlighted "Best value" plan
+   pushed into the top-right corner instead of the middle. Measured in a browser
+   against this stylesheet: grid-template-columns computed to "311px 311px",
+   cards at row-tops 109 and 358.
+   An explicit three with a straight drop to one has no in-between state left to
+   get wrong, and minmax(0, 1fr) rather than 1fr so a long word can never push a
+   track past its share -- verified down to a 640px container: 194px tracks, no
+   overflow. */
 .qg-up-plans {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 18px;
-	max-width: 640px;
+	max-width: 900px;
 }
 
 .qg-up-plan {
 	position: relative;
+	/* Column flex so the list below can absorb the slack and the buttons land on
+	   one line across the row, whatever each plan lists. */
+	display: flex;
+	flex-direction: column;
 	background: #fff;
 	border: 1px solid #dcdcde;
 	border-radius: 12px;
@@ -313,6 +329,13 @@
 	margin: 0 0 1.2em;
 	padding: 0;
 	color: #50575e;
+	flex: 1 1 auto;
+}
+
+/* The card stretches its children by default, which turned the CTA from a pill
+   into a full-width bar the moment the card became a flex column. */
+.qg-up-plan .qg-up-cta {
+	align-self: center;
 }
 
 .qg-up-plan-list li {
@@ -348,6 +371,14 @@
 }
 
 /* ---------- responsive + motion ---------- */
+
+/* WordPress's own admin breakpoint: below it the menu is a bar and the content
+   column is the whole screen, which is where three tracks stop being readable. */
+@media screen and (max-width: 782px) {
+	.qg-up-plans {
+		grid-template-columns: 1fr;
+	}
+}
 
 @media (max-width: 900px) {
 	.qg-up-hero {
