@@ -102,6 +102,9 @@ final class RequestForm {
 			$this->core->version(),
 			true
 		);
+		// block.js speaks through wp.i18n; without this the editor strings stay
+		// English even where the language pack translates them.
+		wp_set_script_translations( $handle, 'priceveil-for-woocommerce' );
 		register_block_type(
 			'priceveil/request-form',
 			array(
@@ -134,11 +137,23 @@ final class RequestForm {
 			return;
 		}
 		$post = get_post();
-		if ( is_product() || ( $post instanceof \WP_Post && has_shortcode( (string) $post->post_content, 'priceveil_form' ) ) ) {
-			$assets = $this->core->assets();
-			$assets->style( 'front', 'assets/front.css' );
-			$assets->script( 'front', 'assets/front.js' );
+		if ( is_product() || ( $post instanceof \WP_Post && ( has_shortcode( (string) $post->post_content, 'priceveil_form' ) || has_block( 'priceveil/request-form', $post ) ) ) ) {
+			$this->enqueue_front();
 		}
+	}
+
+	/**
+	 * The form's script + style. Called from assets() so they load in the head
+	 * where the form is predictable, and again from the renderer itself: the
+	 * block on a landing page, or the shortcode in a widget or a block-theme
+	 * template, is invisible to the post-content test above. That form used to
+	 * render its "Request a quote" button with no script behind it, so clicking
+	 * it did nothing. Enqueueing twice is a no-op.
+	 */
+	private function enqueue_front(): void {
+		$assets = $this->core->assets();
+		$assets->style( 'front', 'assets/front.css' );
+		$assets->script( 'front', 'assets/front.js' );
 	}
 
 	/**
@@ -200,6 +215,7 @@ final class RequestForm {
 		if ( ! $this->should_render_for( $product_id ) ) {
 			return '';
 		}
+		$this->enqueue_front();
 		return wp_kses( $this->form_html( $product_id ), $this->allowed_form_tags() );
 	}
 

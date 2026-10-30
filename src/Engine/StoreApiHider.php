@@ -151,6 +151,29 @@ final class StoreApiHider {
 		if ( $this->has_member( $cart, 'totals' ) ) {
 			$this->set_member( $cart, 'totals', $this->blank_totals( $this->get_member( $cart, 'totals' ) ) );
 		}
+		// A percentage coupon's discount is a fixed share of the hidden price.
+		$coupons = $this->get_member( $cart, 'coupons' );
+		if ( is_array( $coupons ) ) {
+			foreach ( $coupons as $k => $coupon ) {
+				if ( $this->has_member( $coupon, 'totals' ) ) {
+					$this->set_member( $coupon, 'totals', $this->blank_totals( $this->get_member( $coupon, 'totals' ) ) );
+				}
+				$coupons[ $k ] = $coupon;
+			}
+			$this->set_member( $cart, 'coupons', $coupons );
+		}
+		// cross_sells are full product nodes (CartCrossSellsSchema extends the
+		// product schema: prices + price_html) that the Cart block renders under
+		// the cart. Same rule as /products: the gate decides per product.
+		$cross_sells = $this->get_member( $cart, 'cross_sells' );
+		if ( is_array( $cross_sells ) ) {
+			foreach ( $cross_sells as $k => $product ) {
+				if ( $this->is_product_node( $product ) ) {
+					$cross_sells[ $k ] = $this->blank_product( $product );
+				}
+			}
+			$this->set_member( $cart, 'cross_sells', $cross_sells );
+		}
 		++self::$blanked;
 		return $cart;
 	}
@@ -185,6 +208,19 @@ final class StoreApiHider {
 			} elseif ( is_object( $totals ) && isset( $totals->$f ) ) {
 				$totals->$f = '';
 			}
+		}
+		// The cart totals also itemise tax per rate ({name, price, rate}); with
+		// the rate in the same row, that price gives the line total straight back.
+		// The classic cart side (CartHider) already blanks these rows.
+		$tax_lines = $this->get_member( $totals, 'tax_lines' );
+		if ( is_array( $tax_lines ) ) {
+			foreach ( $tax_lines as $k => $line ) {
+				if ( $this->has_member( $line, 'price' ) ) {
+					$this->set_member( $line, 'price', '' );
+				}
+				$tax_lines[ $k ] = $line;
+			}
+			$this->set_member( $totals, 'tax_lines', $tax_lines );
 		}
 		return $totals;
 	}
@@ -274,6 +310,9 @@ final class StoreApiHider {
 			if ( array_key_exists( 'price_range', $prices ) ) {
 				$prices['price_range'] = null;
 			}
+			if ( isset( $prices['raw_prices'] ) ) {
+				$prices['raw_prices'] = $this->blank_prices( $prices['raw_prices'] );
+			}
 		} elseif ( is_object( $prices ) ) {
 			foreach ( self::$price_fields as $field ) {
 				if ( isset( $prices->$field ) ) {
@@ -282,6 +321,14 @@ final class StoreApiHider {
 			}
 			if ( property_exists( $prices, 'price_range' ) ) {
 				$prices->price_range = null;
+			}
+			// A CART LINE's prices carry a second copy of the same three numbers
+			// at extra precision (raw_prices: precision, price, regular_price,
+			// sale_price). Blanking only the first copy left /cart, which the
+			// Cart, Checkout and Mini-Cart blocks all read, quoting the exact unit
+			// price. Recursing keeps `precision` and clears the rest.
+			if ( isset( $prices->raw_prices ) ) {
+				$prices->raw_prices = $this->blank_prices( $prices->raw_prices );
 			}
 		}
 		return $prices;

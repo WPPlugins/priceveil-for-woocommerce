@@ -80,13 +80,12 @@ final class Review {
 		global $wpdb;
 
 		if ( $this->hpos() ) {
-			$table = $wpdb->prefix . 'wc_orders_meta';
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- count over WooCommerce's own meta table.
-			return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE meta_key = %s AND meta_value = %s", QuoteOrder::META_IS_QUOTE, 'yes' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- count over WooCommerce's own meta table.
+			return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE meta_key = %s AND meta_value = %s', $wpdb->prefix . 'wc_orders_meta', QuoteOrder::META_IS_QUOTE, 'yes' ) );
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- count over order meta on legacy storage.
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", QuoteOrder::META_IS_QUOTE, 'yes' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- count over order meta on legacy storage.
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE meta_key = %s AND meta_value = %s', $wpdb->postmeta, QuoteOrder::META_IS_QUOTE, 'yes' ) );
 	}
 
 	/**
@@ -105,13 +104,11 @@ final class Review {
 
 		global $wpdb;
 		if ( $this->hpos() ) {
-			$orders = $wpdb->prefix . 'wc_orders';
-			$meta   = $wpdb->prefix . 'wc_orders_meta';
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- one-off backfill.
-			$first = $wpdb->get_var( $wpdb->prepare( "SELECT MIN( o.date_created_gmt ) FROM {$orders} o INNER JOIN {$meta} m ON m.order_id = o.id AND m.meta_key = %s AND m.meta_value = %s", QuoteOrder::META_IS_QUOTE, 'yes' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off backfill.
+			$first = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN( o.date_created_gmt ) FROM %i o INNER JOIN %i m ON m.order_id = o.id AND m.meta_key = %s AND m.meta_value = %s', $wpdb->prefix . 'wc_orders', $wpdb->prefix . 'wc_orders_meta', QuoteOrder::META_IS_QUOTE, 'yes' ) );
 		} else {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- one-off backfill.
-			$first = $wpdb->get_var( $wpdb->prepare( "SELECT MIN( p.post_date_gmt ) FROM {$wpdb->posts} p INNER JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = %s AND m.meta_value = %s", QuoteOrder::META_IS_QUOTE, 'yes' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off backfill.
+			$first = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN( p.post_date_gmt ) FROM %i p INNER JOIN %i m ON m.post_id = p.ID AND m.meta_key = %s AND m.meta_value = %s', $wpdb->posts, $wpdb->postmeta, QuoteOrder::META_IS_QUOTE, 'yes' ) );
 		}
 
 		// A zero date is what an empty table answers with; it must not become 1970.

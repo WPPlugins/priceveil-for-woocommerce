@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,14 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 
 == Changelog ==
 
+
+= 1.0.9 =
+* Fixed: with hiding on, the block-based cart still carried a hidden price in four places of the Store API response - the high-precision copy of each line's price, the per-rate tax amounts, each coupon's discount and the cross-sell products shown under the cart. All four are now blanked along with the rest.
+* Hardened: the review-prompt and uninstall queries name their tables through identifier placeholders.
+* Fixed: the PriceVeil Quote Form block placed on a page other than a product page showed its "Request a quote" button but the button did nothing, because the form's script was never loaded there. The same applied to the shortcode in a widget or a block-theme template.
+* Improved: the Quote Form block's editor labels follow the site language once a language pack is installed.
+* Pro build only: bundled Freemius SDK updated to 2.13.5 (a security release); the free package ships no SDK.
+* Tested with WooCommerce 11.2.
 
 = 1.0.8 =
 * Fixed: the pricing table on the Upgrade screen laid out two columns instead of three, so the third plan sat alone on a second row and the highlighted "Best value" plan ended up in the corner rather than the middle. All three plans now sit on one row, equal height, and collapse to a single column on a narrow screen.

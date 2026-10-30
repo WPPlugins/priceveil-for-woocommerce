@@ -3,7 +3,7 @@
         'name' => 'erenlabs/priceveil-for-woocommerce',
         'pretty_version' => 'dev-backup/2026-08-31-code',
         'version' => 'dev-backup/2026-08-31-code',
-        'reference' => '7656afc4b81ea10afda13cc228cf1c2fa004cd0c',
+        'reference' => '16668b586aefccacc6dd269b99b5399c395464bd',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'erenlabs/priceveil-for-woocommerce' => array(
             'pretty_version' => 'dev-backup/2026-08-31-code',
             'version' => 'dev-backup/2026-08-31-code',
-            'reference' => '7656afc4b81ea10afda13cc228cf1c2fa004cd0c',
+            'reference' => '16668b586aefccacc6dd269b99b5399c395464bd',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
