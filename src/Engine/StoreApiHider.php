@@ -47,13 +47,19 @@ final class StoreApiHider {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function filter_response( $response, $handler, $request ) {
-		if ( ! $this->gate->api_active() ) {
-			return $response;
-		}
 		if ( ! ( $request instanceof \WP_REST_Request ) ) {
 			return $response;
 		}
 		$route = $request->get_route();
+		// /order/{id} is a customer's own order, so it follows the quote-order
+		// rule the emails and My Account follow (EmailHider), not the visitor
+		// audience: a quote nobody has priced yet stays unpriced on every view.
+		if ( preg_match( '#^/wc/store(?:/v\d+)?/order/(\d+)#', $route, $m ) ) {
+			return $this->filter_order( $response, (int) $m[1] );
+		}
+		if ( ! $this->gate->api_active() ) {
+			return $response;
+		}
 		if ( false === strpos( $route, '/wc/store/' ) ) {
 			return $response;
 		}
@@ -83,6 +89,26 @@ final class StoreApiHider {
 		}
 
 		$response->set_data( $data );
+		return $response;
+	}
+
+	/**
+	 * Blank an OrderSchema payload: items and coupons carry the same prices and
+	 * totals nodes a cart does, fees carry totals, and the order totals add
+	 * subtotal and total_refund to the cart's set.
+	 *
+	 * @param \WP_REST_Response|\WP_Error $response Dispatched response.
+	 * @param int                         $order_id Order id from the route.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	private function filter_order( $response, int $order_id ) {
+		if ( ! is_object( $response ) || ! method_exists( $response, 'get_data' ) ) {
+			return $response;
+		}
+		if ( ! EmailHider::hides_order( $this->gate, wc_get_order( $order_id ) ) ) {
+			return $response;
+		}
+		$response->set_data( $this->blank_cart( $response->get_data() ) );
 		return $response;
 	}
 
@@ -162,6 +188,19 @@ final class StoreApiHider {
 			}
 			$this->set_member( $cart, 'coupons', $coupons );
 		}
+		// Fee lines ({total, total_tax}) on both /cart and /order: a percentage
+		// handling fee gives the hidden subtotal straight back, and it is the
+		// same money as total_fees, which blank_totals() already withholds.
+		$fees = $this->get_member( $cart, 'fees' );
+		if ( is_array( $fees ) ) {
+			foreach ( $fees as $k => $fee ) {
+				if ( $this->has_member( $fee, 'totals' ) ) {
+					$this->set_member( $fee, 'totals', $this->blank_totals( $this->get_member( $fee, 'totals' ) ) );
+				}
+				$fees[ $k ] = $fee;
+			}
+			$this->set_member( $cart, 'fees', $fees );
+		}
 		// cross_sells are full product nodes (CartCrossSellsSchema extends the
 		// product schema: prices + price_html) that the Cart block renders under
 		// the cart. Same rule as /products: the gate decides per product.
@@ -201,6 +240,10 @@ final class StoreApiHider {
 			'total_discount_tax',
 			'total_fees',
 			'total_fees_tax',
+			// Order-only: OrderSchema totals and a fee line's {total, total_tax}.
+			'subtotal',
+			'total_refund',
+			'total',
 		);
 		foreach ( $money as $f ) {
 			if ( is_array( $totals ) && array_key_exists( $f, $totals ) ) {

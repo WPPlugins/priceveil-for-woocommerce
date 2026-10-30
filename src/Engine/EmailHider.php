@@ -39,7 +39,19 @@ final class EmailHider {
 	 * @param mixed $order Candidate order.
 	 */
 	private function should_hide( $order ): bool {
-		if ( ! $this->gate->hide_enabled() || ! $order instanceof \WC_Order ) {
+		return self::hides_order( $this->gate, $order );
+	}
+
+	/**
+	 * The quote-order rule itself, shared with StoreApiHider: the Store API's
+	 * /order/{id} endpoint (the block order-confirmation and pay-for-order
+	 * views) serves the same order as JSON, and must withhold the same numbers.
+	 *
+	 * @param Gate  $gate  Settings gate.
+	 * @param mixed $order Candidate order.
+	 */
+	public static function hides_order( Gate $gate, $order ): bool {
+		if ( ! $gate->hide_enabled() || ! $order instanceof \WC_Order ) {
 			return false;
 		}
 		if ( is_admin() && ! wp_doing_ajax() ) {
@@ -62,11 +74,6 @@ final class EmailHider {
 	}
 
 	/**
-	 * @param array     $total_rows Order totals rows.
-	 * @param \WC_Order $order      Order.
-	 * @return array
-	 */
-	/**
 	 * The order-total column of My Account -> Orders.
 	 *
 	 * @param string    $formatted Formatted total markup.
@@ -77,6 +84,11 @@ final class EmailHider {
 		return $this->should_hide( $order ) ? $this->gate->hidden_label_html() : $formatted;
 	}
 
+	/**
+	 * @param array     $total_rows Order totals rows.
+	 * @param \WC_Order $order      Order.
+	 * @return array
+	 */
 	public function order_item_totals( $total_rows, $order ) {
 		if ( ! $this->should_hide( $order ) ) {
 			return $total_rows;

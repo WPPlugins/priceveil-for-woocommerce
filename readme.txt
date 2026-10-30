@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,11 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 
 == Changelog ==
 
+
+= 1.0.10 =
+* Fixed: the block-based order confirmation and pay-for-order pages read the order through the Store API, which still returned the prices of a quote request nobody had priced yet. Those figures are now withheld there as well, as they already were in emails and My Account.
+* Fixed: a fee line in the block cart and checkout (a handling fee, for example) still carried its own total while the cart's fee total was hidden.
+* Improved: the free admin stylesheet no longer carries styling for screens only Pro has.
 
 = 1.0.9 =
 * Fixed: with hiding on, the block-based cart still carried a hidden price in four places of the Store API response - the high-precision copy of each line's price, the per-rate tax amounts, each coupon's discount and the cross-sell products shown under the cart. All four are now blanked along with the rest.
