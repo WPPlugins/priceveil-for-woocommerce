@@ -10,6 +10,7 @@
 
 namespace ErenLabs\PriceVeil\Admin;
 
+use ErenLabs\PriceVeil\Bootstrap;
 use ErenLabs\PriceVeil\Engine\Cache;
 use ErenLabs\PriceVeil\Engine\ThirdpartySchema;
 use ErenLabs\PriceVeil\Health\Scanner;
@@ -117,6 +118,11 @@ final class SettingsPage {
 	 * page stays reachable by URL (stocktake blueprint behaviour).
 	 */
 	public function menu_upgrade(): void {
+		// Bundled as a module, what is sold is the host's to offer: the screen is
+		// not registered at all, so its address answers like any unknown page.
+		if ( Bootstrap::embedded() ) {
+			return;
+		}
 		$this->hook_upgrade = (string) add_submenu_page(
 			$this->core->can( 'pro' ) ? '' : $this->core->slug(),
 			__( 'PriceVeil Pro', 'priceveil-for-woocommerce' ),
@@ -133,7 +139,7 @@ final class SettingsPage {
 	public function assets( string $hook ): void {
 		// Amber highlight for the Upgrade menu item, admin-wide (tiny sheet;
 		// only while the Upgrade page exists, i.e. no active Pro licence).
-		if ( ! $this->core->can( 'pro' ) ) {
+		if ( ! $this->core->can( 'pro' ) && ! Bootstrap::embedded() ) {
 			$this->core->assets()->style( 'menu', 'assets/menu.css' );
 		}
 		if ( '' !== $this->hook_upgrade && $hook === $this->hook_upgrade ) {
@@ -166,9 +172,18 @@ final class SettingsPage {
 		$raw = isset( $_POST['qg'] ) && is_array( $_POST['qg'] )
 			? array_map( 'sanitize_text_field', wp_unslash( $_POST['qg'] ) )
 			: array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_admin_referer() above.
+		// Something that is not an address was typed into the notification field.
+		// The save keeps the address it had (Settings::sanitize) and the screen
+		// says so: it used to swap in the site admin's address under a plain
+		// "Settings saved", and requests went to somebody who was not expecting them.
+		$refused = Settings::refuses_email( $raw['notify_email'] ?? '' );
 		$this->settings->save( $raw );
 
-		wp_safe_redirect( add_query_arg( 'updated', '1', $this->page_url() ) );
+		$args = array( 'updated' => '1' );
+		if ( $refused ) {
+			$args['refused'] = 'email';
+		}
+		wp_safe_redirect( add_query_arg( $args, $this->page_url() ) );
 		exit;
 	}
 
@@ -197,6 +212,16 @@ final class SettingsPage {
 
 		if ( $updated ) {
 			echo '<div class="qg-toast" role="status">' . esc_html__( 'Settings saved — product and page caches were purged.', 'priceveil-for-woocommerce' ) . '</div>';
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only result flag on a capability-gated page.
+		if ( isset( $_GET['refused'] ) && 'email' === sanitize_key( wp_unslash( $_GET['refused'] ) ) ) {
+			echo '<div class="qg-toast qg-toast--warn" role="alert">' . esc_html(
+				sprintf(
+					/* translators: %s: email address */
+					__( 'The notification email you typed is not a valid address, so it was not saved. Requests still go to %s.', 'priceveil-for-woocommerce' ),
+					(string) $s['notify_email']
+				)
+			) . '</div>';
 		}
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
@@ -329,7 +354,7 @@ final class SettingsPage {
 	 * FAQ. Self-contained: no external requests, no imagery, enqueued CSS only.
 	 */
 	public function render_upgrade(): void {
-		if ( ! current_user_can( $this->cap() ) ) {
+		if ( ! current_user_can( $this->cap() ) || Bootstrap::embedded() ) {
 			return;
 		}
 		// The plugin's own product page, not the studio homepage. All three CTAs

@@ -42,7 +42,7 @@ final class Scanner {
 			__( 'Storefront price HTML: single product, shop loop, related, grouped, variable ranges and the inline variation JSON.', 'priceveil-for-woocommerce' ),
 			__( 'Store API (block themes): product prices, price_html, collection price-range and cart totals — numeric fields included.', 'priceveil-for-woocommerce' ),
 			__( 'Structured data: WooCommerce core JSON-LD offers, plus Rank Math, Yoast, All in One SEO and SASWP product schema.', 'priceveil-for-woocommerce' ),
-			__( 'WooCommerce REST API (wc/v3, wc/v2) product and variation price fields.', 'priceveil-for-woocommerce' ),
+			__( 'WooCommerce REST API (wc/v3, wc/v2): product and variation price fields, for every read-only API key and every caller who is not allowed to edit products.', 'priceveil-for-woocommerce' ),
 			__( 'GraphQL (WPGraphQL / WooGraphQL) product price fields.', 'priceveil-for-woocommerce' ),
 			__( 'Cart, mini-cart and checkout price output; quote-order emails and My Account views.', 'priceveil-for-woocommerce' ),
 			__( 'Catalog mode: add-to-cart removed and Store API cart writes rejected while quoting is on.', 'priceveil-for-woocommerce' ),
@@ -180,12 +180,24 @@ final class Scanner {
 	}
 
 	/**
-	 * Regression guardrail: assert every product is blanked across price_html,
-	 * structured data, the Store API product response AND the collection-data
-	 * price-range aggregation. Non-zero exit on any leak — run per WC update.
+	 * The self-test itself, apart from how it is reported: every product whose
+	 * price is HIDDEN from the visitor it runs as must be blank on price_html,
+	 * structured data and the Store API product response, and the
+	 * collection-data price range must be gone.
+	 *
+	 * A product that targeting leaves priced is not a leak. The loop used to
+	 * walk the whole catalogue and call every visible price one, so a shop that
+	 * hides a single category was told its regression guard had failed on every
+	 * product it sells openly — and learned to ignore the one command meant to
+	 * be run after each WooCommerce update.
+	 *
+	 * @return array{failures:string[],checked:int,skipped:int,active:bool}
 	 */
-	public function cli_selftest(): void {
+	public function selftest(): array {
 		$failures = array();
+		$checked  = 0;
+		$skipped  = 0;
+		$active   = $this->gate->api_active();
 		$ids      = wc_get_products(
 			array(
 				'limit'  => -1,
@@ -193,6 +205,11 @@ final class Scanner {
 			)
 		);
 		foreach ( $ids as $id ) {
+			if ( ! $active || ! $this->gate->hides_product( (int) $id ) ) {
+				++$skipped;
+				continue;
+			}
+			++$checked;
 			$r = self::scan_product( $id );
 			foreach ( $r['surfaces'] as $surface => $info ) {
 				if ( ! empty( $info['exposed'] ) ) {
@@ -201,15 +218,41 @@ final class Scanner {
 			}
 		}
 
-		$req = new \WP_REST_Request( 'GET', '/wc/store/v1/products/collection-data' );
-		$req->set_param( 'calculate_price_range', true );
-		$cd = json_decode( wp_json_encode( rest_do_request( $req )->get_data() ), true );
-		if ( is_array( $cd ) && ! empty( $cd['price_range'] ) ) {
-			$failures[] = 'collection-data: price_range still exposed (' . wp_json_encode( $cd['price_range'] ) . ')';
+		if ( $active ) {
+			$req = new \WP_REST_Request( 'GET', '/wc/store/v1/products/collection-data' );
+			$req->set_param( 'calculate_price_range', true );
+			$cd = json_decode( wp_json_encode( rest_do_request( $req )->get_data() ), true );
+			if ( is_array( $cd ) && ! empty( $cd['price_range'] ) ) {
+				$failures[] = 'collection-data: price_range still exposed (' . wp_json_encode( $cd['price_range'] ) . ')';
+			}
 		}
 
+		return array(
+			'failures' => $failures,
+			'checked'  => $checked,
+			'skipped'  => $skipped,
+			'active'   => $active,
+		);
+	}
+
+	/**
+	 * Regression guardrail: assert every hidden product is blanked across
+	 * price_html, structured data, the Store API product response AND the
+	 * collection-data price-range aggregation. Non-zero exit on any leak — run
+	 * per WC update.
+	 */
+	public function cli_selftest(): void {
+		$result   = $this->selftest();
+		$failures = $result['failures'];
+
+		if ( ! $result['active'] ) {
+			// Not a pass: with hiding off every price is on show, and this command
+			// has always answered that with a non-zero exit.
+			\WP_CLI::error( 'PriceVeil self-test FAILED — price hiding is switched off, or does not apply to a logged-out visitor, so every price is visible. Nothing was tested.' );
+			return;
+		}
 		if ( empty( $failures ) ) {
-			\WP_CLI::success( sprintf( 'PriceVeil self-test PASSED — %d products, 0 leaks across all server-reachable surfaces.', count( $ids ) ) );
+			\WP_CLI::success( sprintf( 'PriceVeil self-test PASSED — %1$d hidden products, 0 leaks across all server-reachable surfaces (%2$d products are not hidden by your rules and were not tested).', $result['checked'], $result['skipped'] ) );
 			return;
 		}
 		foreach ( $failures as $f ) {

@@ -146,6 +146,7 @@ body.qg-modal-open {
 	letter-spacing: 0.01em;
 }
 
+.qg-quote-form select,
 .qg-quote-form input[type="text"],
 .qg-quote-form input[type="email"],
 .qg-quote-form input[type="tel"],

@@ -36,6 +36,7 @@ class ComposerStaticInitpriceveilforwoocommerce_free
         'ErenLabs\\PriceVeil\\Engine\\GraphqlHider' => __DIR__ . '/../..' . '/src/Engine/GraphqlHider.php',
         'ErenLabs\\PriceVeil\\Engine\\LegacyRestHider' => __DIR__ . '/../..' . '/src/Engine/LegacyRestHider.php',
         'ErenLabs\\PriceVeil\\Engine\\PriceHider' => __DIR__ . '/../..' . '/src/Engine/PriceHider.php',
+        'ErenLabs\\PriceVeil\\Engine\\PriceQuery' => __DIR__ . '/../..' . '/src/Engine/PriceQuery.php',
         'ErenLabs\\PriceVeil\\Engine\\StoreApiHider' => __DIR__ . '/../..' . '/src/Engine/StoreApiHider.php',
         'ErenLabs\\PriceVeil\\Engine\\ThirdpartySchema' => __DIR__ . '/../..' . '/src/Engine/ThirdpartySchema.php',
         'ErenLabs\\PriceVeil\\Health\\Scanner' => __DIR__ . '/../..' . '/src/Health/Scanner.php',

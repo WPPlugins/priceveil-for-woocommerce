@@ -3,7 +3,7 @@
  * Plugin Name:       PriceVeil – Hide Prices & Request a Quote for WooCommerce
  * Plugin URI:        https://erenlabs.net/plugins/priceveil/
  * Description:       Leak-tested price hiding for WooCommerce: hides prices across the storefront, Store API, structured data and more, and lets customers request a quote instead of buying.
- * Version:           1.0.10
+ * Version:           1.0.11
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
 // that window free of redeclaration fatals and "already defined" notices so the
 // plugins_loaded yield (Core::should_boot) can run.
 if ( ! defined( 'PRICEVEIL_VERSION' ) ) {
-	define( 'PRICEVEIL_VERSION', '1.0.10' );
+	define( 'PRICEVEIL_VERSION', '1.0.11' );
 	define( 'PRICEVEIL_FILE', __FILE__ );
 	define( 'PRICEVEIL_DIR', plugin_dir_path( __FILE__ ) );
 	define( 'PRICEVEIL_URL', plugin_dir_url( __FILE__ ) );
@@ -184,14 +184,59 @@ add_filter(
 	2
 );
 
-// Load translations. 'auto' lets WordPress pick (site/user locale, with wp.org
-// language packs); an explicit choice loads the matching bundled/pack catalog
-// under the current locale key so lookups hit it (WP 6.5+ stores per-locale).
-add_action(
-	'init',
-	static function () {
-		$domain = 'priceveil-for-woocommerce';
-		$pref   = priceveil_user_locale_pref();
+/**
+ * The catalogue files to load for a language, in the order they answer.
+ *
+ * The exact locale comes first. Behind it, the closest SHIPPED language:
+ * priceveil_match_locale() has always promised that a German-speaking shop in
+ * Austria (de_AT) or a Spanish one in Mexico (es_MX) reads the German or the
+ * Spanish catalogue — and the loader then looked for a file named after the
+ * exact locale only, found none, and left those shops in English.
+ *
+ * @param string $locale      Locale to serve.
+ * @param bool   $bundled_1st Whether the plugin's own catalogue answers before a
+ *                            language pack (an explicit choice in the switcher)
+ *                            or behind it (automatic).
+ * @return string[] Existing .mo files.
+ */
+if ( ! function_exists( 'priceveil_catalog_files' ) ) :
+	function priceveil_catalog_files( $locale, $bundled_1st = false ) {
+		$domain  = 'priceveil-for-woocommerce';
+		$locales = array( (string) $locale );
+		$matched = priceveil_match_locale( (string) $locale );
+		if ( 'en_US' !== $matched && $matched !== $locale ) {
+			$locales[] = $matched;
+		}
+		$files = array();
+		foreach ( $locales as $loc ) {
+			if ( 'en_US' === $loc || '' === $loc ) {
+				continue; // English IS the source text; there is no catalog to load.
+			}
+			$pack    = WP_LANG_DIR . '/plugins/' . $domain . '-' . $loc . '.mo';
+			$bundled = PRICEVEIL_DIR . 'languages/' . $domain . '-' . $loc . '.mo';
+			foreach ( $bundled_1st ? array( $bundled, $pack ) : array( $pack, $bundled ) as $mofile ) {
+				if ( file_exists( $mofile ) ) {
+					$files[] = $mofile;
+				}
+			}
+		}
+		return $files;
+	}
+endif;
+
+/**
+ * Load this plugin's translations for the current request.
+ *
+ * 'auto' lets WordPress pick (site/user locale, with wp.org language packs); an
+ * explicit choice loads the matching bundled/pack catalog. Either way the file
+ * is registered under the ACTIVE locale, so lookups hit it (WP 6.5+ stores
+ * catalogues per locale and reads only the current one).
+ */
+if ( ! function_exists( 'priceveil_load_catalog' ) ) :
+	function priceveil_load_catalog() {
+		$domain  = 'priceveil-for-woocommerce';
+		$pref    = priceveil_user_locale_pref();
+		$current = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
 		if ( 'auto' === $pref ) {
 			// Deliberately NOT the wp.org-discouraged plugin-textdomain auto-loader
 			// (WordPress serves directory translations just in time since WP 4.6).
@@ -200,38 +245,23 @@ add_action(
 			// catalog (the pro build's), filed under the current locale key so
 			// WP 6.5+ per-locale lookups hit it.
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- 'plugin_locale' is a core hook, re-applied here because we no longer call the loader that would.
-			$locale = apply_filters( 'plugin_locale', determine_locale(), $domain );
-			if ( 'en_US' === $locale ) {
-				return; // English IS the source text; there is no catalog to load.
-			}
-			$current = determine_locale();
-			foreach ( array(
-				WP_LANG_DIR . '/plugins/' . $domain . '-' . $locale . '.mo',
-				PRICEVEIL_DIR . 'languages/' . $domain . '-' . $locale . '.mo',
-			) as $mofile ) {
-				if ( file_exists( $mofile ) ) {
-					load_textdomain( $domain, $mofile, $current );
-					break;
-				}
+			$locale = (string) apply_filters( 'plugin_locale', $current, $domain );
+			foreach ( priceveil_catalog_files( $locale, false ) as $mofile ) {
+				load_textdomain( $domain, $mofile, $current );
+				// No stop here: the next catalog is loaded BEHIND this one and answers
+				// only for what this one lacks. A language pack from WordPress.org has
+				// the free strings as they were when it was built; without the bundled
+				// catalog behind it, every Pro string and every newer one stayed English.
 			}
 			return;
 		}
 		unload_textdomain( $domain );
-		if ( 'en_US' !== $pref ) {
-			$current = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
-			foreach ( array(
-				PRICEVEIL_DIR . 'languages/' . $domain . '-' . $pref . '.mo',
-				WP_LANG_DIR . '/plugins/' . $domain . '-' . $pref . '.mo',
-			) as $mofile ) {
-				if ( file_exists( $mofile ) ) {
-					load_textdomain( $domain, $mofile, $current );
-					break;
-				}
-			}
+		foreach ( priceveil_catalog_files( $pref, true ) as $mofile ) {
+			load_textdomain( $domain, $mofile, $current );
 		}
-	},
-	0
-);
+	}
+endif;
+add_action( 'init', 'priceveil_load_catalog', 0 );
 
 // Only this plugin's own namespace is referenced here, so the scoper never has to
 // touch the main file. All core references live under src/ (which Strauss rewrites).

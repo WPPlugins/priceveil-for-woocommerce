@@ -19,6 +19,12 @@ defined( 'ABSPATH' ) || exit;
 
 final class RequestForm {
 
+	/** Longest customer name a request may carry (the field's own maxlength). */
+	public const MAX_NAME = 200;
+
+	/** Longest customer message (the field's own maxlength). */
+	public const MAX_MESSAGE = 2000;
+
 	/** @var Core */
 	private $core;
 
@@ -235,11 +241,21 @@ final class RequestForm {
 		$title   = $this->gate->quote_button_label();
 
 		$fields  = '<p class="qg-field"><label for="qg-name-' . $pid . '">' . esc_html__( 'Your name', 'priceveil-for-woocommerce' ) . '</label>';
-		$fields .= '<input type="text" id="qg-name-' . $pid . '" name="qg_name" value="' . esc_attr( $name ) . '" required maxlength="200" autocomplete="name"></p>';
+		$fields .= '<input type="text" id="qg-name-' . $pid . '" name="qg_name" value="' . esc_attr( $name ) . '" required maxlength="' . esc_attr( (string) self::MAX_NAME ) . '" autocomplete="name"></p>';
 		$fields .= '<p class="qg-field"><label for="qg-email-' . $pid . '">' . esc_html__( 'Email address', 'priceveil-for-woocommerce' ) . '</label>';
 		$fields .= '<input type="email" id="qg-email-' . $pid . '" name="qg_email" value="' . esc_attr( $email ) . '" required maxlength="200" autocomplete="email"></p>';
 		$fields .= '<p class="qg-field qg-field--qty"><label for="qg-qty-' . $pid . '">' . esc_html__( 'Quantity', 'priceveil-for-woocommerce' ) . '</label>';
-		$fields .= '<input type="number" id="qg-qty-' . $pid . '" name="qg_quantity" value="1" min="1" max="9999" step="1"></p>';
+		$fields .= '<input type="number" id="qg-qty-' . $pid . '" name="qg_quantity" value="1" min="1" max="' . esc_attr( (string) QuoteOrder::MAX_QUANTITY ) . '" step="1" required></p>';
+
+		// A variable product is quoted by variation, so the form asks which one.
+		// Always part of the form itself: the theme's own variations form is gone
+		// in catalog mode and absent wherever the form is placed by shortcode or
+		// block, and a request that depended on it would have nowhere to get the
+		// answer from. Where that form IS on the page, the script copies the
+		// choice already made there into these fields.
+		if ( $product instanceof \WC_Product ) {
+			$fields .= self::variation_selects( $product, 'qg-attr-' . $pid, 'qg_attributes' );
+		}
 
 		/**
 		 * Extra form fields appended after the built-in ones (before the
@@ -252,7 +268,7 @@ final class RequestForm {
 		$fields .= (string) apply_filters( $this->core->id( 'quote_form_fields' ), '', $product_id );
 
 		$fields .= '<p class="qg-field qg-field--full"><label for="qg-message-' . $pid . '">' . esc_html__( 'Message (optional)', 'priceveil-for-woocommerce' ) . '</label>';
-		$fields .= '<textarea id="qg-message-' . $pid . '" name="qg_message" rows="4" maxlength="2000"></textarea></p>';
+		$fields .= '<textarea id="qg-message-' . $pid . '" name="qg_message" rows="4" maxlength="' . esc_attr( (string) self::MAX_MESSAGE ) . '"></textarea></p>';
 
 		// Honeypot: hidden from humans by CSS + aria-hidden; bots fill it in.
 		$honeypot = '<p class="qg-hp" aria-hidden="true"><label>' . esc_html__( 'Leave this field empty', 'priceveil-for-woocommerce' ) . '<input type="text" name="qg_hp" value="" tabindex="-1" autocomplete="off"></label></p>';
@@ -274,6 +290,31 @@ final class RequestForm {
 			. '<p class="qg-actions"><button type="submit" class="button alt qg-quote-submit">' . esc_html__( 'Send request', 'priceveil-for-woocommerce' ) . '</button></p>'
 			. '<p class="qg-feedback" role="status" aria-live="polite"></p>'
 			. '</form></div></div></div>';
+	}
+
+	/**
+	 * The "which one?" fields of a variable product: one select per attribute
+	 * its variations differ in. Empty for every other product type.
+	 *
+	 * @param \WC_Product $product     Product being quoted.
+	 * @param string      $id_prefix   Prefix of the fields' id attributes.
+	 * @param string      $name_prefix Request array the choices are posted in.
+	 * @return string Escaped markup.
+	 */
+	public static function variation_selects( \WC_Product $product, string $id_prefix, string $name_prefix ): string {
+		$out = '';
+		$n   = 0;
+		foreach ( QuoteOrder::variation_choices( $product ) as $key => $choice ) {
+			$id   = esc_attr( $id_prefix . '-' . ( ++$n ) );
+			$out .= '<p class="qg-field qg-field--attr"><label for="' . $id . '">' . esc_html( $choice['label'] ) . '</label>';
+			$out .= '<select id="' . $id . '" name="' . esc_attr( $name_prefix . '[' . $key . ']' ) . '" data-qg-attribute="' . esc_attr( $key ) . '" required>';
+			$out .= '<option value="">' . esc_html__( 'Choose an option', 'priceveil-for-woocommerce' ) . '</option>';
+			foreach ( $choice['options'] as $value => $label ) {
+				$out .= '<option value="' . esc_attr( (string) $value ) . '">' . esc_html( $label ) . '</option>';
+			}
+			$out .= '</select></p>';
+		}
+		return $out;
 	}
 
 	/**
@@ -325,6 +366,16 @@ final class RequestForm {
 			),
 			'label'    => array( 'for' => true ),
 			'input'    => $input,
+			'select'   => array(
+				'id'                => true,
+				'name'              => true,
+				'required'          => true,
+				'data-qg-attribute' => true,
+			),
+			'option'   => array(
+				'value'    => true,
+				'selected' => true,
+			),
 			'textarea' => array(
 				'id'        => true,
 				'name'      => true,
@@ -360,7 +411,7 @@ final class RequestForm {
 			wp_send_json_success( array( 'message' => $this->success_message() ) );
 		}
 
-		if ( ! $this->within_rate_limit() ) {
+		if ( $this->rate_limited() ) {
 			wp_send_json_error( array( 'message' => __( 'Too many requests — please try again in a few minutes.', 'priceveil-for-woocommerce' ) ), 429 );
 		}
 
@@ -372,19 +423,30 @@ final class RequestForm {
 			wp_send_json_error( array( 'message' => __( 'Quote requests are not available for this product.', 'priceveil-for-woocommerce' ) ), 403 );
 		}
 
-		$result = $this->process(
-			array(
-				'product_id' => $qg_product_id,
-				'quantity'   => absint( $this->post_field( 'qg_quantity' ) ),
-				'name'       => $this->post_field( 'qg_name' ),
-				'email'      => $this->post_field( 'qg_email' ),
-				'message'    => $this->post_field( 'qg_message', true ),
-			)
+		$qg_data = array(
+			'product_id' => $qg_product_id,
+			'attributes' => $this->post_attributes(),
+			'name'       => $this->post_field( 'qg_name' ),
+			'email'      => $this->post_field( 'qg_email' ),
+			'message'    => $this->post_field( 'qg_message', true ),
 		);
+		// As typed: what is not a whole number in range is refused where the
+		// order is built, instead of "-5" quietly becoming 5 and "abc" 1. A form
+		// that sends no quantity at all asks for one.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		if ( isset( $_POST['qg_quantity'] ) ) {
+			$qg_data['quantity'] = $this->post_field( 'qg_quantity' );
+		}
+		$result = $this->process( $qg_data );
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}
+
+		// Counted only now. The limit is on requests SENT: counting every attempt
+		// locked a customer out for ten minutes after five typing mistakes, with
+		// nothing created and nothing to show for it.
+		$this->count_submission();
 
 		wp_send_json_success( array( 'message' => $this->success_message() ) );
 	}
@@ -403,8 +465,26 @@ final class RequestForm {
 		if ( '' === $name ) {
 			return new \WP_Error( 'qg_name_required', __( 'Please enter your name.', 'priceveil-for-woocommerce' ) );
 		}
+		// The form's maxlength is advice to a browser; this endpoint is public.
+		// The name is printed in the greeting of a mail sent to whatever address
+		// the same request names, so an unbounded one is free text delivered to a
+		// stranger under the shop's own letterhead.
+		if ( mb_strlen( $name ) > self::MAX_NAME ) {
+			return new \WP_Error(
+				'qg_name_too_long',
+				/* translators: %d: number of characters */
+				sprintf( __( 'Your name is too long — please use at most %d characters.', 'priceveil-for-woocommerce' ), self::MAX_NAME )
+			);
+		}
 		if ( ! is_email( $email ) ) {
 			return new \WP_Error( 'qg_email_invalid', __( 'Please enter a valid email address.', 'priceveil-for-woocommerce' ) );
+		}
+		if ( mb_strlen( (string) ( $data['message'] ?? '' ) ) > self::MAX_MESSAGE ) {
+			return new \WP_Error(
+				'qg_message_too_long',
+				/* translators: %d: number of characters */
+				sprintf( __( 'Your message is too long — please use at most %d characters.', 'priceveil-for-woocommerce' ), self::MAX_MESSAGE )
+			);
 		}
 
 		/**
@@ -423,7 +503,7 @@ final class RequestForm {
 		 * The item rows this request quotes. A multi-product quote list can
 		 * replace the single product the form was rendered for.
 		 *
-		 * @param array $items Rows of {product_id, quantity}.
+		 * @param array $items Rows of {product_id, quantity, attributes}.
 		 * @param array $data  The raw request data.
 		 */
 		$items = (array) apply_filters(
@@ -431,7 +511,10 @@ final class RequestForm {
 			array(
 				array(
 					'product_id' => absint( $data['product_id'] ?? 0 ),
-					'quantity'   => absint( $data['quantity'] ?? 1 ),
+					// Validated where the order is built (QuoteOrder::create_quote),
+					// the one place every row passes through.
+					'quantity'   => $data['quantity'] ?? 1,
+					'attributes' => isset( $data['attributes'] ) && is_array( $data['attributes'] ) ? $data['attributes'] : array(),
 				),
 			),
 			$data
@@ -561,7 +644,25 @@ final class RequestForm {
 		if ( '' !== $extra ) {
 			$body .= '<p>' . nl2br( esc_html( $extra ) ) . '</p>';
 		}
-		$body .= Mailer::button( $order->get_edit_order_url(), __( 'Review & send a quote', 'priceveil-for-woocommerce' ) );
+		/**
+		 * Where the notification's button takes the merchant, and what it says.
+		 *
+		 * @param array{url:string,label:string} $action Default: the order, "Review the request".
+		 * @param \WC_Order                      $order  The quote order.
+		 */
+		$action = (array) apply_filters(
+			$this->core->id( 'quote_email_action' ),
+			array(
+				'url'   => $order->get_edit_order_url(),
+				// Names what the button does in THIS build. It used to promise
+				// "Review & send a quote" from a screen that has no send.
+				'label' => __( 'Review the request', 'priceveil-for-woocommerce' ),
+			),
+			$order
+		);
+		if ( ! empty( $action['url'] ) && ! empty( $action['label'] ) ) {
+			$body .= Mailer::button( (string) $action['url'], (string) $action['label'] );
+		}
 
 		Mailer::send(
 			$this->gate->notify_email(),
@@ -573,15 +674,23 @@ final class RequestForm {
 	}
 
 	/**
-	 * Sliding per-IP window: max N submissions per period (filterable).
+	 * The transient that counts this visitor's sent requests, or '' when the
+	 * request carries no address to count against.
 	 */
-	private function within_rate_limit(): bool {
+	private function rate_key(): string {
 		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		if ( '' === $ip ) {
-			return true;
+		return '' === $ip ? '' : $this->core->id( 'rl_' . md5( $ip ) );
+	}
+
+	/**
+	 * Sliding per-IP window: max N sent requests per period (filterable).
+	 * Reads only; count_submission() does the counting, once a request exists.
+	 */
+	private function rate_limited(): bool {
+		$key = $this->rate_key();
+		if ( '' === $key ) {
+			return false;
 		}
-		$key   = $this->core->id( 'rl_' . md5( $ip ) );
-		$count = (int) get_transient( $key );
 
 		/**
 		 * Max quote submissions per IP per window (default 5 per 10 minutes).
@@ -589,11 +698,37 @@ final class RequestForm {
 		 * @param int $limit Submission cap.
 		 */
 		$limit = (int) apply_filters( $this->core->id( 'rate_limit' ), 5 );
-		if ( $count >= $limit ) {
-			return false;
+		return (int) get_transient( $key ) >= $limit;
+	}
+
+	/** Count one request that was actually created. */
+	private function count_submission(): void {
+		$key = $this->rate_key();
+		if ( '' !== $key ) {
+			set_transient( $key, (int) get_transient( $key ) + 1, 10 * MINUTE_IN_SECONDS );
 		}
-		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
-		return true;
+	}
+
+	/**
+	 * The posted variation choices: request key => value. Each value is compared
+	 * with the product's own options before use and is itself never used
+	 * (QuoteOrder::resolve_variation()).
+	 *
+	 * @return array<string,string>
+	 */
+	private function post_attributes(): array {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in ajax_submit() before any field is read.
+		if ( ! isset( $_POST['qg_attributes'] ) || ! is_array( $_POST['qg_attributes'] ) ) {
+			return array();
+		}
+		// wp_kses_post(), not sanitize_text_field() or sanitize_title(): an option
+		// has to arrive as the customer chose it. sanitize_text_field() strips the
+		// percent-encoded octets that ARE the slug of a term in a non-Latin
+		// script, and sanitize_title() makes "A+" and "A++" the same value.
+		// Anything that is not a plain value is dropped before it gets there.
+		$posted = array_map( 'wp_kses_post', array_filter( wp_unslash( $_POST['qg_attributes'] ), 'is_scalar' ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		return QuoteOrder::clean_choices( $posted );
 	}
 
 	/**

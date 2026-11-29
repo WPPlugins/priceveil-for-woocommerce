@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,15 +58,16 @@ PriceVeil hides prices on every one of these surfaces:
 
 * **Storefront**: single product, shop loop, related products, grouped products, variable price ranges and the inline variation JSON — numeric fields included, not just the label.
 * **Store API (block themes)**: product prices, `price_html`, the collection price-range aggregation and cart totals are blanked server-side, so client-rendered themes have nothing to show.
+* **Price filters and sorting**: a hidden price can neither be found with a price filter nor placed by sorting by price - on the shop, in the filter blocks and widgets, and through the Store API - so it cannot be worked out by asking for it.
 * **Structured data**: WooCommerce core JSON-LD offers, plus Rank Math, Yoast SEO, All in One SEO and Schema & Structured Data for WP product schema.
-* **WooCommerce REST API** (`wc/v3`, `wc/v2`): product and variation price fields, so a read-scoped API key handed to a third-party service reveals nothing.
+* **WooCommerce REST API** (`wc/v3`, `wc/v2`): product and variation price fields are blank for every Read-only API key, whoever it belongs to, and for every caller who is not allowed to edit products. Your own staff, stock and accounting tools - signed in with a Read/Write or Write API key, an application password or their own login - keep the real prices they need to work.
 * **GraphQL** (WPGraphQL / WooGraphQL): product price fields blanked at field resolution.
 * **Cart, mini-cart, checkout, emails**: classic PHP-rendered price output and quote-order customer emails.
 * **Catalog mode**: hide prices and the add-to-cart button together — it disappears from classic *and* block templates, and the Store API rejects cart writes — the API cannot be used as a side door around the missing button.
 
 = Request a quote =
 
-Wherever you hide prices, a configurable button and form replace the price on product pages (also available as the `[priceveil_form]` shortcode). Requests arrive as **Quote Request orders** in your normal WooCommerce orders screen — HPOS-compatible, never counted as revenue, never in reports — and you get an email with one-click reply to the customer.
+Wherever you hide prices, a configurable button and form replace the price on product pages (also available as the `[priceveil_form]` shortcode). Requests arrive as **Quote Request orders** in your normal WooCommerce orders screen — HPOS-compatible, never counted as revenue, never in reports or WooCommerce Analytics — and you get an email with one-click reply to the customer. A request for a variable product names the variation the customer chose.
 
 The public form is protected by a nonce, a honeypot and a per-IP rate limit.
 
@@ -105,8 +106,9 @@ Yes, that is exactly the pattern. The price is removed and a button you label
 yourself — "Request a quote", "Call for price", "Price on request", whatever
 suits your trade — takes its place, with a form behind it. The difference from
 most plugins of this kind is where the hiding happens: the number is gone from
-the Store API, the JSON-LD schema, the REST API and GraphQL as well as the
-visible label, so a block theme or a feed cannot quietly reveal it.
+the Store API, the JSON-LD schema and GraphQL as well as the visible label — and
+from the REST API for anyone who is not shop staff, and for any read-only API key — so a block theme or a feed
+cannot quietly reveal it.
 
 = Can I hide the add to cart button too, and show prices only to logged-in customers? =
 
@@ -134,7 +136,7 @@ They are created as native WooCommerce orders with a special "Quote Request" sta
 
 = Do quote orders affect my revenue reports? =
 
-No. The Quote Request status is excluded from paid statuses and from WooCommerce reports.
+No. A quote is excluded from paid statuses, from WooCommerce reports and from WooCommerce Analytics until the customer accepts it and it becomes an ordinary order.
 
 = What is NOT covered automatically? =
 
@@ -151,6 +153,34 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 7. Hide prices for guests only: strangers see "Login to see price", signed-in customers see prices and check out normally.
 
 == Changelog ==
+
+= 1.0.11 =
+* Fixed: a hidden price could still be worked out by asking the catalogue about it - filtering the shop or the Store API by a price range, or sorting by price. While every price is hidden from a visitor, price no longer filters or sorts what that visitor sees, and the price filter block and widget have no range to show. Visitors who are shown every price keep both. Pro: when targeting hides only part of the catalogue, the price filter and price sorting keep working over the products whose price is shown; a hidden product is left out of anything filtered or sorted by price, and of the range the filter shows.
+* Fixed: quote requests were counted as revenue in WooCommerce Analytics on shops that report by order date. Quote requests, sent quotes and declined quotes are now left out of Analytics, as they already were from the classic reports.
+* Changed: the WooCommerce REST API (wc/v3, wc/v2) now gives real prices to callers who may edit products and are signed in with a Read/Write or Write API key, an application password or their own login - your own staff, stock and accounting tools. A Read-only API key gets blank prices whoever it belongs to, and so does every caller who may not edit products. A developer can hide them from everyone with the `priceveil_for_woocommerce_rest_prices_for_staff` filter.
+* Fixed: a quote request for a variable product now names the variation. The quote form asks for the options, a request without them is refused, and the order line is the chosen variation with its attributes. Options that differ only in punctuation (A, A+, A++) are told apart.
+* Fixed: sent and declined quotes stay listed in WooCommerce -> Orders when the Pro licence is not active. A shop that has no such order is not shown the two statuses.
+* Fixed: an untouched default label ("Price on request", "Request a quote") follows the shop's language instead of staying in English. A shop whose saved label is still the English default will therefore show it in the site language after this update; type your own wording to keep a fixed text.
+* Fixed: regional variants of a bundled language (German in Austria, Spanish in Mexico, and so on) now use that language's translation instead of English.
+* Fixed: the quote form refuses a quantity that is not a whole number from 1 to 9,999 instead of changing it, and a mistyped attempt no longer counts toward the rate limit.
+* Fixed: a notification email that is not a valid address is no longer replaced by the site admin's address without a word - the previous address is kept and the screen says so.
+* Fixed: catalog mode no longer takes the add-to-cart form away from other products shown on the same page, and it covers product types added by other plugins.
+* Fixed: WooCommerce's new saved lists (Wishlists, Save for Later) returned the price of a hidden product through the Store API. They no longer do.
+* Fixed: the block checkout's Store API response carried the cart with hidden lines priced. It is blanked like the cart itself.
+* Fixed: the Store API's coupon routes stated what a coupon takes off a cart that holds a hidden product - and ten times a 10% discount is the price. They no longer do.
+* Fixed: `wp priceveil selftest` no longer reports products you chose not to hide as leaks.
+* Fixed: the email about a new request no longer offers to "send a quote" in the free plugin, which has no send.
+* Pro: with prices hidden on part of the catalogue, the block cart and checkout show prices again for the products you sell openly, and hide the totals only while a hidden product is in the cart.
+* Pro: the quote editor checks what is typed - an empty, negative or invalid price or quantity is refused and the line is named - never rewrites a line you did not touch, keeps a line's exact price when only its quantity changes, previews the tax a new line will carry, and says which column is before tax and which includes it.
+* Pro: a quote whose "Valid until" date is missing or already past is not sent, and the screen says why. The order screen now confirms what Send did.
+* Pro: the quote box on the order screen now says what its Send button sends and links to the request in PriceVeil -> Requests, where quotes are priced - it used to point at order lines WooCommerce keeps locked. Send recalculates the tax first.
+* Pro: "Request a quote for these items" sends the quote list and nothing else; the list keeps the variation you chose, empties on screen once it is sent, and no longer floats over products whose price is shown. A list saved before this update that holds a variable product no longer blocks the request: the product is taken off the list with a note to choose its options again.
+* Pro: automatic quotes price the chosen variation, and never a variable product as a whole.
+* Pro: a product with no catalogue price is never quoted at 0.00 by itself - such a request is not auto-quoted, its price box in the quote editor starts empty, and the quote cannot be sent until a price is typed (0 is allowed).
+* Pro: products added to a quote in the console go in at list price even when the staff member belongs to a customer group; a variable product is offered as its variations.
+* Pro: saving Targeting as a shop manager no longer removes roles only an administrator can assign, and a role that no longer exists is dropped; product IDs that are not numbers are reported instead of being changed.
+* Pro: expiry reminders reach every quote that is about to expire, not only those among the newest hundred, and the daily run no longer reads quotes that are not due; a quote with nothing to choose no longer invites the customer to add options; WhatsApp links use the shop's country code for a local number.
+* Pro: what a customer typed into the form's extra fields is part of WooCommerce's personal-data export and erasure.
 
 
 = 1.0.10 =

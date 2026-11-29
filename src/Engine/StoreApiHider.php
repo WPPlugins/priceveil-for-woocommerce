@@ -65,7 +65,15 @@ final class StoreApiHider {
 		}
 		$is_products = false !== strpos( $route, '/products' );
 		$is_cart     = false !== strpos( $route, '/cart' );
-		if ( ! $is_products && ! $is_cart ) {
+		// Saved lists (wishlist, saved for later): each row is a product with a
+		// live `prices` node read straight off the product, in a route of its own
+		// that the two tests above never matched.
+		$is_lists = false !== strpos( $route, '/shopper-lists' );
+		// The checkout route answers with the customer's cart inside it
+		// (`__experimentalCart`), which the Checkout block reads — every line and
+		// total of it, priced, in a route that is neither /cart nor /products.
+		$is_checkout = (bool) preg_match( '#/checkout(/|$)#', $route );
+		if ( ! $is_products && ! $is_cart && ! $is_lists && ! $is_checkout ) {
 			return $response;
 		}
 		if ( ! is_object( $response ) || ! method_exists( $response, 'get_data' ) ) {
@@ -74,7 +82,13 @@ final class StoreApiHider {
 
 		$data = $response->get_data();
 
-		if ( $is_cart && $this->has_member( $data, 'items' ) ) {
+		if ( $is_checkout ) {
+			$data = $this->blank_carried_carts( $data );
+		} elseif ( preg_match( '#/cart/coupons(/|$)#', $route ) ) {
+			$data = $this->blank_coupons( $data );
+		} elseif ( $is_lists ) {
+			$data = $this->blank_nested( $data, 0 );
+		} elseif ( $is_cart && $this->has_member( $data, 'items' ) ) {
 			$data = $this->blank_cart( $data );
 		} elseif ( $this->is_product_node( $data ) ) {
 			$data = $this->blank_product( $data );
@@ -93,6 +107,79 @@ final class StoreApiHider {
 	}
 
 	/**
+	 * Blank every cart a response carries as one of its members. A cart is
+	 * recognised by what it is — a node with `items` and `totals` — not by the
+	 * name of the member holding it, which WooCommerce still calls experimental.
+	 *
+	 * @param mixed $data Response data.
+	 * @return mixed
+	 */
+	private function blank_carried_carts( $data ) {
+		if ( ! is_array( $data ) && ! is_object( $data ) ) {
+			return $data;
+		}
+		foreach ( $data as $key => $member ) {
+			if ( ( is_array( $member ) || is_object( $member ) ) && $this->has_member( $member, 'items' ) && $this->has_member( $member, 'totals' ) ) {
+				$this->set_member( $data, $key, $this->blank_cart( $member ) );
+			}
+		}
+		return $data;
+	}
+
+	/**
+	 * Blank what the coupon routes answer with: /cart/coupons lists the coupons
+	 * on the cart and /cart/coupons/{code} gives one, each with the discount it
+	 * takes off THIS cart. A percentage coupon's discount is a fixed share of
+	 * the price — ten times a 10% discount is the hidden price — and the cart
+	 * route already withholds it (blank_cart()); these two answered with the
+	 * same figure in a payload that is not a cart.
+	 *
+	 * As there: blanked while at least one line of the cart is hidden, left
+	 * alone when none is.
+	 *
+	 * @param mixed $data A coupon node, or a list of them.
+	 * @return mixed
+	 */
+	private function blank_coupons( $data ) {
+		if ( ! $this->cart_hides_a_line() ) {
+			return $data;
+		}
+		if ( $this->has_member( $data, 'totals' ) ) {
+			$this->set_member( $data, 'totals', $this->blank_totals( $this->get_member( $data, 'totals' ) ) );
+			++self::$blanked;
+			return $data;
+		}
+		if ( is_array( $data ) ) {
+			foreach ( $data as $key => $coupon ) {
+				if ( $this->has_member( $coupon, 'totals' ) ) {
+					$this->set_member( $coupon, 'totals', $this->blank_totals( $this->get_member( $coupon, 'totals' ) ) );
+					$data[ $key ] = $coupon;
+					++self::$blanked;
+				}
+			}
+		}
+		return $data;
+	}
+
+	/**
+	 * Does the visitor's cart hold a line whose price is hidden? With no cart
+	 * to ask, the safe answer.
+	 */
+	private function cart_hides_a_line(): bool {
+		if ( ! function_exists( 'WC' ) || ! ( WC()->cart instanceof \WC_Cart ) ) {
+			return true;
+		}
+		foreach ( WC()->cart->get_cart() as $line ) {
+			// A cart line names the product (the parent, for a variation).
+			$product_id = (int) ( $line['product_id'] ?? 0 );
+			if ( $product_id <= 0 || $this->gate->hides_product( $product_id ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Blank an OrderSchema payload: items and coupons carry the same prices and
 	 * totals nodes a cart does, fees carry totals, and the order totals add
 	 * subtotal and total_refund to the cart's set.
@@ -108,8 +195,66 @@ final class StoreApiHider {
 		if ( ! EmailHider::hides_order( $this->gate, wc_get_order( $order_id ) ) ) {
 			return $response;
 		}
-		$response->set_data( $this->blank_cart( $response->get_data() ) );
+		// An unquoted request is unpriced as a whole: every line and every total,
+		// whatever targeting says about the products on it today.
+		$response->set_data( $this->blank_cart( $response->get_data(), true ) );
 		return $response;
+	}
+
+	/**
+	 * Blank every product-shaped node found in a payload, however it is nested:
+	 * a list, a list of lists, a bare row. The gate still decides per product.
+	 *
+	 * @param mixed $data  Response data.
+	 * @param int   $depth Recursion guard.
+	 * @return mixed
+	 */
+	private function blank_nested( $data, int $depth ) {
+		if ( $depth > 6 || ( ! is_array( $data ) && ! is_object( $data ) ) ) {
+			return $data;
+		}
+		if ( $this->is_product_node( $data ) ) {
+			return $this->blank_product( $data );
+		}
+		foreach ( $data as $key => $value ) {
+			if ( ! is_array( $value ) && ! is_object( $value ) ) {
+				continue;
+			}
+			$this->set_member( $data, $key, $this->blank_nested( $value, $depth + 1 ) );
+		}
+		return $data;
+	}
+
+	/**
+	 * The product whose rule decides a response node: its parent when the node
+	 * is a variation. A product node says so itself (`parent`), a saved-list
+	 * row carries `product_id`, and a CART line carries neither — only the
+	 * variation's own id — so that one is looked up.
+	 *
+	 * @param mixed $node Response node carrying an `id`.
+	 */
+	private function rule_id( $node ): int {
+		$id     = (int) $this->get_member( $node, 'id' );
+		$parent = (int) $this->get_member( $node, 'parent' );
+		if ( $parent <= 0 ) {
+			$owner  = (int) $this->get_member( $node, 'product_id' );
+			$parent = ( $owner > 0 && $owner !== $id ) ? $owner : 0;
+		}
+		if ( $parent <= 0 && $id > 0 && 'product_variation' === get_post_type( $id ) ) {
+			$parent = (int) wp_get_post_parent_id( $id );
+		}
+		return $parent > 0 ? $parent : $id;
+	}
+
+	/**
+	 * Whether this node's price is hidden. A node that names no product gets
+	 * the safe answer.
+	 *
+	 * @param mixed $node Response node.
+	 */
+	private function hides_node( $node ): bool {
+		$id = $this->rule_id( $node );
+		return $id > 0 ? $this->gate->hides_product( $id ) : true;
 	}
 
 	/**
@@ -144,6 +289,17 @@ final class StoreApiHider {
 	 * @return mixed
 	 */
 	private function blank_collection_data( $data ) {
+		// With part of the catalogue hidden, PriceQuery had this range worked out
+		// over the priced products alone: it is theirs, and it stays.
+		if ( PriceQuery::answers_visible_range() ) {
+			return $data;
+		}
+		// A rule that hides nothing from this visitor ("only these", with an
+		// empty list) has no range to withhold: every price in it is one they see.
+		$scope = $this->gate->hidden_scope();
+		if ( 'none' === ( $scope['mode'] ?? '' ) ) {
+			return $data;
+		}
 		if ( is_array( $data ) ) {
 			$data['price_range'] = null;
 		} elseif ( is_object( $data ) ) {
@@ -154,13 +310,32 @@ final class StoreApiHider {
 	}
 
 	/**
+	 * Blank a cart (or order) payload.
+	 *
+	 * PER-LINE members know which product they belong to, so the gate decides
+	 * line by line. The classic cart was fixed for exactly this (CartHider):
+	 * blanking every line because one category is hidden left a shop that
+	 * targets its wholesale range with a block Cart and Checkout that showed no
+	 * price for anything, on products it sells openly.
+	 *
+	 * AGGREGATE members — the cart totals, coupon discounts, fee lines — cannot
+	 * be narrowed, and a visible total minus the visible lines is the hidden
+	 * price. They are blanked when at least one line is hidden, and left alone
+	 * when none is.
+	 *
 	 * @param mixed $cart Cart payload.
+	 * @param bool  $all  Blank every line whatever the gate says (an unquoted request).
 	 * @return mixed
 	 */
-	private function blank_cart( $cart ) {
-		$items = $this->get_member( $cart, 'items' );
+	private function blank_cart( $cart, bool $all = false ) {
+		$items  = $this->get_member( $cart, 'items' );
+		$hidden = $all;
 		if ( is_array( $items ) ) {
 			foreach ( $items as $k => $item ) {
+				if ( ! $all && ! $this->hides_node( $item ) ) {
+					continue;
+				}
+				$hidden = true;
 				if ( $this->has_member( $item, 'prices' ) ) {
 					$this->set_member( $item, 'prices', $this->blank_prices( $this->get_member( $item, 'prices' ) ) );
 				}
@@ -173,6 +348,22 @@ final class StoreApiHider {
 				$items[ $k ] = $item;
 			}
 			$this->set_member( $cart, 'items', $items );
+		}
+		// cross_sells are full product nodes (CartCrossSellsSchema extends the
+		// product schema: prices + price_html) that the Cart block renders under
+		// the cart. Same rule as /products: the gate decides per product.
+		$cross_sells = $this->get_member( $cart, 'cross_sells' );
+		if ( is_array( $cross_sells ) ) {
+			foreach ( $cross_sells as $k => $product ) {
+				if ( $this->is_product_node( $product ) ) {
+					$cross_sells[ $k ] = $this->blank_product( $product );
+				}
+			}
+			$this->set_member( $cart, 'cross_sells', $cross_sells );
+		}
+		if ( ! $hidden ) {
+			// Every line is one the visitor may see priced: so are its totals.
+			return $cart;
 		}
 		if ( $this->has_member( $cart, 'totals' ) ) {
 			$this->set_member( $cart, 'totals', $this->blank_totals( $this->get_member( $cart, 'totals' ) ) );
@@ -200,18 +391,6 @@ final class StoreApiHider {
 				$fees[ $k ] = $fee;
 			}
 			$this->set_member( $cart, 'fees', $fees );
-		}
-		// cross_sells are full product nodes (CartCrossSellsSchema extends the
-		// product schema: prices + price_html) that the Cart block renders under
-		// the cart. Same rule as /products: the gate decides per product.
-		$cross_sells = $this->get_member( $cart, 'cross_sells' );
-		if ( is_array( $cross_sells ) ) {
-			foreach ( $cross_sells as $k => $product ) {
-				if ( $this->is_product_node( $product ) ) {
-					$cross_sells[ $k ] = $this->blank_product( $product );
-				}
-			}
-			$this->set_member( $cart, 'cross_sells', $cross_sells );
 		}
 		++self::$blanked;
 		return $cart;
@@ -301,12 +480,11 @@ final class StoreApiHider {
 	 * @return mixed
 	 */
 	private function blank_product( $product ) {
-		$id = (int) $this->get_member( $product, 'id' );
-		if ( $id > 0 ) {
-			$parent = (int) $this->get_member( $product, 'parent' );
-			if ( ! $this->gate->hides_product( $parent > 0 ? $parent : $id ) ) {
-				return $product;
-			}
+		// rule_id(), not `parent` alone: a bare cart line (/cart/items) carries no
+		// `parent`, so a variation was being decided on its own id and a rule
+		// aimed at the parent product never reached it.
+		if ( (int) $this->get_member( $product, 'id' ) > 0 && ! $this->hides_node( $product ) ) {
+			return $product;
 		}
 		if ( is_array( $product ) ) {
 			if ( isset( $product['prices'] ) ) {

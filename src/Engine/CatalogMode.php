@@ -30,7 +30,7 @@ final class CatalogMode {
 		// still renders the variations form + add-to-cart for VARIABLE products.
 		// Drop the whole single add-to-cart template on hidden products so no "add
 		// to cart" survives — the quote form/basket take its place.
-		add_action( 'woocommerce_single_product_summary', array( $this, 'strip_add_to_cart' ), 1 );
+		add_action( 'woocommerce_single_product_summary', array( $this, 'guard_product_type' ), 1 );
 		// That covers CLASSIC themes, which reach the form through the summary
 		// action. A block theme does not: the add-to-cart-form block calls
 		// do_action( 'woocommerce_' . $type . '_add_to_cart' ) itself
@@ -40,7 +40,32 @@ final class CatalogMode {
 		// nothing, the block path rendered the whole variations_form with a
 		// single_add_to_cart_button in it.
 		foreach ( array( 'simple', 'variable', 'grouped', 'external' ) as $type ) {
-			add_action( 'woocommerce_' . $type . '_add_to_cart', array( $this, 'open_buffer' ), 1 );
+			$this->guard_type( $type );
+		}
+		// ...and every type another plugin has registered by the time WordPress is
+		// up. The block path above asks for the type action directly, so a type
+		// first met on a product page (guard_product_type) would be too late there.
+		add_action( 'init', array( $this, 'guard_registered_types' ), 99 );
+	}
+
+	public function guard_registered_types(): void {
+		if ( ! function_exists( 'wc_get_product_types' ) ) {
+			return;
+		}
+		foreach ( array_keys( (array) wc_get_product_types() ) as $type ) {
+			$this->guard_type( (string) $type );
+		}
+	}
+
+	/**
+	 * Buffer the add-to-cart output of one product type (once per type).
+	 *
+	 * @param string $type Product type slug.
+	 */
+	private function guard_type( string $type ): void {
+		$hook = 'woocommerce_' . $type . '_add_to_cart';
+		if ( '' !== $type && false === has_action( $hook, array( $this, 'open_buffer' ) ) ) {
+			add_action( $hook, array( $this, 'open_buffer' ), 1 );
 		}
 	}
 
@@ -81,18 +106,30 @@ final class CatalogMode {
 	}
 
 	/**
-	 * Remove the single-product add-to-cart template for a hidden product while
-	 * catalog mode is on (runs before the priority-30 add-to-cart callback).
+	 * Make sure the product about to be rendered is covered, whatever its type.
+	 *
+	 * The four core types are guarded from the start; a type another plugin
+	 * registers (a bundle, a subscription) fires its own
+	 * woocommerce_{type}_add_to_cart, which nothing here was listening to.
+	 *
+	 * This used to do something else: it took WooCommerce's add-to-cart template
+	 * off the summary hook with remove_action(). open_buffer() says why that is
+	 * wrong — the removal is GLOBAL, so the first hidden product rendered in a
+	 * request took the add-to-cart form away from every product rendered after
+	 * it, the ones this shop still sells included — and it had been made
+	 * redundant by the buffer, which swallows the same output for this product
+	 * alone. It stayed behind as the one copy that never got the fix.
 	 */
-	public function strip_add_to_cart(): void {
+	public function guard_product_type(): void {
 		if ( ! $this->gate->catalog_active() ) {
 			return;
 		}
-		$product = wc_get_product( get_the_ID() );
-		if ( ! $product instanceof \WC_Product || ! $this->gate->hides_product( (int) $product->get_id() ) ) {
-			return;
+		$product = isset( $GLOBALS['product'] ) && $GLOBALS['product'] instanceof \WC_Product
+			? $GLOBALS['product']
+			: wc_get_product( get_the_ID() );
+		if ( $product instanceof \WC_Product ) {
+			$this->guard_type( (string) $product->get_type() );
 		}
-		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 30 );
 	}
 
 	/**

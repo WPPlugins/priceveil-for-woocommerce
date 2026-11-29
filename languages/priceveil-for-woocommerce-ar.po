@@ -41,23 +41,23 @@ msgstr ""
 " مكتملة. أعد تثبيت الإضافة من ملف إصدار مضغوط (أو شغّل composer install "
 "أثناء التطوير)."
 
-#: src/Admin/HelpPage.php:41
+#: src/Admin/HelpPage.php:48
 msgid "PriceVeil Help & FAQ"
 msgstr "مساعدة PriceVeil والأسئلة الشائعة"
 
-#: src/Admin/HelpPage.php:42 src/Admin/Ui.php:77
+#: src/Admin/HelpPage.php:49 src/Admin/Ui.php:73
 msgid "Help & FAQ"
 msgstr "المساعدة والأسئلة الشائعة"
 
-#: src/Admin/HelpPage.php:70
+#: src/Admin/HelpPage.php:77
 msgid "Getting started"
 msgstr "البدء"
 
-#: src/Admin/HelpPage.php:72
+#: src/Admin/HelpPage.php:79
 msgid "What happens right after I activate the plugin?"
 msgstr "ماذا يحدث فور تفعيل الإضافة؟"
 
-#: src/Admin/HelpPage.php:73
+#: src/Admin/HelpPage.php:80
 msgid ""
 "Price hiding and catalog mode switch ON immediately for the whole catalog: "
 "prices disappear from the storefront and every machine-readable surface, "
@@ -70,11 +70,11 @@ msgstr ""
 "السلة، ويظهر زر \"اطلب عرض سعر\" مع نموذج في صفحات المنتجات. توجد كل هذه "
 "المفاتيح ضمن WooCommerce ← PriceVeil."
 
-#: src/Admin/HelpPage.php:76
+#: src/Admin/HelpPage.php:83
 msgid "How do I change the text shown instead of the price?"
 msgstr "كيف أغيّر النص المعروض بدلًا من السعر؟"
 
-#: src/Admin/HelpPage.php:77
+#: src/Admin/HelpPage.php:84
 msgid ""
 "WooCommerce → PriceVeil → \"Hidden price label\". The quote button text is "
 "configurable on the same screen. Both are translatable strings, so "
@@ -84,11 +84,11 @@ msgstr ""
 "في الشاشة نفسها. كلاهما نصوص قابلة للترجمة، لذا يمكن للإضافات متعددة اللغات "
 "ترجمتهما أيضاً."
 
-#: src/Admin/HelpPage.php:80
+#: src/Admin/HelpPage.php:87
 msgid "Can logged-in customers see prices while guests cannot?"
 msgstr "هل يمكن للعملاء المسجّلين رؤية الأسعار بينما لا يستطيع الزوار ذلك؟"
 
-#: src/Admin/HelpPage.php:81
+#: src/Admin/HelpPage.php:88
 msgid ""
 "Yes. Set \"Hide prices for\" to \"Guests only\" — visitors see the hidden-"
 "price label, while any logged-in user gets normal prices and can buy as "
@@ -98,11 +98,11 @@ msgstr ""
 "المخفي، بينما يحصل أي مستخدم مسجّل الدخول على الأسعار المعتادة ويمكنه الشراء"
 " كالمعتاد."
 
-#: src/Admin/HelpPage.php:84
+#: src/Admin/HelpPage.php:91
 msgid "Does it work with my theme and with block themes?"
 msgstr "هل يعمل مع قالبي ومع قوالب الكتل؟"
 
-#: src/Admin/HelpPage.php:85
+#: src/Admin/HelpPage.php:92
 msgid ""
 "Yes. Classic themes render prices through WooCommerce template filters, "
 "which we cover. Block themes fetch prices as raw JSON from the Store API — "
@@ -118,15 +118,15 @@ msgstr ""
 "Storefront وTwenty Twenty-Four/Five وAstra وGeneratePress وKadence وOceanWP "
 "وBotiga وFlatsome وElementor."
 
-#: src/Admin/HelpPage.php:89
+#: src/Admin/HelpPage.php:96
 msgid "What exactly is hidden (coverage)"
 msgstr "ما الذي يُخفى بالضبط (نطاق التغطية)"
 
-#: src/Admin/HelpPage.php:91
+#: src/Admin/HelpPage.php:98
 msgid "Which surfaces does PriceVeil cover?"
 msgstr "ما الواجهات التي يغطّيها PriceVeil؟"
 
-#: src/Admin/HelpPage.php:92
+#: src/Admin/HelpPage.php:99
 msgid ""
 "Storefront price HTML (single product, shop loop, related, grouped, variable"
 " ranges, the inline variation JSON), the Store API used by block themes "
@@ -147,11 +147,11 @@ msgstr ""
 "حسابي. القائمة الحيّة الكاملة موجودة على شاشة الإعدادات ضمن \"التغطية "
 "والحالة\"."
 
-#: src/Admin/HelpPage.php:95
+#: src/Admin/HelpPage.php:102
 msgid "Are the numbers really removed, or just hidden with CSS?"
 msgstr "هل تُزال الأرقام فعليًا، أم تُخفى فقط باستخدام CSS؟"
 
-#: src/Admin/HelpPage.php:96
+#: src/Admin/HelpPage.php:103
 msgid ""
 "Removed server-side, before the HTML or JSON leaves your server. View-"
 "source, cached copies and API responses contain no price at all. CSS-based "
@@ -163,25 +163,15 @@ msgstr ""
 "أما الإخفاء المعتمد على CSS (الذي تفعله كثير من المكوّنات الإضافية) فيترك "
 "الأرقام على بُعد نقرة يمين واحدة — ولا يعتمد PriceVeil عليه إطلاقاً."
 
-#: src/Admin/HelpPage.php:99
+#: src/Admin/HelpPage.php:106
 msgid "Can someone read prices through the REST API with an API key?"
 msgstr "هل يمكن لأحد قراءة الأسعار عبر REST API باستخدام مفتاح API؟"
 
-#: src/Admin/HelpPage.php:100
-msgid ""
-"No. Product and variation price fields are blanked in wc/v3 and wc/v2 "
-"responses too, so even a read-scoped API key handed to a third-party service"
-" reveals nothing while hiding is on."
-msgstr ""
-"لا. تُفرَّغ حقول أسعار المنتجات والتنويعات في استجابات wc/v3 وwc/v2 أيضًا، "
-"لذا حتى مفتاح API ذو نطاق قراءة يُسلَّم إلى خدمة خارجية لا يكشف أي شيء أثناء"
-" تفعيل الإخفاء."
-
-#: src/Admin/HelpPage.php:103
+#: src/Admin/HelpPage.php:110
 msgid "What is NOT covered automatically?"
 msgstr "ما الذي لا تتم تغطيته تلقائياً؟"
 
-#: src/Admin/HelpPage.php:104
+#: src/Admin/HelpPage.php:111
 msgid ""
 "Three things, by design: (1) product feed plugins (Google Shopping / CTX "
 "Feed and similar) exist to export prices — disable feeds while in quote "
@@ -199,11 +189,11 @@ msgstr ""
 " تقديم HTML القديم — امسحها مرة واحدة بعد التمكين. تسرد شاشة الإعدادات هذه "
 "العناصر نفسها ضمن \"تحقق يدويًا\"."
 
-#: src/Admin/HelpPage.php:107
+#: src/Admin/HelpPage.php:114
 msgid "How can I PROVE nothing leaks on my site?"
 msgstr "كيف يمكنني أن أُثبت أن لا شيء يتسرّب في موقعي؟"
 
-#: src/Admin/HelpPage.php:108
+#: src/Admin/HelpPage.php:115
 msgid ""
 "If you have WP-CLI, run \"wp priceveil selftest\". It walks every product "
 "across every server-reachable surface (price HTML, structured data, Store "
@@ -216,11 +206,11 @@ msgstr ""
 "Store API + نطاق سعر المجموعة) ويخرج بخطأ يُدرِج أي تسرّب. شغّله بعد كل "
 "تحديث لـ WooCommerce. ويطبع \"wp priceveil scan\" تقريراً مفصّلاً لكل منتج."
 
-#: src/Admin/HelpPage.php:111
+#: src/Admin/HelpPage.php:118
 msgid "Does hiding apply inside wp-admin too?"
 msgstr "هل ينطبق الإخفاء داخل wp-admin أيضًا؟"
 
-#: src/Admin/HelpPage.php:112
+#: src/Admin/HelpPage.php:119
 msgid ""
 "No — you and your staff always see full prices in the WordPress admin, "
 "including order screens and reports. Hiding applies to the storefront and "
@@ -230,15 +220,15 @@ msgstr ""
 " ذلك شاشات الطلبات والتقارير. ينطبق الإخفاء على واجهة المتجر وواجهات API "
 "العامة فقط."
 
-#: src/Admin/HelpPage.php:116
+#: src/Admin/HelpPage.php:123
 msgid "Quote requests"
 msgstr "طلبات عروض الأسعار"
 
-#: src/Admin/HelpPage.php:118
+#: src/Admin/HelpPage.php:125
 msgid "Where do quote requests end up?"
 msgstr "أين تنتهي طلبات عروض الأسعار؟"
 
-#: src/Admin/HelpPage.php:119
+#: src/Admin/HelpPage.php:126
 msgid ""
 "Each request becomes a native WooCommerce order with the special \"Quote "
 "Request\" status: you see it in WooCommerce → Orders like any order, but it "
@@ -251,11 +241,11 @@ msgstr ""
 "يُعلَّم كمدفوع، ولا يظهر في تقارير المبيعات. لا تُنشأ أي جداول إضافية، وميزة"
 " HPOS (تخزين الطلبات عالي الأداء) مدعومة بالكامل."
 
-#: src/Admin/HelpPage.php:122
+#: src/Admin/HelpPage.php:129
 msgid "Who gets notified of a new request, and how do I reply?"
 msgstr "من الذي يُخطَر بالطلب الجديد، وكيف أرد؟"
 
-#: src/Admin/HelpPage.php:123
+#: src/Admin/HelpPage.php:130
 msgid ""
 "Two emails go out instantly: one to the address set under \"Notification "
 "email\" (defaults to the site admin email) with Reply-To set to the customer"
@@ -267,11 +257,11 @@ msgstr ""
 "تعيين Reply-To للعميل — بحيث يكون الرد حرفيًا بالضغط على زر الرد — وتأكيد "
 "إلى العميل يتضمن رابط تتبّع عرض السعر الشخصي الخاص به."
 
-#: src/Admin/HelpPage.php:126
+#: src/Admin/HelpPage.php:133
 msgid "What is the quote link the customer receives?"
 msgstr "ما هو رابط عرض السعر الذي يستلمه العميل؟"
 
-#: src/Admin/HelpPage.php:127
+#: src/Admin/HelpPage.php:134
 msgid ""
 "Each request has a private tracking page secured by a long secret key in the"
 " URL (the same mechanism WooCommerce uses for guest order pages) — no "
@@ -286,11 +276,11 @@ msgstr ""
 "أسعارك مع زرَّي القبول والرفض. يوجد الرابط في رسالة تأكيد العميل، ويمكنك "
 "نسخه من شاشة الطلب."
 
-#: src/Admin/HelpPage.php:130
+#: src/Admin/HelpPage.php:137
 msgid "Does the quote link require login or email verification?"
 msgstr "هل يتطلب رابط عرض السعر تسجيل الدخول أو التحقق من البريد الإلكتروني؟"
 
-#: src/Admin/HelpPage.php:131
+#: src/Admin/HelpPage.php:138
 msgid ""
 "No — deliberately. B2B quotes get forwarded inside companies, and a login "
 "wall kills deals. While the order is in the quote flow, the secret key in "
@@ -308,11 +298,11 @@ msgstr ""
 "رابط عرض السعر المنتهي عن العمل. وبمجرد أن يصبح عرض السعر طلباً قابلاً للدفع"
 " أو مدفوعاً، تُطبَّق حماية الزوار المعتادة في WooCommerce من جديد."
 
-#: src/Admin/HelpPage.php:134
+#: src/Admin/HelpPage.php:141
 msgid "How is the public form protected from spam?"
 msgstr "كيف يُحمى النموذج العام من الرسائل المزعجة؟"
 
-#: src/Admin/HelpPage.php:135
+#: src/Admin/HelpPage.php:142
 msgid ""
 "Three layers: a WordPress nonce (blocks cross-site posts), a honeypot field "
 "invisible to humans (bots that fill it are silently dropped), and a per-IP "
@@ -324,12 +314,12 @@ msgstr ""
 "للمعدل لكل عنوان IP (افتراضيًا 5 إرساليات كل 10 دقائق، قابل للتصفية عبر خطاف"
 " rate_limit). لا حاجة إلى CAPTCHA للمتاجر الاعتيادية."
 
-#: src/Admin/HelpPage.php:138
+#: src/Admin/HelpPage.php:145
 msgid ""
 "Can I place the quote form somewhere else (landing page, custom layout)?"
 msgstr "هل يمكنني وضع نموذج عرض السعر في مكان آخر (صفحة هبوط، تخطيط مخصص)؟"
 
-#: src/Admin/HelpPage.php:139
+#: src/Admin/HelpPage.php:146
 msgid ""
 "Yes — use the [priceveil_form product_id=\"123\"] shortcode on any page or "
 "post. Without product_id it picks up the current product on product pages."
@@ -337,11 +327,11 @@ msgstr ""
 "نعم — استخدم الرمز المختصر [priceveil_form product_id=\"123\"] في أي صفحة "
 "أو مقالة. وبدون product_id يلتقط المنتج الحالي في صفحات المنتجات."
 
-#: src/Admin/HelpPage.php:142
+#: src/Admin/HelpPage.php:149
 msgid "Can I keep purchasing enabled and still collect quotes?"
 msgstr "هل يمكنني إبقاء الشراء مفعّلًا مع جمع طلبات عروض الأسعار أيضًا؟"
 
-#: src/Admin/HelpPage.php:143
+#: src/Admin/HelpPage.php:150
 msgid ""
 "Yes. \"Catalog mode\" and the quote form are independent switches: turn "
 "catalog mode off and customers can both buy at hidden-until-login prices (in"
@@ -351,15 +341,15 @@ msgstr ""
 "وسيتمكن العملاء من الشراء بأسعار مخفية حتى تسجيل الدخول (في وضع الزوار فقط) "
 "ومن طلب عروض الأسعار."
 
-#: src/Admin/HelpPage.php:147 src/Admin/SettingsPage.php:149 src/Admin/SettingsPage.php:204
+#: src/Admin/HelpPage.php:154 src/Admin/SettingsPage.php:209 src/Admin/SettingsPage.php:274
 msgid "Catalog mode"
 msgstr "وضع الكتالوج"
 
-#: src/Admin/HelpPage.php:149
+#: src/Admin/HelpPage.php:156
 msgid "What exactly does catalog mode disable?"
 msgstr "ما الذي يعطّله وضع الكتالوج بالضبط؟"
 
-#: src/Admin/HelpPage.php:150
+#: src/Admin/HelpPage.php:157
 msgid ""
 "Products stop being purchasable: add-to-cart buttons disappear from classic "
 "AND block templates, shop-loop buttons become links to the product page "
@@ -372,11 +362,11 @@ msgstr ""
 "الكتابة إلى السلة مع رسالة خطأ — بحيث لا يمكن استخدام الـ API كباب خلفي "
 "للالتفاف حول الزر المفقود."
 
-#: src/Admin/HelpPage.php:153
+#: src/Admin/HelpPage.php:160
 msgid "A customer had items in the cart before I enabled it — what happens?"
 msgstr "كان لدى عميل عناصر في السلة قبل أن أفعّل الإضافة — ماذا يحدث؟"
 
-#: src/Admin/HelpPage.php:154
+#: src/Admin/HelpPage.php:161
 msgid ""
 "Existing cart lines show the hidden-price label instead of amounts, and "
 "checkout cannot complete because the products are no longer purchasable. New"
@@ -386,15 +376,15 @@ msgstr ""
 "إتمام الدفع لأن المنتجات لم تعد قابلة للشراء. وتُرفض محاولات الإضافة الجديدة"
 " إلى السلة."
 
-#: src/Admin/HelpPage.php:158
+#: src/Admin/HelpPage.php:165
 msgid "Caching, SEO & performance"
 msgstr "التخزين المؤقت وتحسين محركات البحث والأداء"
 
-#: src/Admin/HelpPage.php:160
+#: src/Admin/HelpPage.php:167
 msgid "Is PriceVeil safe with page caching?"
 msgstr "هل PriceVeil آمن مع التخزين المؤقت للصفحات؟"
 
-#: src/Admin/HelpPage.php:161
+#: src/Admin/HelpPage.php:168
 msgid ""
 "Yes — safer than CSS-based hiders, because a cached page never contained a "
 "price in the first place. The only risk is cache primed BEFORE activation. "
@@ -410,11 +400,11 @@ msgstr ""
 "الإعدادات؛ أما ذاكرات التخزين المؤقت لشبكات CDN الخارجية (Cloudflare APO "
 "وVarnish) فامسحها بنفسك مرة واحدة بعد التفعيل."
 
-#: src/Admin/HelpPage.php:164
+#: src/Admin/HelpPage.php:171
 msgid "Will hiding prices hurt my Google rankings?"
 msgstr "هل سيضر إخفاء الأسعار بترتيبي في Google؟"
 
-#: src/Admin/HelpPage.php:165
+#: src/Admin/HelpPage.php:172
 msgid ""
 "Hiding prices removes price rich-results (that is the point — otherwise "
 "Google would keep showing your prices). PriceVeil strips the Offer nodes "
@@ -429,11 +419,11 @@ msgstr ""
 "وAll in One SEO وSchema & Structured Data for WP تلقائيًا؛ أما إضافات SEO "
 "الأخرى فتُكتشف وتُدرج في شاشة الإعدادات لإجراء تحقق يدوي لمرة واحدة."
 
-#: src/Admin/HelpPage.php:168
+#: src/Admin/HelpPage.php:175
 msgid "Does it slow the site down?"
 msgstr "هل يُبطئ الموقع؟"
 
-#: src/Admin/HelpPage.php:169
+#: src/Admin/HelpPage.php:176
 msgid ""
 "No measurable impact: the engines are thin WordPress filters with one "
 "autoloaded settings row; there are no extra database tables and no external "
@@ -443,15 +433,15 @@ msgstr ""
 "إعدادات واحد يُحمَّل تلقائياً؛ لا توجد جداول قاعدة بيانات إضافية ولا طلبات "
 "خارجية. لا يرسل المكوّن الإضافي أي شيء إلى أي خدمة طرف ثالث."
 
-#: src/Admin/HelpPage.php:173
+#: src/Admin/HelpPage.php:180
 msgid "Troubleshooting"
 msgstr "استكشاف الأخطاء وإصلاحها"
 
-#: src/Admin/HelpPage.php:175
+#: src/Admin/HelpPage.php:182
 msgid "I still see a price somewhere — what should I check first?"
 msgstr "ما زلت أرى سعراً في مكان ما — ما الذي ينبغي أن أتحقق منه أولاً؟"
 
-#: src/Admin/HelpPage.php:176
+#: src/Admin/HelpPage.php:183
 msgid ""
 "In order: (1) purge every cache layer (page cache, object cache, CDN) once; "
 "(2) run \"wp priceveil selftest\" — if it passes, the remaining source is "
@@ -469,11 +459,11 @@ msgstr ""
 "تُجرَّد تلقائياً؛ (4) إذا كنت تستخدم \"الزوّار فقط\"، فتأكّد من تسجيل خروجك "
 "(أو استخدم نافذة خاصة) عند الاختبار."
 
-#: src/Admin/HelpPage.php:179
+#: src/Admin/HelpPage.php:186
 msgid "The quote form does not appear on product pages."
 msgstr "لا يظهر نموذج عرض السعر في صفحات المنتجات."
 
-#: src/Admin/HelpPage.php:180
+#: src/Admin/HelpPage.php:187
 msgid ""
 "Check that \"Hide prices\" and \"Quote request form\" are both enabled, and "
 "that you are in the hidden audience (in Guests-only mode, log out to test). "
@@ -485,11 +475,11 @@ msgstr ""
 "القوالب التي تعيد بناء ملخّص المنتج بشكل كبير موضع الخطاف؛ ويعمل الرمز "
 "المختصر [priceveil_form] في أي مكان كحل بديل."
 
-#: src/Admin/HelpPage.php:183
+#: src/Admin/HelpPage.php:190
 msgid "Quote notification emails are not arriving."
 msgstr "رسائل إشعارات عروض الأسعار لا تصل."
 
-#: src/Admin/HelpPage.php:184
+#: src/Admin/HelpPage.php:191
 msgid ""
 "PriceVeil sends through wp_mail() like WooCommerce itself, so if order "
 "emails work, quote emails work. Test with a plugin like WP Mail Logging, "
@@ -503,11 +493,11 @@ msgstr ""
 " كان بريد PHP لدى مضيفك غير موثوق. لا يُفقَد الطلب نفسه أبدًا — إذ يُحفَظ "
 "دائمًا كطلب أولًا."
 
-#: src/Admin/HelpPage.php:187
+#: src/Admin/HelpPage.php:194
 msgid "How do I temporarily show prices again without losing my settings?"
 msgstr "كيف أُظهر الأسعار مؤقتاً مرة أخرى دون فقدان إعداداتي؟"
 
-#: src/Admin/HelpPage.php:188
+#: src/Admin/HelpPage.php:195
 msgid ""
 "Untick \"Hide prices\" and save — every other setting is kept. Re-enable "
 "whenever you are ready; caches are purged automatically on each save."
@@ -515,15 +505,15 @@ msgstr ""
 "أزل تحديد \"إخفاء الأسعار\" واحفظ — تُحفَظ جميع الإعدادات الأخرى. أعد "
 "التمكين متى شئت؛ تُمسَح الذاكرة المؤقتة تلقائيًا عند كل حفظ."
 
-#: src/Admin/HelpPage.php:192
+#: src/Admin/HelpPage.php:199
 msgid "Data & uninstall"
 msgstr "البيانات وإلغاء التثبيت"
 
-#: src/Admin/HelpPage.php:194
+#: src/Admin/HelpPage.php:201
 msgid "What data does the plugin store, and does it phone home?"
 msgstr "ما البيانات التي تخزّنها الإضافة، وهل ترسل بيانات إلى الخارج؟"
 
-#: src/Admin/HelpPage.php:195
+#: src/Admin/HelpPage.php:202
 msgid ""
 "It stores its settings as prefixed WordPress options and quote requests as "
 "normal WooCommerce orders. Nothing is ever sent to an external service — "
@@ -533,23 +523,11 @@ msgstr ""
 "WooCommerce عادية. لا يُرسَل أي شيء إلى خدمة خارجية — لا تتبع ولا قياس عن "
 "بُعد ولا طلبات خارجية."
 
-#: src/Admin/HelpPage.php:198
+#: src/Admin/HelpPage.php:205
 msgid "What happens when I uninstall?"
 msgstr "ماذا يحدث عند إلغاء التثبيت؟"
 
-#: src/Admin/HelpPage.php:199
-msgid ""
-"Deleting the plugin removes every option, capability, scheduled task and "
-"user-meta entry it created (they all share one unique prefix, so the cleanup"
-" is complete). Quote orders are intentionally KEPT — they are your business "
-"records; delete them from WooCommerce → Orders if you do not want them."
-msgstr ""
-"حذف الإضافة يزيل كل خيار وصلاحية ومهمة مجدولة وسجل بيانات مستخدم أنشأتها "
-"(جميعها تشترك في بادئة فريدة واحدة، فيكون التنظيف كاملاً). أما طلبات عرض "
-"السعر فتُحفَظ عمداً — فهي سجلات أعمالك؛ احذفها من WooCommerce ← الطلبات إن "
-"لم تكن تريدها."
-
-#: src/Admin/HelpPage.php:249
+#: src/Admin/HelpPage.php:270
 msgid ""
 "Everything support gets asked, answered once. Still stuck? Post on the "
 "support forum — we read it."
@@ -557,15 +535,15 @@ msgstr ""
 "كل ما يُسأل عنه الدعم، بإجابة واحدة. ما زلت عالقًا؟ انشر في منتدى الدعم — "
 "نحن نقرأه."
 
-#: src/Admin/HelpPage.php:250
+#: src/Admin/HelpPage.php:277
 msgid "Open the support forum"
 msgstr "افتح منتدى الدعم"
 
-#: src/Admin/HelpPage.php:251
+#: src/Admin/HelpPage.php:279
 msgid "Go to settings"
 msgstr "الانتقال إلى الإعدادات"
 
-#: src/Admin/HelpPage.php:263
+#: src/Admin/HelpPage.php:300
 msgid ""
 "Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
 "site — detected SEO plugins, cache layers and the surfaces to double-check."
@@ -574,11 +552,11 @@ msgstr ""
 "إضافات SEO المكتشفة، وطبقات التخزين المؤقت، والأسطح التي يجب التحقق منها مرة"
 " أخرى."
 
-#: src/Admin/HelpPage.php:292
+#: src/Admin/HelpPage.php:329
 msgid "Support snapshot"
 msgstr "لقطة الدعم"
 
-#: src/Admin/HelpPage.php:293
+#: src/Admin/HelpPage.php:330
 msgid ""
 "Copy this block into your support post — it answers the \"which versions?\" "
 "questions up front. It contains no personal data."
@@ -586,51 +564,51 @@ msgstr ""
 "انسخ هذه الكتلة في منشور الدعم الخاص بك — فهي تجيب مسبقًا عن أسئلة \"أي "
 "الإصدارات؟\". وهي لا تحتوي على أي بيانات شخصية."
 
-#: src/Admin/SettingsPage.php:56 src/Admin/SettingsPage.php:57 src/Admin/Ui.php:84
+#: src/Admin/SettingsPage.php:96 src/Admin/SettingsPage.php:97 src/Admin/Ui.php:81
 msgid "PriceVeil"
 msgstr "PriceVeil"
 
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:107
 msgid "PriceVeil Settings"
 msgstr "إعدادات PriceVeil"
 
-#: src/Admin/SettingsPage.php:68 src/Admin/Ui.php:67
+#: src/Admin/SettingsPage.php:108 src/Admin/Ui.php:68
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: src/Admin/SettingsPage.php:83 src/Admin/SettingsPage.php:297
+#: src/Admin/SettingsPage.php:128 src/Admin/SettingsPage.php:377
 msgid "PriceVeil Pro"
 msgstr "PriceVeil Pro"
 
-#: src/Admin/SettingsPage.php:84
+#: src/Admin/SettingsPage.php:129
 msgid "Upgrade to Pro"
 msgstr "الترقية إلى Pro"
 
-#: src/Admin/SettingsPage.php:120
+#: src/Admin/SettingsPage.php:165
 msgid "You are not allowed to change these settings."
 msgstr "غير مسموح لك بتغيير هذه الإعدادات."
 
-#: src/Admin/SettingsPage.php:148
+#: src/Admin/SettingsPage.php:208
 msgid "Hiding ON"
 msgstr "الإخفاء مُفعّل"
 
-#: src/Admin/SettingsPage.php:148
+#: src/Admin/SettingsPage.php:208
 msgid "Hiding OFF"
 msgstr "الإخفاء متوقف"
 
-#: src/Admin/SettingsPage.php:149
+#: src/Admin/SettingsPage.php:209
 msgid "Buying enabled"
 msgstr "الشراء مُفعّل"
 
-#: src/Admin/SettingsPage.php:154
+#: src/Admin/SettingsPage.php:214
 msgid "Settings saved — product and page caches were purged."
 msgstr "تم حفظ الإعدادات — تم مسح ذاكرة التخزين المؤقت للمنتجات والصفحات."
 
-#: src/Admin/SettingsPage.php:165
+#: src/Admin/SettingsPage.php:235
 msgid "Price hiding"
 msgstr "إخفاء السعر"
 
-#: src/Admin/SettingsPage.php:166
+#: src/Admin/SettingsPage.php:236
 msgid ""
 "Server-side removal on every surface — storefront, Store API, REST, GraphQL,"
 " schema."
@@ -638,56 +616,56 @@ msgstr ""
 "إزالة من جانب الخادم على كل واجهة — واجهة المتجر وStore API وREST وGraphQL "
 "والمخطط."
 
-#: src/Admin/SettingsPage.php:171
+#: src/Admin/SettingsPage.php:241
 msgid "Hide prices"
 msgstr "إخفاء الأسعار"
 
-#: src/Admin/SettingsPage.php:172
+#: src/Admin/SettingsPage.php:242
 msgid "The master switch. Turning it off restores the normal store instantly."
 msgstr "المفتاح الرئيسي. إيقافه يعيد المتجر إلى وضعه الطبيعي فورًا."
 
-#: src/Admin/SettingsPage.php:175
+#: src/Admin/SettingsPage.php:245 src/Admin/SettingsPage.php:902
 msgid "Audience"
 msgstr "الجمهور"
 
-#: src/Admin/SettingsPage.php:176
+#: src/Admin/SettingsPage.php:246
 msgid "Who sees the hidden-price experience."
 msgstr "من يرى تجربة السعر المخفي."
 
-#: src/Admin/SettingsPage.php:179
+#: src/Admin/SettingsPage.php:249
 msgid "Everyone"
 msgstr "الجميع"
 
-#: src/Admin/SettingsPage.php:180
+#: src/Admin/SettingsPage.php:250
 msgid "Guests only — logged-in users see prices"
 msgstr "الزوّار فقط — يرى المستخدمون المسجّلون الأسعار"
 
-#: src/Admin/SettingsPage.php:190
+#: src/Admin/SettingsPage.php:260
 msgid "Hidden price label"
 msgstr "تسمية السعر المخفي"
 
-#: src/Admin/SettingsPage.php:191
+#: src/Admin/SettingsPage.php:261
 msgid "Shown wherever a price used to be."
 msgstr "يُعرض في كل موضع كان يظهر فيه السعر سابقًا."
 
-#: src/Admin/SettingsPage.php:198
+#: src/Admin/SettingsPage.php:268
 msgid "Catalog mode & quote requests"
 msgstr "وضع الكتالوج وطلبات عرض السعر"
 
-#: src/Admin/SettingsPage.php:199
+#: src/Admin/SettingsPage.php:269
 msgid "Replace buying with a spam-protected quote funnel."
 msgstr "استبدل الشراء بمسار عرض سعر محمي من الرسائل غير المرغوب فيها."
 
-#: src/Admin/SettingsPage.php:205
+#: src/Admin/SettingsPage.php:275
 msgid "Removes add-to-cart everywhere and rejects Store API cart writes."
 msgstr ""
 "يزيل زر الإضافة إلى السلة في كل مكان ويرفض عمليات كتابة السلة عبر Store API."
 
-#: src/Admin/SettingsPage.php:211
+#: src/Admin/SettingsPage.php:281
 msgid "Quote request form"
 msgstr "نموذج طلب عرض السعر"
 
-#: src/Admin/SettingsPage.php:212
+#: src/Admin/SettingsPage.php:282
 msgid ""
 "Button + form on product pages; also the [priceveil_form] shortcode. "
 "Requests become non-revenue Quote orders."
@@ -695,31 +673,31 @@ msgstr ""
 "زر ونموذج على صفحات المنتجات؛ إضافةً إلى الرمز المختصر [priceveil_form]. "
 "تتحوّل الطلبات إلى طلبات عرض سعر غير مدرّة للإيرادات."
 
-#: src/Admin/SettingsPage.php:218
+#: src/Admin/SettingsPage.php:288
 msgid "Quote button label"
 msgstr "تسمية زر عرض السعر"
 
-#: src/Admin/SettingsPage.php:226
+#: src/Admin/SettingsPage.php:296
 msgid "Notification email"
 msgstr "البريد الإلكتروني للإشعار"
 
-#: src/Admin/SettingsPage.php:227
+#: src/Admin/SettingsPage.php:297
 msgid "New requests land here — replies go straight to the customer."
 msgstr "تصل الطلبات الجديدة هنا — وتذهب الردود مباشرةً إلى العميل."
 
-#: src/Admin/SettingsPage.php:234
+#: src/Admin/SettingsPage.php:304
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
-#: src/Admin/SettingsPage.php:235
+#: src/Admin/SettingsPage.php:305
 msgid "Caches are purged automatically on save."
 msgstr "تُمسح ذاكرات التخزين المؤقت تلقائياً عند الحفظ."
 
-#: src/Admin/SettingsPage.php:298
+#: src/Admin/SettingsPage.php:378
 msgid "Turn quote requests into paid orders"
 msgstr "حوّل طلبات عرض السعر إلى طلبات مدفوعة"
 
-#: src/Admin/SettingsPage.php:299
+#: src/Admin/SettingsPage.php:379
 msgid ""
 "Free hides your prices everywhere and fills your inbox with requests. Pro is"
 " what happens next: group pricing for your B2B customers, one-click priced "
@@ -729,39 +707,39 @@ msgstr ""
 "فهو ما يحدث بعد ذلك: تسعير المجموعات لعملائك من الشركات، وعروض أسعار مسعّرة "
 "بنقرة واحدة، ورابط قبول آمن يتحول إلى طلب مدفوع."
 
-#: src/Admin/SettingsPage.php:300
+#: src/Admin/SettingsPage.php:380
 msgid "Get PriceVeil Pro"
 msgstr "احصل على PriceVeil Pro"
 
-#: src/Admin/SettingsPage.php:301 src/Admin/SettingsPage.php:371
+#: src/Admin/SettingsPage.php:381 src/Admin/SettingsPage.php:469
 msgid "14-day money-back guarantee"
 msgstr "ضمان استرداد المال خلال 14 يومًا"
 
-#: src/Admin/SettingsPage.php:306
+#: src/Admin/SettingsPage.php:386
 msgid "Quote #1042"
 msgstr "عرض السعر رقم 1042"
 
-#: src/Admin/SettingsPage.php:306
+#: src/Admin/SettingsPage.php:386
 msgid "Valid 14 days"
 msgstr "صالح لمدة 14 يوماً"
 
-#: src/Admin/SettingsPage.php:309
+#: src/Admin/SettingsPage.php:389
 msgid "Total"
 msgstr "الإجمالي"
 
-#: src/Admin/SettingsPage.php:310
+#: src/Admin/SettingsPage.php:390
 msgid "Accept quote & pay"
 msgstr "قبول عرض السعر والدفع"
 
-#: src/Admin/SettingsPage.php:311
+#: src/Admin/SettingsPage.php:391
 msgid "Accepted — order paid"
 msgstr "مقبول — تم دفع الطلب"
 
-#: src/Admin/SettingsPage.php:316
+#: src/Admin/SettingsPage.php:396
 msgid "Customer groups & group pricing"
 msgstr "مجموعات العملاء وتسعير المجموعات"
 
-#: src/Admin/SettingsPage.php:316
+#: src/Admin/SettingsPage.php:396
 msgid ""
 "Retail −10%, Market −20%, Wholesale −30%: each group logs in to its own "
 "prices — consistent across storefront, Store API, REST and GraphQL — and "
@@ -770,11 +748,11 @@ msgstr ""
 "التجزئة −10%، السوق −20%، الجملة −30%: تسجّل كل مجموعة الدخول إلى أسعارها "
 "الخاصة — متسقة عبر واجهة المتجر وStore API وREST وGraphQL — وتشتري مباشرة."
 
-#: src/Admin/SettingsPage.php:317
+#: src/Admin/SettingsPage.php:397
 msgid "Priced quotes, one click"
 msgstr "عروض أسعار مُسعّرة بنقرة واحدة"
 
-#: src/Admin/SettingsPage.php:317
+#: src/Admin/SettingsPage.php:397
 msgid ""
 "Set line prices with WooCommerce's own editor, pick an expiry, hit Send. The"
 " customer accepts from a secure link and the quote becomes a payable order."
@@ -783,11 +761,11 @@ msgstr ""
 "الصلاحية، واضغط إرسال. يقبل العميل من رابط آمن ويتحول عرض السعر إلى طلب قابل"
 " للدفع."
 
-#: src/Admin/SettingsPage.php:318
+#: src/Admin/SettingsPage.php:398
 msgid "Targeting rules"
 msgstr "قواعد الاستهداف"
 
-#: src/Admin/SettingsPage.php:318
+#: src/Admin/SettingsPage.php:398
 msgid ""
 "Hide only chosen categories or products — or everything except them — and "
 "whitelist roles that always see prices."
@@ -795,11 +773,11 @@ msgstr ""
 "أخفِ فئات أو منتجات مختارة فقط — أو كل شيء ما عداها — وأدرج في القائمة "
 "البيضاء الأدوار التي ترى الأسعار دائماً."
 
-#: src/Admin/SettingsPage.php:319
+#: src/Admin/SettingsPage.php:399
 msgid "Multi-product quote lists"
 msgstr "قوائم عرض السعر متعددة المنتجات"
 
-#: src/Admin/SettingsPage.php:319
+#: src/Admin/SettingsPage.php:399
 msgid ""
 "Customers collect products into one request instead of sending one form per "
 "product. Fewer emails, bigger deals."
@@ -807,11 +785,11 @@ msgstr ""
 "يجمع العملاء المنتجات في طلب واحد بدلًا من إرسال نموذج لكل منتج. رسائل أقل، "
 "وصفقات أكبر."
 
-#: src/Admin/SettingsPage.php:320
+#: src/Admin/SettingsPage.php:400
 msgid "Expiry & reminders"
 msgstr "انتهاء الصلاحية والتذكيرات"
 
-#: src/Admin/SettingsPage.php:320
+#: src/Admin/SettingsPage.php:400
 msgid ""
 "Quotes expire on the date you set; customers get a reminder 48 hours before."
 " No deal dies of silence."
@@ -819,11 +797,11 @@ msgstr ""
 "تنتهي صلاحية عروض الأسعار في التاريخ الذي تحدده؛ ويحصل العملاء على تذكير قبل"
 " 48 ساعة. فلا تضيع أي صفقة بسبب الصمت."
 
-#: src/Admin/SettingsPage.php:321
+#: src/Admin/SettingsPage.php:401
 msgid "Extra form fields"
 msgstr "حقول إضافية في النموذج"
 
-#: src/Admin/SettingsPage.php:321
+#: src/Admin/SettingsPage.php:401
 msgid ""
 "Phone, company and VAT number on the quote form, each with its own required "
 "switch — qualified leads from the first message."
@@ -831,114 +809,114 @@ msgstr ""
 "الهاتف والشركة ورقم VAT في نموذج عرض السعر، لكل منها مفتاح «مطلوب» خاص به — "
 "عملاء محتملون مؤهّلون من الرسالة الأولى."
 
-#: src/Admin/SettingsPage.php:331
+#: src/Admin/SettingsPage.php:411
 msgid ""
 "Leak-tested price hiding (storefront, Store API, REST, GraphQL, schema)"
 msgstr ""
 "إخفاء أسعار مُختبَر ضد التسريب (واجهة المتجر، Store API، REST، GraphQL، "
 "المخطط)"
 
-#: src/Admin/SettingsPage.php:332
+#: src/Admin/SettingsPage.php:412
 msgid "Catalog mode with Store API write rejection"
 msgstr "وضع الكتالوج مع رفض الكتابة عبر Store API"
 
-#: src/Admin/SettingsPage.php:333
+#: src/Admin/SettingsPage.php:413
 msgid "Quote request form + email notification"
 msgstr "نموذج طلب عرض السعر وإشعار البريد الإلكتروني"
 
-#: src/Admin/SettingsPage.php:334
+#: src/Admin/SettingsPage.php:414
 msgid "Coverage panel + WP-CLI selftest"
 msgstr "لوحة التغطية واختبار WP-CLI الذاتي"
 
-#: src/Admin/SettingsPage.php:335
+#: src/Admin/SettingsPage.php:415
 msgid "Hide for everyone or guests only"
 msgstr "الإخفاء للجميع أو للزوّار فقط"
 
-#: src/Admin/SettingsPage.php:336
+#: src/Admin/SettingsPage.php:416
 msgid "Customer groups with percentage pricing"
 msgstr "مجموعات العملاء مع تسعير بالنسبة المئوية"
 
-#: src/Admin/SettingsPage.php:337
+#: src/Admin/SettingsPage.php:417
 msgid "Category / product / role targeting rules"
 msgstr "قواعد استهداف الفئة / المنتج / الدور"
 
-#: src/Admin/SettingsPage.php:338
+#: src/Admin/SettingsPage.php:418
 msgid "Send priced quotes with expiry dates"
 msgstr "إرسال عروض أسعار مسعّرة بتواريخ انتهاء صلاحية"
 
-#: src/Admin/SettingsPage.php:339
+#: src/Admin/SettingsPage.php:419
 msgid "Customer accept / reject → payable order"
 msgstr "قبول / رفض العميل ← طلب قابل للدفع"
 
-#: src/Admin/SettingsPage.php:340
+#: src/Admin/SettingsPage.php:420
 msgid "Automatic instant quotes (auto-priced, auto-emailed)"
 msgstr "عروض أسعار فورية تلقائية (تُسعّر تلقائيًا وتُرسل بالبريد تلقائيًا)"
 
-#: src/Admin/SettingsPage.php:341
+#: src/Admin/SettingsPage.php:421
 msgid "Quote reminders before expiry"
 msgstr "تذكيرات عرض السعر قبل انتهاء الصلاحية"
 
-#: src/Admin/SettingsPage.php:342
+#: src/Admin/SettingsPage.php:422
 msgid "My Account “Quotes” page"
 msgstr "صفحة “عروض الأسعار” في حسابي"
 
-#: src/Admin/SettingsPage.php:343
+#: src/Admin/SettingsPage.php:423
 msgid "Multi-product quote list"
 msgstr "قائمة عرض السعر متعددة المنتجات"
 
-#: src/Admin/SettingsPage.php:344
+#: src/Admin/SettingsPage.php:424
 msgid "Extra form fields (phone, company, VAT)"
 msgstr "حقول نموذج إضافية (الهاتف، الشركة، VAT)"
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:426
 msgid "Feature"
 msgstr "الميزة"
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:426
 msgid "Free"
 msgstr "مجاني"
 
-#: src/Admin/SettingsPage.php:346
+#: src/Admin/SettingsPage.php:426
 msgid "Pro"
 msgstr "Pro"
 
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:450
 msgid "Simple pricing"
 msgstr "تسعير بسيط"
 
-#: src/Admin/SettingsPage.php:357
+#: src/Admin/SettingsPage.php:454
 msgid "Single site"
 msgstr "موقع واحد"
 
-#: src/Admin/SettingsPage.php:357 src/Admin/SettingsPage.php:358
+#: src/Admin/SettingsPage.php:454 src/Admin/SettingsPage.php:455 src/Admin/SettingsPage.php:456
 msgid "per year"
 msgstr "سنويًا"
 
-#: src/Admin/SettingsPage.php:358
+#: src/Admin/SettingsPage.php:455
 msgid "Up to 5 sites"
 msgstr "حتى 5 مواقع"
 
-#: src/Admin/SettingsPage.php:404
+#: src/Admin/SettingsPage.php:456
 msgid "Up to 20 sites"
 msgstr "حتى 20 موقعًا"
 
-#: src/Admin/SettingsPage.php:364
+#: src/Admin/SettingsPage.php:462
 msgid "Best value"
 msgstr "أفضل قيمة"
 
-#: src/Admin/SettingsPage.php:369
+#: src/Admin/SettingsPage.php:467
 msgid "Every Pro feature"
 msgstr "كل ميزة في Pro"
 
-#: src/Admin/SettingsPage.php:370
+#: src/Admin/SettingsPage.php:468
 msgid "Updates & priority support"
 msgstr "التحديثات والدعم ذو الأولوية"
 
-#: src/Admin/SettingsPage.php:373
+#: src/Admin/SettingsPage.php:471
 msgid "Get Pro"
 msgstr "احصل على Pro"
 
-#: src/Admin/SettingsPage.php:377
+#: src/Admin/SettingsPage.php:475
 msgid ""
 "Not for you? Every licence comes with a no-questions 14-day money-back "
 "guarantee. Keep using the free version — it stays fully functional either "
@@ -947,15 +925,15 @@ msgstr ""
 "لا تناسبك؟ كل ترخيص يأتي بضمان استرداد الأموال خلال 14 يوماً دون أسئلة. تابع"
 " استخدام النسخة المجانية — فهي تبقى كاملة الوظائف في كلتا الحالتين."
 
-#: src/Admin/SettingsPage.php:380
+#: src/Admin/SettingsPage.php:478
 msgid "Purchase FAQ"
 msgstr "الأسئلة الشائعة حول الشراء"
 
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:481
 msgid "What happens to my settings and quotes when I upgrade?"
 msgstr "ماذا يحدث لإعداداتي وعروض أسعاري عند الترقية؟"
 
-#: src/Admin/SettingsPage.php:384
+#: src/Admin/SettingsPage.php:482
 msgid ""
 "Everything carries over. Pro installs alongside your data — settings, "
 "existing quote orders and labels stay exactly as they are; the free plugin "
@@ -964,11 +942,11 @@ msgstr ""
 "كل شيء يُنقل. تُثبَّت نسخة Pro إلى جانب بياناتك — تبقى الإعدادات وطلبات عرض "
 "السعر الحالية والعناوين كما هي تماماً؛ وتتنحّى الإضافة المجانية تلقائياً."
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:485
 msgid "What if I let the licence expire?"
 msgstr "ماذا لو تركت الترخيص ينتهي؟"
 
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:486
 msgid ""
 "Pro features stop, updates stop, but nothing breaks: hiding, catalog mode "
 "and quote collection keep working exactly like the free version, and your "
@@ -978,19 +956,19 @@ msgstr ""
 "الكتالوج وجمع عروض الأسعار في العمل تمامًا كما في النسخة المجانية، وتبقى "
 "بياناتك سليمة دون مساس."
 
-#: src/Admin/SettingsPage.php:391
+#: src/Admin/SettingsPage.php:489
 msgid "Do you charge per quote or per order?"
 msgstr "هل تتقاضون رسومًا لكل عرض سعر أم لكل طلب؟"
 
-#: src/Admin/SettingsPage.php:392
+#: src/Admin/SettingsPage.php:490
 msgid "No. Flat yearly licence, unlimited products, quotes and customers."
 msgstr "لا. ترخيص سنوي ثابت، ومنتجات وعروض أسعار وعملاء بلا حدود."
 
-#: src/Admin/SettingsPage.php:395
+#: src/Admin/SettingsPage.php:493
 msgid "Is Pro compatible with my theme, HPOS and block themes?"
 msgstr "هل Pro متوافق مع قالبي، وHPOS، وقوالب الكتل؟"
 
-#: src/Admin/SettingsPage.php:396
+#: src/Admin/SettingsPage.php:494
 msgid ""
 "Yes — Pro uses the same leak-tested engine as free (verified on Storefront, "
 "Astra, Kadence, GeneratePress, OceanWP, Botiga, Flatsome, Elementor and the "
@@ -1001,11 +979,11 @@ msgstr ""
 "وOceanWP وBotiga وFlatsome وElementor وقوالب البلوكات)، وهو متوافق تماماً مع"
 " HPOS."
 
-#: src/Admin/SettingsPage.php:399
+#: src/Admin/SettingsPage.php:497
 msgid "How do I get support?"
 msgstr "كيف أحصل على الدعم؟"
 
-#: src/Admin/SettingsPage.php:400
+#: src/Admin/SettingsPage.php:498
 msgid ""
 "Pro licences include priority email support with a real human. Free users "
 "are welcome on the wordpress.org forum."
@@ -1013,7 +991,7 @@ msgstr ""
 "تشمل تراخيص Pro دعمًا ذا أولوية عبر البريد الإلكتروني مع شخص حقيقي. أما "
 "المستخدمون المجانيون فمرحّب بهم في منتدى wordpress.org."
 
-#: src/Admin/SettingsPage.php:410
+#: src/Admin/SettingsPage.php:508
 msgid ""
 "Every quote request you answer by hand is a sale waiting on you. Pro answers"
 " it in one click."
@@ -1021,23 +999,23 @@ msgstr ""
 "كل طلب عرض سعر ترد عليه يدوياً هو عملية بيع تنتظرك. أما Pro فيرد عليه بنقرة "
 "واحدة."
 
-#: src/Admin/SettingsPage.php:411
+#: src/Admin/SettingsPage.php:509
 msgid "Upgrade now"
 msgstr "الترقية الآن"
 
-#: src/Admin/SettingsPage.php:421
+#: src/Admin/SettingsPage.php:1075
 msgid "Protected automatically"
 msgstr "محمي تلقائيًا"
 
-#: src/Admin/SettingsPage.php:428
+#: src/Admin/SettingsPage.php:1082
 msgid "Check manually"
 msgstr "التحقق يدوياً"
 
-#: src/Admin/SettingsPage.php:437
+#: src/Admin/SettingsPage.php:1091
 msgid "Detected SEO / schema plugins:"
 msgstr "إضافات SEO / المخطط المكتشفة:"
 
-#: src/Admin/SettingsPage.php:439
+#: src/Admin/SettingsPage.php:1093
 msgid ""
 "re-verifies every server-reachable surface after each WooCommerce update and"
 " fails loudly on any leak."
@@ -1045,31 +1023,11 @@ msgstr ""
 "يعيد التحقق من كل سطح يمكن للخادم الوصول إليه بعد كل تحديث لـ WooCommerce "
 "ويُفشل بوضوح عند أي تسرّب."
 
-#: src/Admin/Ui.php:71
-msgid "Requests"
-msgstr "الطلبات"
-
-#: src/Admin/Ui.php:72
-msgid "Groups"
-msgstr "المجموعات"
-
-#: src/Admin/Ui.php:73
-msgid "Targeting"
-msgstr "الاستهداف"
-
-#: src/Admin/Ui.php:74
-msgid "Fields"
-msgstr "الحقول"
-
-#: src/Admin/Ui.php:75
-msgid "Automation"
-msgstr "الأتمتة"
-
-#: src/Admin/Ui.php:79
+#: src/Admin/Ui.php:76
 msgid "Upgrade"
 msgstr "الترقية"
 
-#: src/Admin/Ui.php:85
+#: src/Admin/Ui.php:82
 msgid "Hide Prices & Request a Quote"
 msgstr "إخفاء الأسعار وطلب عرض سعر"
 
@@ -1125,12 +1083,6 @@ msgstr ""
 "البيانات المنظَّمة: عروض JSON-LD الأساسية في WooCommerce، إضافةً إلى مخطط "
 "المنتج في Rank Math وYoast وAll in One SEO وSASWP."
 
-#: src/Health/Scanner.php:45
-msgid ""
-"WooCommerce REST API (wc/v3, wc/v2) product and variation price fields."
-msgstr ""
-"حقول أسعار المنتجات والمتغيرات في WooCommerce REST API (wc/v3، wc/v2)."
-
 #: src/Health/Scanner.php:46
 msgid "GraphQL (WPGraphQL / WooGraphQL) product price fields."
 msgstr "حقول أسعار المنتجات في GraphQL (WPGraphQL / WooGraphQL)."
@@ -1175,11 +1127,11 @@ msgstr ""
 "قد تعيد ذاكرات منشئ الصفحات أو ذاكرات الكائنات تقديم شيفرة مُنشأة قبل "
 "التفعيل — امسحها مرة واحدة بعد التفعيل."
 
-#: src/Health/Scanner.php:75
+#: src/Health/Scanner.php:81
 msgid "Third-party schema: %s detected — price/offers actively stripped."
 msgstr "مخطط طرف ثالث: تم اكتشاف %s — تتم إزالة السعر/العروض بشكل نشط."
 
-#: src/Health/Scanner.php:77
+#: src/Health/Scanner.php:83
 msgid ""
 "Third-party schema: %s detected — NOT auto-stripped; verify its product "
 "schema manually."
@@ -1187,24 +1139,74 @@ msgstr ""
 "مخطط طرف ثالث: تم اكتشاف %s — لم تتم إزالته تلقائيًا؛ تحقق من مخطط المنتج "
 "الخاص به يدويًا."
 
-#: src/Quote/RequestForm.php:184
+#: src/Quote/RequestForm.php:281
 msgid "Close"
 msgstr "إغلاق"
 
-#: src/Quote/RequestForm.php:455
+#: src/Quote/QuoteOrder.php:131
+msgctxt "Order status"
+msgid "Quote Sent"
+msgstr "عرض سعر مُرسَل"
+
+#: src/Quote/QuoteOrder.php:141
+msgid "Quote Sent <span class=\"count\">(%s)</span>"
+msgid_plural "Quote Sent <span class=\"count\">(%s)</span>"
+msgstr[0] "عروض أسعار مُرسَلة <span class=\"count\">(%s)</span>"
+msgstr[1] "عرض سعر مُرسَل <span class=\"count\">(%s)</span>"
+msgstr[2] "عروض أسعار مُرسَلة <span class=\"count\">(%s)</span>"
+msgstr[3] "عروض أسعار مُرسَلة <span class=\"count\">(%s)</span>"
+msgstr[4] "عروض أسعار مُرسَلة <span class=\"count\">(%s)</span>"
+msgstr[5] "عروض أسعار مُرسَلة <span class=\"count\">(%s)</span>"
+
+#: src/Quote/QuoteOrder.php:132
+msgctxt "Order status"
+msgid "Quote Declined"
+msgstr "تم رفض عرض السعر"
+
+#: src/Quote/QuoteOrder.php:143
+msgid "Quote Declined <span class=\"count\">(%s)</span>"
+msgid_plural "Quote Declined <span class=\"count\">(%s)</span>"
+msgstr[0] "عروض أسعار مرفوضة <span class=\"count\">(%s)</span>"
+msgstr[1] "عرض سعر مرفوض <span class=\"count\">(%s)</span>"
+msgstr[2] "عروض أسعار مرفوضة <span class=\"count\">(%s)</span>"
+msgstr[3] "عروض أسعار مرفوضة <span class=\"count\">(%s)</span>"
+msgstr[4] "عروض أسعار مرفوضة <span class=\"count\">(%s)</span>"
+msgstr[5] "عروض أسعار مرفوضة <span class=\"count\">(%s)</span>"
+
+#: src/Quote/RequestForm.php:311
+msgid "Choose an option"
+msgstr "اختر خياراً"
+
+#: src/Quote/RequestForm.php:659
+msgid "Review the request"
+msgstr "مراجعة الطلب"
+
+#: src/Admin/SettingsPage.php:836
+msgid "Status"
+msgstr "الحالة"
+
+#: src/Admin/SettingsPage.php:768
+msgid "New"
+msgstr "جديد"
+
+#: src/Admin/SettingsPage.php:835 src/Quote/RequestForm.php:627
 msgid "Products"
 msgstr "المنتجات"
 
-#: src/Quote/QuoteOrder.php:79 src/Quote/QuoteOrder.php:100 src/Quote/QuoteOrder.php:104
-msgid "Quote Request"
-msgstr "طلب عرض سعر"
+#: src/Admin/SettingsPage.php:554
+msgid "Product"
+msgstr "المنتج"
 
+#: src/Admin/SettingsPage.php:701
+msgid "Qty"
+msgstr "الكمية"
+
+#: src/Quote/QuoteOrder.php:130
 msgctxt "Order status"
-#: src/Quote/QuoteOrder.php:79 src/Quote/QuoteOrder.php:100 src/Quote/QuoteOrder.php:104
 msgid "Quote Request"
 msgstr "طلب عرض سعر"
 
-#: src/Quote/QuoteOrder.php:86
+#: src/Quote/QuoteOrder.php:139
 msgid "Quote Request <span class=\"count\">(%s)</span>"
 msgid_plural "Quote Requests <span class=\"count\">(%s)</span>"
 msgstr[0] "طلبات عرض السعر <span class=\"count\">(%s)</span>"
@@ -1214,71 +1216,71 @@ msgstr[3] "طلبات عرض السعر <span class=\"count\">(%s)</span>"
 msgstr[4] "طلبات عرض السعر <span class=\"count\">(%s)</span>"
 msgstr[5] "طلبات عرض السعر <span class=\"count\">(%s)</span>"
 
-#: src/Quote/QuoteOrder.php:154
+#: src/Quote/QuoteOrder.php:564
 msgid "This product is not available for quotes."
 msgstr "هذا المنتج غير متاح لعروض الأسعار."
 
-#: src/Quote/QuoteOrder.php:190
+#: src/Quote/QuoteOrder.php:653
 msgid "PriceVeil: created from a quote request."
 msgstr "PriceVeil: تم الإنشاء من طلب عرض سعر."
 
-#: src/Quote/RequestForm.php:63 assets/block.js:13
+#: src/Quote/RequestForm.php:118 assets/block.js
 msgid "PriceVeil Quote Form"
 msgstr "نموذج عرض السعر في PriceVeil"
 
-#: src/Quote/RequestForm.php:156
+#: src/Quote/RequestForm.php:243
 msgid "Your name"
 msgstr "اسمك"
 
-#: src/Quote/RequestForm.php:158
+#: src/Quote/RequestForm.php:245
 msgid "Email address"
 msgstr "عنوان البريد الإلكتروني"
 
-#: src/Quote/RequestForm.php:160
+#: src/Quote/RequestForm.php:247
 msgid "Quantity"
 msgstr "الكمية"
 
-#: src/Quote/RequestForm.php:173
+#: src/Quote/RequestForm.php:270
 msgid "Message (optional)"
 msgstr "الرسالة (اختياري)"
 
-#: src/Quote/RequestForm.php:177
+#: src/Quote/RequestForm.php:274
 msgid "Leave this field empty"
 msgstr "اترك هذا الحقل فارغًا"
 
-#: src/Quote/RequestForm.php:193
+#: src/Quote/RequestForm.php:290
 msgid "Send request"
 msgstr "إرسال الطلب"
 
-#: src/Quote/RequestForm.php:270
+#: src/Quote/RequestForm.php:402
 msgid "Quote requests are currently disabled."
 msgstr "طلبات عرض السعر معطّلة حاليًا."
 
-#: src/Quote/RequestForm.php:274
+#: src/Quote/RequestForm.php:406
 msgid "Security check failed — please reload the page and try again."
 msgstr "فشل التحقق الأمني — يُرجى إعادة تحميل الصفحة والمحاولة مرة أخرى."
 
-#: src/Quote/RequestForm.php:283
+#: src/Quote/RequestForm.php:415
 msgid "Too many requests — please try again in a few minutes."
 msgstr "طلبات كثيرة جداً — يرجى المحاولة مرة أخرى بعد بضع دقائق."
 
-#: src/Quote/RequestForm.php:315
+#: src/Quote/RequestForm.php:466
 msgid "Please enter your name."
 msgstr "يرجى إدخال اسمك."
 
-#: src/Quote/RequestForm.php:318
+#: src/Quote/RequestForm.php:480
 msgid "Please enter a valid email address."
 msgstr "يُرجى إدخال عنوان بريد إلكتروني صالح."
 
-#: src/Quote/RequestForm.php:408
+#: src/Quote/RequestForm.php:580
 msgid "[%1$s] We received your quote request #%2$s"
 msgstr "[%1$s] استلمنا طلب عرض السعر الخاص بك رقم %2$s"
 
-#: src/Quote/RequestForm.php:414
+#: src/Quote/RequestForm.php:586
 msgid "Hi %s,"
 msgstr "مرحبًا %s،"
 
-#: src/Quote/RequestForm.php:415
+#: src/Quote/RequestForm.php:587
 msgid ""
 "Thank you — your quote request has been received. We will get back to you "
 "with prices shortly."
@@ -1286,87 +1288,83 @@ msgstr ""
 "شكرًا لك — تم استلام طلب عرض السعر الخاص بك. سنعاود التواصل معك بالأسعار "
 "قريبًا."
 
-#: src/Quote/RequestForm.php:416
+#: src/Quote/RequestForm.php:588
 msgid "Requested products"
 msgstr "المنتجات المطلوبة"
 
-#: src/Quote/RequestForm.php:417
+#: src/Quote/RequestForm.php:589
 msgid "Follow your request"
 msgstr "تابع طلبك"
 
-#: src/Quote/RequestForm.php:423
+#: src/Quote/RequestForm.php:595
 msgid "We received your request"
 msgstr "لقد استلمنا طلبك"
 
-#: src/Quote/RequestForm.php:449
+#: src/Quote/RequestForm.php:621
 msgid "[%1$s] New quote request #%2$s"
 msgstr "[%1$s] طلب عرض سعر جديد #%2$s"
 
-#: src/Quote/RequestForm.php:454
+#: src/Quote/RequestForm.php:626
 msgid "A new quote request has arrived."
 msgstr "وصل طلب عرض سعر جديد."
 
-#: src/Quote/RequestForm.php:457
+#: src/Quote/RequestForm.php:629
 msgid "Name: %s"
 msgstr "الاسم: %s"
 
-#: src/Quote/RequestForm.php:459
+#: src/Quote/RequestForm.php:631
 msgid "Email: %s"
 msgstr "البريد الإلكتروني: %s"
 
-#: src/Quote/RequestForm.php:463
+#: src/Quote/RequestForm.php:635
 msgid "Message: %s"
 msgstr "الرسالة: %s"
 
-#: src/Quote/RequestForm.php:475
-msgid "Review & send a quote"
-msgstr "مراجعة وإرسال عرض سعر"
-
-#: src/Quote/RequestForm.php:480
+#: src/Quote/RequestForm.php:670
 msgid "New quote request"
 msgstr "طلب عرض سعر جديد"
 
-#: src/Quote/RequestForm.php:529
+#: src/Quote/RequestForm.php:756
 msgid ""
 "Thank you! Your quote request has been sent — we will get back to you "
 "shortly."
 msgstr ""
 "شكرًا لك! تم إرسال طلب عرض السعر الخاص بك — سنعاود التواصل معك قريبًا."
 
-#: src/Support/Settings.php:51
+#: src/Support/Settings.php:79
 msgid "Price on request"
 msgstr "السعر عند الطلب"
 
-#: src/Support/Settings.php:52
+#: src/Admin/SettingsPage.php:910 src/Support/Settings.php:80
 msgid "Request a quote"
 msgstr "اطلب عرض سعر"
 
-#: assets/block.js:16
+#: assets/block.js
 msgid ""
 "Request-a-quote form. Leave Product ID at 0 to use the current product."
 msgstr "نموذج اطلب عرض سعر. اترك معرّف المنتج على 0 لاستخدام المنتج الحالي."
 
-#: assets/block.js:30
+#: assets/block.js
 msgid "Quote form"
 msgstr "نموذج عرض السعر"
 
-#: assets/block.js:32
+#: assets/block.js
 msgid "Product ID (0 = current product)"
 msgstr "معرّف المنتج (0 = المنتج الحالي)"
 
-#: assets/block.js:44
+#: assets/block.js
 msgid "PriceVeil — Request a quote form"
 msgstr "PriceVeil — نموذج اطلب عرض سعر"
 
-#: assets/block.js:47
+#: assets/block.js
 msgid "Product ID: "
 msgstr "معرّف المنتج: "
 
-#: assets/block.js:48
+#: assets/block.js
 msgid "Uses the current product on product pages."
 msgstr "يستخدم المنتج الحالي في صفحات المنتجات."
 
-#: vendor-prefixed/hakki/woo-core/src/Activation/Guard.php:103
+#: vendor-prefixed/hakki/woo-core/src/Activation/Guard.php:114
 msgid ""
 "%1$s needs WooCommerce %2$s or newer to be active. It has paused itself "
 "until then."
@@ -1382,534 +1380,767 @@ msgstr "فشل التحقق الأمني."
 msgid "You are not allowed to do this."
 msgstr "غير مسموح لك بالقيام بذلك."
 
-#: priceveil-for-woocommerce.php
+#: priceveil-for-woocommerce.php:98
 msgid "Automatic"
 msgstr "تلقائي"
 
-#: src/Admin/SettingsPage.php
+#: src/Admin/Ui.php:107
+msgid "Show this plugin in"
+msgstr "إظهار هذه الإضافة بلغة"
+
+#: src/Admin/Ui.php:113
+msgid "Set"
+msgstr "تطبيق"
+
+#: src/Admin/SettingsPage.php:515
 msgid "Eren Labs Store Suite"
 msgstr "حزمة متجر Eren Labs"
 
-#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php:521 src/Admin/SettingsPage.php:1013 src/Admin/SettingsPage.php:1062
 msgid "Get the Store Suite"
 msgstr "احصل على حزمة المتجر"
 
-#: src/Admin/SettingsPage.php
+#: src/Admin/SettingsPage.php:936
 msgid "You have this"
 msgstr "لديك هذه بالفعل"
 
+#: src/Admin/SettingsPage.php:519
 msgid "%1$s a year, all six, one site. Bought separately: %2$s."
 msgstr "%1$s سنويًا، الستة جميعًا، موقع واحد. عند الشراء منفصلة: %2$s."
 
+#: src/Admin/SettingsPage.php:594 src/Admin/SettingsPage.php:667 src/Admin/SettingsPage.php:733
+#: src/Admin/SettingsPage.php:801 src/Admin/SettingsPage.php:869 src/Admin/SettingsPage.php:938
 msgid "%s on its own"
 msgstr "%s بمفرده"
 
+#: src/Admin/SettingsPage.php:1015
 msgid "14-day money-back guarantee. Cancel renewal any time."
 msgstr "ضمان استرداد المال خلال 14 يومًا. ألغِ التجديد في أي وقت."
 
+#: src/Admin/SettingsPage.php:523
 msgid "14-day refund. Cancel any time."
 msgstr "استرداد خلال 14 يومًا. ألغِ في أي وقت."
 
+#: src/Admin/SettingsPage.php:549
 msgid "3 counters"
 msgstr "3 عادّين"
 
+#: src/Admin/SettingsPage.php:897
 msgid "3 groups"
 msgstr "3 مجموعات"
 
+#: src/Admin/SettingsPage.php:794
 msgid "32 of 214 variations match. A row a teammate changed after your run is skipped, never clobbered."
 msgstr "32 تباينًا من 214 مطابق. أي صف غيّره زميل بعد تشغيلك يُتخطّى ولا يُكتب فوقه أبدًا."
 
+#: src/Admin/SettingsPage.php:623
 msgid "4 lines"
 msgstr "4 بنود"
 
+#: src/Admin/SettingsPage.php:878
 msgid "A category you made yourself is never adopted or overwritten, and removing the generator leaves the pages as normal categories you own"
 msgstr "التصنيف الذي أنشأته بنفسك لا يُتبنّى ولا يُكتب فوقه أبدًا، وعند إزالة المولّد تبقى الصفحات تصنيفات عادية تملكها"
 
+#: src/Admin/SettingsPage.php:736
 msgid "A cloud till bills every month, per register, forever — and keeps your sales somewhere else. This one runs inside your own WordPress, and every sale is an ordinary WooCommerce order."
 msgstr "الصندوق السحابي يفوتر كل شهر، عن كل نقطة بيع، إلى الأبد – ويحتفظ بمبيعاتك في مكان آخر. هذا الصندوق يعمل داخل ووردبريس الخاص بك، وكل عملية بيع طلب ووكومرس عادي."
 
+#: src/Admin/SettingsPage.php:741
 msgid "A counter price separate from your website price, plus a library of ready-made discount campaigns"
 msgstr "سعر عند الطاولة منفصل عن سعر موقعك، مع مكتبة حملات خصم جاهزة"
 
+#: src/Admin/SettingsPage.php:670
 msgid "A margin report is only as honest as the cost behind it. Purchase orders, part deliveries and freight all move that number, and a spreadsheet loses track of it by the second delivery."
 msgstr "تقرير هامش الربح صادق بقدر صدق التكلفة التي خلفه. أوامر الشراء والتسليمات الجزئية والشحن كلها تحرّك ذلك الرقم، وجدول البيانات يفقد أثره عند التسليم الثاني."
 
+#: src/Admin/SettingsPage.php:862
 msgid "A page for every combination worth ranking. Empty ones are skipped, so no thin page ever ships."
 msgstr "صفحة لكل تركيبة تستحق الترتيب. تُتخطّى الفارغة، فلا تُنشر صفحة هزيلة أبدًا."
 
+#: src/Admin/SettingsPage.php:742
 msgid "A partial payment books the remainder to the customer’s account, with the balance, aging and reminders carried for you"
 msgstr "الدفع الجزئي يقيّد الباقي على حساب العميل، مع متابعة الرصيد والأعمار والتذكيرات نيابة عنك"
 
+#: src/Admin/SettingsPage.php:745
 msgid "A physical counter that should not need a second system."
 msgstr "نقطة بيع فعلية لا ينبغي أن تحتاج إلى نظام ثانٍ."
 
+#: src/Admin/SettingsPage.php:874
 msgid "A real category page for every attribute combination worth ranking"
 msgstr "صفحة تصنيف حقيقية لكل تركيبة سمات تستحق الترتيب"
 
+#: src/Admin/SettingsPage.php:829
 msgid "AND"
 msgstr "و"
 
+#: src/Admin/SettingsPage.php:904
 msgid "Action"
 msgstr "إجراء"
 
+#: src/Admin/SettingsPage.php:441
 msgid "Activate in WordPress"
 msgstr "تفعيل في ووردبريس"
 
+#: src/Admin/SettingsPage.php:915 src/Admin/SettingsPage.php:920 src/Admin/SettingsPage.php:925
 msgid "Add to cart"
 msgstr "أضف إلى السلة"
 
+#: src/Admin/SettingsPage.php:1007
 msgid "All six plugins, every Pro feature"
 msgstr "الإضافات الست جميعها، وكل ميزة احترافية"
 
+#: src/Admin/SettingsPage.php:1010
 msgid "Automatic updates and priority support"
 msgstr "تحديثات تلقائية ودعم ذو أولوية"
 
+#: src/Admin/SettingsPage.php:807
 msgid "Before a single value is saved, the run snapshots every field it is about to touch"
 msgstr "قبل حفظ أي قيمة، يأخذ التشغيل لقطة لكل حقل سيمسّه"
 
+#: src/Admin/SettingsPage.php:550
 msgid "Blind count"
 msgstr "الجرد الأعمى"
 
+#: src/Admin/SettingsPage.php:787
 msgid "Blue / M — edited by Ayşe"
 msgstr "أزرق / M – عدّلته Ayşe"
 
+#: src/Admin/SettingsPage.php:782
 msgid "Blue / S"
 msgstr "أزرق / S"
 
+#: src/Admin/SettingsPage.php:992
 msgid "Bought separately"
 msgstr "عند الشراء منفصلة"
 
+#: src/Admin/SettingsPage.php:803
 msgid "Build and bulk-edit variations without touching them one at a time."
 msgstr "أنشئ التباينات وعدّلها دفعة واحدة، دون التعامل معها واحدًا تلو الآخر."
 
+#: src/Admin/SettingsPage.php:1021
 msgid "Buy once"
 msgstr "اشترِ مرة واحدة"
 
+#: src/Admin/SettingsPage.php:719
 msgid "Cash 50.00 + Card 29.97"
 msgstr "نقدًا 50.00 + بطاقة 29.97"
 
+#: src/Admin/SettingsPage.php:739
 msgid "Cash register with opening float, cash-ins and expenses; close the day against a counted total"
 msgstr "صندوق نقدي برصيد افتتاحي وإيداعات ومصروفات؛ أغلق اليوم مقابل إجمالي معدود"
 
+#: src/Admin/SettingsPage.php:757
 msgid "Catalog Bulk Editor"
 msgstr "محرر الكتالوج الجماعي"
 
+#: src/Admin/SettingsPage.php:813
 msgid "Catalogues where one product means twenty rows."
 msgstr "الكتالوجات التي يعني فيها منتج واحد عشرين صفًا."
 
+#: src/Admin/SettingsPage.php:881
 msgid "Catalogues with attributes people actually search by."
 msgstr "الكتالوجات ذات السمات التي يبحث بها الناس فعلًا."
 
+#: src/Admin/SettingsPage.php:806
 msgid "Change price, cost, stock, tax, taxonomy and text across everything matching your filters, with an exact preview first"
 msgstr "غيّر السعر والتكلفة والمخزون والضريبة والتصنيف والنص عبر كل ما يطابق مرشحاتك، مع معاينة دقيقة أولًا"
 
+#: src/Admin/SettingsPage.php:804
 msgid "Changing four hundred variation prices by hand is a day of work and one wrong click from a disaster. The dangerous part is not making the edit — it is not being able to take it back."
 msgstr "تغيير أربعمائة سعر تباين يدويًا يستغرق يومًا كاملًا ويبعد نقرة خاطئة واحدة عن كارثة. الخطر ليس في إجراء التعديل، بل في عدم القدرة على التراجع عنه."
 
+#: src/Admin/SettingsPage.php:828
 msgid "Colour is Red"
 msgstr "اللون أحمر"
 
+#: src/Admin/SettingsPage.php:876
 msgid "Combinations with no products are skipped, so you never ship a thin page"
 msgstr "تُتخطّى التركيبات التي بلا منتجات، فلا تنشر صفحة هزيلة أبدًا"
 
+#: src/Admin/SettingsPage.php:573 src/Admin/SettingsPage.php:646 src/Admin/SettingsPage.php:714
 msgid "Cotton Tee — S"
 msgstr "تي شيرت قطني – S"
 
+#: src/Admin/SettingsPage.php:601
 msgid "Count box by box across several passes, or book a delivery straight into stock with receiving mode"
 msgstr "عُدّ صندوقًا صندوقًا على عدة جولات، أو سجّل تسليمًا مباشرة في المخزون بوضع الاستلام"
 
+#: src/Admin/SettingsPage.php:596
 msgid "Count your shelves and reconcile what you find against what WooCommerce thinks."
 msgstr "عُدّ رفوفك وطابق ما تجده مع ما يعتقده ووكومرس."
 
+#: src/Admin/SettingsPage.php:556
 msgid "Counted"
 msgstr "المعدود"
 
+#: src/Admin/SettingsPage.php:695
 msgid "Counter price"
 msgstr "سعر الطاولة"
 
+#: src/Admin/SettingsPage.php:943
 msgid "Customer groups with their own pricing, consistent across storefront, Store API, REST and GraphQL"
 msgstr "مجموعات عملاء بأسعارها الخاصة، متسقة في الواجهة وStore API وREST وGraphQL"
 
+#: src/Admin/SettingsPage.php:446
 msgid "Customer groups, priced quotes with expiry, the targeting rules and the extra form fields show up in this menu."
 msgstr "تظهر في هذه القائمة مجموعات العملاء وعروض الأسعار المسعّرة ذات الصلاحية وقواعد الاستهداف وحقول النموذج الإضافية."
 
+#: src/Admin/SettingsPage.php:946
 msgid "Customers collect several products into one request instead of sending a form per product"
 msgstr "يجمع العملاء عدة منتجات في طلب واحد بدلًا من إرسال نموذج لكل منتج"
 
+#: src/Admin/SettingsPage.php:557
 msgid "Diff"
 msgstr "الفرق"
 
+#: src/Admin/SettingsPage.php:1036
 msgid "Do I have to install all six?"
 msgstr "هل يجب أن أثبّت الستة جميعًا؟"
 
+#: src/Admin/SettingsPage.php:760
 msgid "Dresses"
 msgstr "فساتين"
 
+#: src/Admin/SettingsPage.php:622
 msgid "Due 12 Sep"
 msgstr "تستحق 12 سبتمبر"
 
+#: src/Admin/SettingsPage.php:1029
 msgid "Each plugin activates itself"
 msgstr "كل إضافة تفعّل نفسها"
 
+#: src/Admin/SettingsPage.php:660
 msgid "Each receipt re-blends the weighted-average cost, so margin is measured against what you really paid."
 msgstr "كل استلام يعيد مزج التكلفة المتوسطة المرجّحة، فيُقاس الهامش مقابل ما دفعته فعلًا."
 
+#: src/Admin/SettingsPage.php:970
 msgid "Enter the key once. Every Suite plugin already installed activates itself from it, and so does the next one you install."
 msgstr "أدخل المفتاح مرة واحدة. كل إضافة من Store Suite مثبّتة بالفعل تفعّل نفسها منه، وكذلك التي ستثبّتها لاحقًا."
 
+#: src/Admin/SettingsPage.php:602
 msgid "Every apply keeps a restore point: browse the whole history and roll back to any of them, not just the last one"
 msgstr "كل تطبيق يترك نقطة استعادة: تصفّح السجل كله وعُد إلى أي منها، لا إلى الأخيرة فقط"
 
+#: src/Admin/SettingsPage.php:962
 msgid "Every one of them reads and writes WooCommerce’s own products, orders and stock. Nothing is copied into a second system, and nothing stops working if you switch one off."
 msgstr "كل واحدة منها تقرأ وتكتب منتجات ووكومرس وطلباته ومخزونه. لا شيء يُنسخ إلى نظام ثانٍ، ولا شيء يتوقف عن العمل إذا أوقفت واحدة."
 
+#: src/Admin/SettingsPage.php:597
 msgid "Every shop’s stock number drifts. The question is never whether it is wrong — it is by how much, on which shelf, and whether the correction can be undone when somebody counts the same box twice."
 msgstr "رقم المخزون في أي متجر ينحرف. السؤال ليس أبدًا إن كان خاطئًا، بل بكم، وعلى أي رف، وهل يمكن التراجع عن التصحيح حين يعدّ أحدهم الصندوق نفسه مرتين."
 
+#: src/Admin/SettingsPage.php:740
 msgid "Exchange and return at the counter without doing the arithmetic by hand"
 msgstr "الاستبدال والإرجاع عند الطاولة دون حساب يدوي"
 
+#: src/Admin/SettingsPage.php:834
 msgid "Generated page"
 msgstr "الصفحة المولّدة"
 
+#: src/Admin/SettingsPage.php:445
 msgid "Groups and quoting appear"
 msgstr "تظهر المجموعات وعروض الأسعار"
 
+#: src/Admin/SettingsPage.php:908
 msgid "Guest"
 msgstr "زائر"
 
+#: src/Admin/SettingsPage.php:896
 msgid "Hidden for guests"
 msgstr "مخفي عن الزوار"
 
+#: src/Admin/SettingsPage.php:945
 msgid "Hide only chosen categories or products, or everything except them, and whitelist the roles that always see prices"
 msgstr "أخفِ تصنيفات أو منتجات بعينها فقط، أو كل شيء عداها، وأدرج الأدوار التي ترى الأسعار دائمًا في القائمة البيضاء"
 
+#: src/Admin/SettingsPage.php:940
 msgid "Hide prices from the public and take quote requests instead."
 msgstr "أخفِ الأسعار عن العامة واستقبل طلبات عروض أسعار بدلًا منها."
 
+#: src/Admin/SettingsPage.php:1018
 msgid "How it works"
 msgstr "كيف يعمل"
 
+#: src/Admin/SettingsPage.php:1044
 msgid "How many sites does one Suite key cover?"
 msgstr "كم موقعًا يغطي مفتاح Store Suite الواحد؟"
 
+#: src/Admin/SettingsPage.php:958
 msgid "How they fit together"
 msgstr "كيف تتكامل معًا"
 
+#: src/Admin/SettingsPage.php:1040
 msgid "I already bought one of them. What now?"
 msgstr "اشتريت واحدة منها بالفعل. ماذا الآن؟"
 
+#: src/Admin/SettingsPage.php:809
 msgid "If a teammate edited a row after your run, undo skips exactly that row: nothing newer is ever lost"
 msgstr "إذا عدّل زميل صفًا بعد تشغيلك، يتخطّى التراجع ذلك الصف بالذات: لا يضيع أي شيء أحدث"
 
+#: src/Admin/SettingsPage.php:965
 msgid "Install only what you need"
 msgstr "ثبّت ما تحتاجه فقط"
 
+#: src/Admin/SettingsPage.php:627 src/Admin/SettingsPage.php:700
 msgid "Item"
 msgstr "الصنف"
 
+#: src/Admin/SettingsPage.php:603
 msgid "Let staff count without admin access, see who counted what, and require approval before anything touches live stock"
 msgstr "دع الموظفين يعدّون دون صلاحية مدير، وشاهد من عدّ ماذا، واطلب موافقة قبل أن يمسّ أي شيء المخزون الحي"
 
+#: src/Admin/SettingsPage.php:702
 msgid "Line"
 msgstr "الإجمالي"
 
+#: src/Admin/SettingsPage.php:567 src/Admin/SettingsPage.php:640
 msgid "Linen Shirt — L"
 msgstr "قميص كتان – L"
 
+#: src/Admin/SettingsPage.php:561 src/Admin/SettingsPage.php:634 src/Admin/SettingsPage.php:709
 msgid "Linen Shirt — M"
 msgstr "قميص كتان – M"
 
+#: src/Admin/SettingsPage.php:762
 msgid "Margin < 30%"
 msgstr "الهامش < 30%"
 
+#: src/Admin/SettingsPage.php:918
 msgid "Market group"
 msgstr "مجموعة السوق"
 
+#: src/Admin/SettingsPage.php:1037
 msgid "No. Install what you need today; the licence already covers the rest, so adding one later costs nothing and needs no new key."
 msgstr "لا. ثبّت اليوم ما تحتاجه؛ الترخيص يغطي البقية أصلًا، فإضافة واحدة لاحقًا لا تكلف شيئًا ولا تحتاج مفتاحًا جديدًا."
 
+#: src/Admin/SettingsPage.php:1050
 msgid "Nothing is deleted and nothing is taken away from your data. The Pro features lock and the free plugins keep running, exactly as they do today."
 msgstr "لا يُحذف شيء ولا يُنتزع شيء من بياناتك. تُقفل الميزات الاحترافية وتستمر الإضافات المجانية في العمل تمامًا كما اليوم."
 
+#: src/Admin/SettingsPage.php:587
 msgid "Nothing touches live stock until you apply — and the apply writes a restore point first."
 msgstr "لا شيء يمسّ المخزون الحي حتى تطبّق – والتطبيق يكتب نقطة استعادة أولًا."
 
+#: src/Admin/SettingsPage.php:767
 msgid "Now"
 msgstr "الحالي"
 
+#: src/Admin/SettingsPage.php:761
 msgid "On sale"
 msgstr "مخفّض"
 
+#: src/Admin/SettingsPage.php:930
 msgid "One catalogue, four audiences — consistent on the storefront, the Store API, REST and GraphQL."
 msgstr "كتالوج واحد، أربع فئات – متسق في الواجهة وStore API وREST وGraphQL."
 
+#: src/Admin/SettingsPage.php:1022
 msgid "One checkout for the whole Suite, not six."
 msgstr "دفعة واحدة لكل Store Suite، لا ست دفعات."
 
+#: src/Admin/SettingsPage.php:1025
 msgid "One key arrives"
 msgstr "يصل مفتاح واحد"
 
+#: src/Admin/SettingsPage.php:969
 msgid "One key does all of it"
 msgstr "مفتاح واحد يفعل كل ذلك"
 
+#: src/Admin/SettingsPage.php:1008
 msgid "One licence key activates them all"
 msgstr "مفتاح ترخيص واحد يفعّلها جميعًا"
 
+#: src/Admin/SettingsPage.php:726
 msgid "One sale, two tenders, each recorded separately — and it lands as an ordinary WooCommerce order."
 msgstr "عملية بيع واحدة، وسيلتا دفع، كلٌّ مسجّلة على حدة – وتنتهي طلبًا عاديًا في ووكومرس."
 
+#: src/Admin/SettingsPage.php:1058
 msgid "One shop, one back office, one key"
 msgstr "متجر واحد، إدارة خلفية واحدة، مفتاح واحد"
 
+#: src/Admin/SettingsPage.php:438
 msgid "One, five or twenty sites — every plan carries every Pro feature."
 msgstr "موقع واحد أو خمسة أو عشرون – كل خطة تحمل كل ميزة احترافية."
 
+#: src/Admin/SettingsPage.php:669
 msgid "Order from suppliers, receive the goods, and know what each item really cost."
 msgstr "اطلب من الموردين، واستلم البضاعة، واعرف كم كلّف كل صنف فعلًا."
 
+#: src/Admin/SettingsPage.php:628
 msgid "Ordered"
 msgstr "مطلوب"
 
+#: src/Admin/SettingsPage.php:621
 msgid "Partially received"
 msgstr "مستلم جزئيًا"
 
+#: src/Admin/SettingsPage.php:1030
 msgid "Paste it into any Suite plugin. The others pick it up on their own."
 msgstr "الصقه في أي إضافة من Store Suite. تلتقطه البقية من تلقاء نفسها."
 
+#: src/Admin/SettingsPage.php:442
 msgid "Paste the key into this screen. Your settings, your hidden prices and every quote you have already taken carry over untouched."
 msgstr "الصق المفتاح في هذه الشاشة. إعداداتك وأسعارك المخفية وكل عرض سعر سجّلته تنتقل كما هي."
 
+#: src/Admin/SettingsPage.php:437
 msgid "Pick your licence"
 msgstr "اختر ترخيصك"
 
+#: src/Admin/SettingsPage.php:810
 msgid "Price straight from cost and a target margin with charm endings, then save the recipe and re-run it"
 msgstr "سعّر مباشرة من التكلفة وهامش مستهدف بنهايات سعرية جذابة، ثم احفظ الوصفة وأعد تشغيلها"
 
+#: src/Admin/SettingsPage.php:893
 msgid "Product page — who sees what"
 msgstr "صفحة المنتج – من يرى ماذا"
 
+#: src/Admin/SettingsPage.php:1009
 msgid "Products added to the Suite later included"
 msgstr "المنتجات المضافة إلى Store Suite لاحقًا مشمولة"
 
+#: src/Admin/SettingsPage.php:875
 msgid "Products flow in on their own: add a new colour and its page appears, filled and indexable"
 msgstr "تتدفق المنتجات وحدها: أضف لونًا جديدًا فتظهر صفحته ممتلئة وقابلة للفهرسة"
 
+#: src/Admin/SettingsPage.php:618
 msgid "Purchase order PO-1042 — Anadolu Tekstil"
 msgstr "أمر شراء PO-1042 – Anadolu Tekstil"
 
+#: src/Admin/SettingsPage.php:1033
 msgid "Questions about the Suite"
 msgstr "أسئلة حول Store Suite"
 
+#: src/Admin/SettingsPage.php:947
 msgid "Quotes expire on the date you set, with a reminder 48 hours before, so no deal dies of silence"
 msgstr "تنتهي عروض الأسعار في التاريخ الذي تحدده، مع تذكير قبل 48 ساعة، فلا تموت صفقة بالصمت"
 
+#: src/Admin/SettingsPage.php:898
 msgid "Quotes on"
 msgstr "عروض الأسعار مفعّلة"
 
+#: src/Admin/SettingsPage.php:676
 msgid "Receive a delivery with your phone camera: no scanner, no app, and no frame ever leaves the device"
 msgstr "استلم شحنة بكاميرا هاتفك: بلا ماسح وبلا تطبيق، ولا تغادر أي لقطة الجهاز"
 
+#: src/Admin/SettingsPage.php:629
 msgid "Received"
 msgstr "مستلم"
 
+#: src/Admin/SettingsPage.php:777
 msgid "Red / M"
 msgstr "أحمر / M"
 
+#: src/Admin/SettingsPage.php:772
 msgid "Red / S"
 msgstr "أحمر / S"
 
+#: src/Admin/SettingsPage.php:840
 msgid "Red Dresses"
 msgstr "فساتين حمراء"
 
+#: src/Admin/SettingsPage.php:845
 msgid "Red Midi Dresses"
 msgstr "فساتين ميدي حمراء"
 
+#: src/Admin/SettingsPage.php:850
 msgid "Red Summer Dresses"
 msgstr "فساتين صيفية حمراء"
 
+#: src/Admin/SettingsPage.php:855
 msgid "Red XL Dresses"
 msgstr "فساتين حمراء XL"
 
+#: src/Admin/SettingsPage.php:913
 msgid "Retail customer"
 msgstr "عميل تجزئة"
 
+#: src/Admin/SettingsPage.php:825
 msgid "Rule → generated pages"
 msgstr "قاعدة → صفحات مولّدة"
 
+#: src/Admin/SettingsPage.php:600
 msgid "Scan a product at the shelf, see the live per-variant breakdown, and fix a wrong quantity on the spot — audit-logged"
 msgstr "امسح منتجًا عند الرف، وشاهد التفصيل الحي لكل متغير، وصحّح كمية خاطئة في الحال – مع سجل تدقيق"
 
+#: src/Admin/SettingsPage.php:696
 msgid "Scanning"
 msgstr "جارٍ المسح"
 
+#: src/Admin/SettingsPage.php:609 src/Admin/SettingsPage.php:682 src/Admin/SettingsPage.php:748
+#: src/Admin/SettingsPage.php:816 src/Admin/SettingsPage.php:884 src/Admin/SettingsPage.php:953
 msgid "See the full page"
 msgstr "اطّلع على الصفحة كاملة"
 
+#: src/Admin/SettingsPage.php:674
 msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck"
 msgstr "اطّلع على ما لا يزال معلّقًا لكل منتج عبر كل طلب مفتوح، فلا تعيد شراء شيء هو في الطريق أصلًا"
 
+#: src/Admin/SettingsPage.php:903
 msgid "Sees"
 msgstr "يرى"
 
+#: src/Admin/SettingsPage.php:735
 msgid "Sell at the counter on the same products, stock and orders as your shop."
 msgstr "بِع عند الطاولة على المنتجات والمخزون والطلبات نفسها التي في متجرك."
 
+#: src/Admin/SettingsPage.php:944
 msgid "Set line prices in WooCommerce’s own editor, pick an expiry and send — the customer accepts from a secure link and it becomes a payable order"
 msgstr "حدّد أسعار البنود في محرر ووكومرس نفسه، واختر تاريخ انتهاء وأرسل – يقبل العميل من رابط آمن فيتحول إلى طلب قابل للدفع"
 
+#: src/Admin/SettingsPage.php:738
 msgid "Settle one sale with several tenders, each recorded separately instead of forced into a single box"
 msgstr "سوِّ عملية بيع بعدة وسائل دفع، كلٌّ مسجّلة على حدة بدل حشرها في خانة واحدة"
 
+#: src/Admin/SettingsPage.php:872
 msgid "Shoppers do not search “dresses”. They search “red xl dress” and “beige summer dress”. Those long-tail queries convert — and building a page for each of them by hand is impossible."
 msgstr "لا يبحث المتسوقون عن «فساتين». يبحثون عن «فستان أحمر XL» و«فستان صيفي بيج». هذه الاستعلامات الطويلة تحقق مبيعات – وبناء صفحة لكل منها يدويًا مستحيل."
 
+#: src/Admin/SettingsPage.php:679
 msgid "Shops that buy to resell and need a cost they can defend."
 msgstr "المتاجر التي تشتري لإعادة البيع وتحتاج تكلفة يمكنها الدفاع عنها."
 
+#: src/Admin/SettingsPage.php:606
 msgid "Shops whose stock number has stopped matching the shelf."
 msgstr "المتاجر التي لم يعد رقم مخزونها يطابق الرف."
 
+#: src/Admin/SettingsPage.php:1000
 msgid "Single-site prices. The 5-site and 20-site tiers of each plugin work the same way — ask and we will quote the Suite at your tier."
 msgstr "أسعار الموقع الواحد. تعمل شرائح 5 و20 موقعًا لكل إضافة بالطريقة نفسها – راسلنا لنسعّر لك Store Suite على شريحتك."
 
+#: src/Admin/SettingsPage.php:1060
 msgid "Six plugins that already know your WooCommerce data, for %s a year."
 msgstr "ست إضافات تعرف بيانات ووكومرس لديك أصلًا، بـ%s سنويًا."
 
+#: src/Admin/SettingsPage.php:516
 msgid "Six plugins. One licence key."
 msgstr "ست إضافات. مفتاح ترخيص واحد."
 
+#: src/Admin/SettingsPage.php:538
 msgid "Six separate plugins. Install the ones you need, when you need them — the licence already covers all of them."
 msgstr "ست إضافات منفصلة. ثبّت ما تحتاجه حين تحتاجه – الترخيص يغطيها جميعًا أصلًا."
 
+#: src/Admin/SettingsPage.php:941
 msgid "Some catalogues should not show one price to everyone — trade pricing, project work, anything negotiated. The difficulty is doing it without breaking the shop for the customers who should see a price."
 msgstr "بعض الكتالوجات لا ينبغي أن تعرض سعرًا واحدًا للجميع – أسعار التجارة، والعمل بالمشروع، وكل ما يخضع للتفاوض. الصعوبة أن تفعل ذلك دون أن تعطّل المتجر على العملاء الذين ينبغي أن يروا سعرًا."
 
+#: src/Admin/SettingsPage.php:599
 msgid "Stock Pulse: total units and value, what is selling, what is about to run out, and what has sat still for months"
 msgstr "Stock Pulse: إجمالي الوحدات والقيمة، وما يُباع، وما أوشك على النفاد، وما بقي راكدًا شهورًا"
 
+#: src/Admin/SettingsPage.php:675
 msgid "Stock value at cost, spend by supplier and the value still on order — numbers you would otherwise rebuild by hand"
 msgstr "قيمة المخزون بالتكلفة، والإنفاق حسب المورّد، والقيمة التي ما زالت في الطلب – أرقام كنت ستعيد بناءها يدويًا"
 
+#: src/Admin/SettingsPage.php:545
 msgid "Stocktake — Session #48"
 msgstr "Stocktake – الجلسة رقم 48"
 
+#: src/Admin/SettingsPage.php:994 src/Admin/SettingsPage.php:1003
 msgid "Store Suite"
 msgstr "Store Suite"
 
+#: src/Admin/SettingsPage.php:555
 msgid "System"
 msgstr "النظام"
 
+#: src/Admin/SettingsPage.php:1046
 msgid "The %s tier is one site, the same as each plugin’s single-site tier. Larger tiers exist; ask and we will quote them."
 msgstr "شريحة %s لموقع واحد، مثل شريحة الموقع الواحد لكل إضافة. توجد شرائح أكبر؛ راسلنا لنسعّرها."
 
+#: src/Admin/SettingsPage.php:973
 msgid "The arithmetic"
 msgstr "الحساب"
 
+#: src/Admin/SettingsPage.php:517
 msgid "The back office of a real shop is not one job. Counting, purchasing, the till, variations, categories and quotes are six of them, and every Eren Labs plugin does exactly one. The Suite is all six for less than half the price of four."
 msgstr "الإدارة الخلفية لمتجر حقيقي ليست عملًا واحدًا. الجرد والشراء ونقطة البيع والتباينات والتصنيفات وعروض الأسعار ستة منها، وكل إضافة من Eren Labs تؤدي واحدة بالضبط. Store Suite يمنحك الستة جميعًا بأقل من نصف سعر أربع منها."
 
+#: src/Admin/SettingsPage.php:1026
 msgid "The same licence key covers every product in the bundle."
 msgstr "مفتاح الترخيص نفسه يغطي كل منتج في الحزمة."
 
+#: src/Admin/SettingsPage.php:877
 msgid "The template composer shows a live example and the exact page count before you commit"
 msgstr "يعرض مؤلف القوالب مثالًا حيًا وعدد الصفحات الدقيق قبل أن تعتمد"
 
+#: src/Admin/SettingsPage.php:966
 msgid "They are six separate plugins, not one big one. Activate the rest the day you need them — the licence already covers them."
 msgstr "هي ست إضافات منفصلة لا إضافة كبيرة واحدة. فعّل البقية يوم تحتاجها – الترخيص يغطيها أصلًا."
 
+#: src/Admin/SettingsPage.php:961
 msgid "They run on your own shop data"
 msgstr "تعمل على بيانات متجرك أنت"
 
+#: src/Admin/SettingsPage.php:691
 msgid "Till — Register 1"
 msgstr "نقطة البيع – الصندوق 1"
 
+#: src/Admin/SettingsPage.php:950
 msgid "Trade, B2B, and anything priced per deal."
 msgstr "التجارة والبيع للشركات وكل ما يُسعّر صفقةً بصفقة."
 
+#: src/Admin/SettingsPage.php:871
 msgid "Turn one category into hundreds of self-updating landing pages."
 msgstr "حوّل تصنيفًا واحدًا إلى مئات صفحات الهبوط التي تحدّث نفسها."
 
+#: src/Admin/SettingsPage.php:673
 msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier"
 msgstr "حوّل قائمة إعادة الطلب إلى مسودات أوامر شراء بنقرة واحدة، مجمّعة حسب المورّد"
 
+#: src/Admin/SettingsPage.php:830
 msgid "Type is Dress"
 msgstr "النوع فستان"
 
+#: src/Admin/SettingsPage.php:808
 msgid "Undo restores a field only if its current value still matches what the run wrote — verified with a hash"
 msgstr "لا يستعيد التراجع حقلًا إلا إذا كانت قيمته الحالية لا تزال مطابقة لما كتبه التشغيل – بالتحقق عبر بصمة"
 
+#: src/Admin/SettingsPage.php:630
 msgid "Unit cost"
 msgstr "تكلفة الوحدة"
 
+#: src/Admin/SettingsPage.php:434
 msgid "Upgrading takes a minute"
 msgstr "الترقية تستغرق دقيقة"
 
+#: src/Admin/SettingsPage.php:766
 msgid "Variation"
 msgstr "تباين"
 
+#: src/Admin/SettingsPage.php:694
 msgid "Walk-in"
 msgstr "عميل عابر"
 
+#: src/Admin/SettingsPage.php:672
 msgid "Weighted-average cost that blends what you already hold with what just arrived — the number an honest margin needs"
 msgstr "تكلفة متوسطة مرجّحة تمزج ما لديك بما وصل للتو – الرقم الذي يحتاجه هامش صادق"
 
+#: src/Admin/SettingsPage.php:1049
 msgid "What happens when the licence expires?"
 msgstr "ماذا يحدث عند انتهاء الترخيص؟"
 
+#: src/Admin/SettingsPage.php:537
 msgid "What you get"
 msgstr "ما الذي تحصل عليه"
 
+#: src/Admin/SettingsPage.php:923
 msgid "Wholesale group"
 msgstr "مجموعة الجملة"
 
+#: src/Admin/SettingsPage.php:1053
 msgid "Will products added to the Suite later be included?"
 msgstr "هل ستُشمل المنتجات المضافة إلى Store Suite لاحقًا؟"
 
+#: src/Admin/SettingsPage.php:579 src/Admin/SettingsPage.php:652
 msgid "Wool Scarf"
 msgstr "وشاح صوفي"
 
+#: src/Admin/SettingsPage.php:1041
 msgid "Write to us before you buy the Suite and we will sort out what you already paid — the bundle checkout on its own cannot see your existing licence."
 msgstr "راسلنا قبل شراء Store Suite لنحتسب ما دفعته بالفعل – فصفحة دفع الحزمة وحدها لا ترى ترخيصك الحالي."
 
+#: src/Admin/SettingsPage.php:1054
 msgid "Yes. The bundle is sold as a membership, so a plugin added to it after you buy becomes available to you at no extra cost."
 msgstr "نعم. تُباع الحزمة كعضوية، فأي إضافة تُضاف إليها بعد شرائك تصبح متاحة لك دون تكلفة إضافية."
 
+#: src/Admin/SettingsPage.php:996
 msgid "You keep"
 msgstr "توفّر"
 
+#: src/Admin/SettingsPage.php:548
 msgid "Zone A"
 msgstr "المنطقة A"
 
+#: src/Admin/SettingsPage.php:842 src/Admin/SettingsPage.php:847 src/Admin/SettingsPage.php:852
 msgid "indexable"
 msgstr "قابلة للفهرسة"
 
+#: src/Admin/SettingsPage.php:1005
 msgid "per year, one site"
 msgstr "سنويًا، موقع واحد"
 
+#: src/Admin/SettingsPage.php:789 src/Admin/SettingsPage.php:857
 msgid "skipped"
 msgstr "تم التخطي"
 
+#: src/Admin/SettingsPage.php:909
 msgid "•••••"
 msgstr "•••••"
 
+#: src/Admin/Review.php:190
 msgid "PriceVeil has brought you %d quote requests."
 msgstr "جلب لك PriceVeil %d طلب عرض سعر."
 
+#: src/Admin/Review.php:196
 msgid "If those enquiries are worth having, a quick review on WordPress.org would help us a lot. Thank you!"
 msgstr "إذا كانت تلك الطلبات تستحق، فتقييم سريع على WordPress.org سيساعدنا كثيرًا. شكرًا!"
 
+#: src/Admin/Review.php:200
 msgid "⭐ Leave a review"
 msgstr "⭐ اترك تقييمًا"
 
+#: src/Admin/Review.php:202
 msgid "Maybe later"
 msgstr "ربما لاحقًا"
 
+#: src/Admin/Review.php:203
 msgid "Don’t ask again"
 msgstr "لا تسأل مرة أخرى"
 
+#: src/Quote/RequestForm.php:423
 msgid "Quote requests are not available for this product."
 msgstr "طلبات عروض الأسعار غير متاحة لهذا المنتج."
 
+#: src/Admin/SettingsPage.php:606 src/Admin/SettingsPage.php:679 src/Admin/SettingsPage.php:745
+#: src/Admin/SettingsPage.php:813 src/Admin/SettingsPage.php:881 src/Admin/SettingsPage.php:950
 msgid "Best for"
 msgstr "الأنسب لـ"
+
+#: src/Admin/HelpPage.php:206
+msgid "Deleting the plugin removes every option, capability, scheduled task and user-meta entry it created (they all share one unique prefix, so the cleanup is complete). Quote orders are intentionally KEPT — they are your business records. WooCommerce → Orders lists them for as long as PriceVeil is active; once the plugin is gone WooCommerce no longer knows their quote statuses and stops listing them. So before you remove the plugin, move the quotes you want to keep in view to a standard status (Cancelled, for example) and delete the ones you do not need."
+msgstr "حذف الإضافة يزيل كل خيار وصلاحية ومهمة مجدولة وسجل بيانات مستخدم أنشأتها (جميعها تشترك في بادئة فريدة واحدة، فيكون التنظيف كاملاً). أما طلبات عرض السعر فتُحفَظ عمداً — فهي سجلات أعمالك. تعرضها صفحة WooCommerce ← الطلبات ما دامت PriceVeil مفعّلة؛ وبعد إزالة الإضافة لا يعود WooCommerce يتعرّف على حالات عرض السعر فيتوقف عن عرضها. لذلك، قبل إزالة الإضافة، انقل عروض السعر التي تريد أن تبقى ظاهرة إلى حالة قياسية (ملغي مثلاً) واحذف ما لا تحتاجه."
+
+#: src/Admin/HelpPage.php:277
+msgid "Contact support"
+msgstr "تواصل مع الدعم"
+
+#. translators: %s: email address
+#: src/Admin/SettingsPage.php:221
+msgid "The notification email you typed is not a valid address, so it was not saved. Requests still go to %s."
+msgstr "بريد الإشعار الذي كتبته ليس عنواناً صالحاً، لذا لم يُحفَظ. ما زالت الطلبات تُرسَل إلى %s."
+
+#. translators: 1: product name, 2: comma-separated option names, e.g. "Size, Colour"
+#: src/Quote/QuoteOrder.php:510 src/Quote/QuoteOrder.php:602
+msgid "Please choose the options for “%1$s” (%2$s) before sending your request."
+msgstr "يرجى اختيار خيارات “%1$s” (%2$s) قبل إرسال طلبك."
+
+#: src/Quote/QuoteOrder.php:512
+msgid "Options"
+msgstr "الخيارات"
+
+#. translators: %s: product name
+#: src/Quote/QuoteOrder.php:523
+msgid "That combination of options is not available for “%s”. Please choose a different one."
+msgstr "هذه التركيبة من الخيارات غير متوفرة لـ “%s”. يرجى اختيار تركيبة أخرى."
+
+#. translators: 1: product name, 2: largest quantity allowed
+#: src/Quote/QuoteOrder.php:572
+msgid "Please enter a quantity for “%1$s” between 1 and %2$s."
+msgstr "يرجى إدخال كمية لـ “%1$s” بين 1 و%2$s."
+
+#. translators: %d: number of characters
+#: src/Quote/RequestForm.php:476
+msgid "Your name is too long — please use at most %d characters."
+msgstr "اسمك طويل جداً — يرجى استخدام %d حرفاً على الأكثر."
+
+#. translators: %d: number of characters
+#: src/Quote/RequestForm.php:486
+msgid "Your message is too long — please use at most %d characters."
+msgstr "رسالتك طويلة جداً — يرجى استخدام %d حرفاً على الأكثر."
+
+#: src/Admin/HelpPage.php:107
+msgid "The WooCommerce REST API (wc/v3 and wc/v2) is your own back-office API, not a storefront. A caller who can edit products and signs in with a Read/Write or Write API key, an application password or their own login — you, your staff, your stock or accounting software — gets real prices, so those tools keep working. A Read-only API key gets blank price fields whoever it belongs to, and so does any key or login of a user who is not allowed to edit products; neither can filter or sort the list by price. To blank prices for every caller, a developer can return false from the priceveil_for_woocommerce_rest_prices_for_staff filter. The public Store API that themes use never returns a hidden price."
+msgstr "WooCommerce REST API (wc/v3 وwc/v2) هي واجهة إدارة متجرك الخاصة بك، وليست واجهة عرض للعملاء. من يستطيع تعديل المنتجات ويسجّل الدخول بمفتاح API بصلاحية قراءة/كتابة أو كتابة، أو بكلمة مرور تطبيق، أو بحسابه نفسه — أنت أو فريقك أو برنامج المخزون أو المحاسبة لديك — يحصل على الأسعار الحقيقية، فتستمر تلك الأدوات في العمل. أما مفتاح API بصلاحية القراءة فقط فيحصل على حقول أسعار فارغة أيّاً كان صاحبه، وكذلك أي مفتاح أو حساب لمستخدم لا يملك صلاحية تعديل المنتجات؛ ولا يمكن لأيٍّ منهما تصفية القائمة أو ترتيبها حسب السعر. ولإفراغ الأسعار لكل من يستدعي الواجهة، يمكن لمطوّر أن يُرجِع false من الفلتر priceveil_for_woocommerce_rest_prices_for_staff. أما Store API العامة التي تستخدمها القوالب فلا تُرجِع سعراً مخفياً أبداً."
+
+#: src/Health/Scanner.php:45
+msgid "WooCommerce REST API (wc/v3, wc/v2): product and variation price fields, for every read-only API key and every caller who is not allowed to edit products."
+msgstr "WooCommerce REST API (wc/v3، wc/v2): حقول أسعار المنتجات والمتغيرات، لكل مفتاح API بصلاحية القراءة فقط ولكل من يستدعيها دون صلاحية تعديل المنتجات."

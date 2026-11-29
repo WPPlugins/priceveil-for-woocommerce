@@ -12,6 +12,7 @@
 namespace ErenLabs\PriceVeil\Admin;
 
 use ErenLabs\PriceVeil\Admin\Ui;
+use ErenLabs\PriceVeil\Bootstrap;
 use ErenLabs\PriceVeil\Vendor\Hakki\WooCore\Core;
 
 defined( 'ABSPATH' ) || exit;
@@ -36,6 +37,12 @@ final class HelpPage {
 	}
 
 	public function menu(): void {
+		// As a module of another product the screen exists only when the host
+		// asked for it (Bootstrap::has_help()). Decided here, when the menu is
+		// built, so a host may add its filter any time before that.
+		if ( ! Bootstrap::has_help() ) {
+			return;
+		}
 		$this->hook = (string) add_submenu_page(
 			$this->core->slug(),
 			__( 'PriceVeil Help & FAQ', 'priceveil-for-woocommerce' ),
@@ -97,7 +104,7 @@ final class HelpPage {
 			),
 			array(
 				__( 'Can someone read prices through the REST API with an API key?', 'priceveil-for-woocommerce' ),
-				__( 'No. Product and variation price fields are blanked in wc/v3 and wc/v2 responses too, so even a read-scoped API key handed to a third-party service reveals nothing while hiding is on.', 'priceveil-for-woocommerce' ),
+				__( 'The WooCommerce REST API (wc/v3 and wc/v2) is your own back-office API, not a storefront. A caller who can edit products and signs in with a Read/Write or Write API key, an application password or their own login — you, your staff, your stock or accounting software — gets real prices, so those tools keep working. A Read-only API key gets blank price fields whoever it belongs to, and so does any key or login of a user who is not allowed to edit products; neither can filter or sort the list by price. To blank prices for every caller, a developer can return false from the priceveil_for_woocommerce_rest_prices_for_staff filter. The public Store API that themes use never returns a hidden price.', 'priceveil-for-woocommerce' ),
 			),
 			array(
 				__( 'What is NOT covered automatically?', 'priceveil-for-woocommerce' ),
@@ -196,23 +203,79 @@ final class HelpPage {
 			),
 			array(
 				__( 'What happens when I uninstall?', 'priceveil-for-woocommerce' ),
-				__( 'Deleting the plugin removes every option, capability, scheduled task and user-meta entry it created (they all share one unique prefix, so the cleanup is complete). Quote orders are intentionally KEPT — they are your business records; delete them from WooCommerce → Orders if you do not want them.', 'priceveil-for-woocommerce' ),
+				__( 'Deleting the plugin removes every option, capability, scheduled task and user-meta entry it created (they all share one unique prefix, so the cleanup is complete). Quote orders are intentionally KEPT — they are your business records. WooCommerce → Orders lists them for as long as PriceVeil is active; once the plugin is gone WooCommerce no longer knows their quote statuses and stops listing them. So before you remove the plugin, move the quotes you want to keep in view to a standard status (Cancelled, for example) and delete the ones you do not need.', 'priceveil-for-woocommerce' ),
 			),
 		);
 
 
-		return $sections;
+		/**
+		 * The questions and answers of the Help screen.
+		 *
+		 * A product that bundles PriceVeil answers in its own words here: its
+		 * screens have other names, its defaults differ, and its support is its
+		 * own. Anything that is not a titled list of [question, answer] pairs
+		 * is dropped rather than printed.
+		 *
+		 * @param array<string,array<int,array{0:string,1:string}>> $sections Section title => list of [question, answer].
+		 */
+		$filtered = apply_filters( 'priceveil_help_faq', $sections );
+		if ( ! is_array( $filtered ) ) {
+			return $sections;
+		}
+		$clean = array();
+		foreach ( $filtered as $title => $items ) {
+			if ( ! is_string( $title ) || '' === trim( $title ) || ! is_array( $items ) ) {
+				continue;
+			}
+			$pairs = array();
+			foreach ( $items as $qa ) {
+				if ( is_array( $qa ) && isset( $qa[0], $qa[1] ) && is_string( $qa[0] ) && is_string( $qa[1] ) && '' !== trim( $qa[0] ) ) {
+					$pairs[] = array( $qa[0], $qa[1] );
+				}
+			}
+			if ( $pairs ) {
+				$clean[ $title ] = $pairs;
+			}
+		}
+		return $clean;
+	}
+
+	/** The plugin's own support forum on WordPress.org. */
+	private const FORUM = 'https://wordpress.org/support/plugin/priceveil-for-woocommerce/';
+
+	/**
+	 * Where "contact support" leads. The WordPress.org forum for the plugin on
+	 * its own; nowhere as a module, until the host names its own address.
+	 */
+	private function support_url(): string {
+		/**
+		 * The address of the Help screen's support button ('' = no button).
+		 *
+		 * @param string $url Default: the WordPress.org forum, or '' as a module.
+		 */
+		return (string) apply_filters( 'priceveil_support_url', Bootstrap::embedded() ? '' : self::FORUM );
 	}
 
 	public function render(): void {
-		if ( ! current_user_can( $this->cap() ) ) {
+		if ( ! current_user_can( $this->cap() ) || ! Bootstrap::has_help() ) {
 			return;
 		}
 
+		$support = $this->support_url();
+		$forum   = self::FORUM === $support;
+
 		echo '<div class="wrap qg-wrap qg-help">';
 		Ui::header( $this->core, 'help' );
-		echo '<p class="qg-help-intro">' . esc_html__( 'Everything support gets asked, answered once. Still stuck? Post on the support forum — we read it.', 'priceveil-for-woocommerce' ) . '</p>';
-		echo '<p class="qg-help-actions"><a class="qg-btn qg-btn--primary" href="' . esc_url( 'https://wordpress.org/support/plugin/priceveil-for-woocommerce/' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the support forum', 'priceveil-for-woocommerce' ) . '</a> ';
+		if ( $forum ) {
+			echo '<p class="qg-help-intro">' . esc_html__( 'Everything support gets asked, answered once. Still stuck? Post on the support forum — we read it.', 'priceveil-for-woocommerce' ) . '</p>';
+		}
+		echo '<p class="qg-help-actions">';
+		if ( '' !== $support ) {
+			// An address on this site is a screen of the same admin: no new tab.
+			$local = wp_parse_url( $support, PHP_URL_HOST ) === wp_parse_url( admin_url(), PHP_URL_HOST );
+			echo '<a class="qg-btn qg-btn--primary" href="' . esc_url( $support ) . '"' . ( $local ? '' : ' target="_blank" rel="noopener"' ) . '>'
+				. esc_html( $forum ? __( 'Open the support forum', 'priceveil-for-woocommerce' ) : __( 'Contact support', 'priceveil-for-woocommerce' ) ) . '</a> ';
+		}
 		echo '<a class="qg-btn qg-btn--ghost" href="' . esc_url( admin_url( 'admin.php?page=' . $this->core->slug() ) ) . '">' . esc_html__( 'Go to settings', 'priceveil-for-woocommerce' ) . '</a></p>';
 
 		foreach ( $this->sections() as $title => $items ) {
@@ -223,7 +286,16 @@ final class HelpPage {
 			}
 		}
 
-		$this->render_snapshot();
+		/**
+		 * Whether the "Support snapshot" block is printed. It names this plugin
+		 * and its version for a post on this plugin's own forum, so a module
+		 * leaves it out unless the host wants it.
+		 *
+		 * @param bool $show Default: shown standalone, hidden as a module.
+		 */
+		if ( apply_filters( 'priceveil_help_snapshot', ! Bootstrap::embedded() ) ) {
+			$this->render_snapshot();
+		}
 
 		echo '<p class="qg-help-footer">' . esc_html__( 'Tip: the settings screen\'s "Coverage & health" panel always reflects YOUR site — detected SEO plugins, cache layers and the surfaces to double-check.', 'priceveil-for-woocommerce' ) . '</p>';
 		echo '</div>';

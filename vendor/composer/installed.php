@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'erenlabs/priceveil-for-woocommerce',
-        'pretty_version' => 'dev-backup/2026-08-31-code',
-        'version' => 'dev-backup/2026-08-31-code',
-        'reference' => 'c88d8692046338361cfcb193c7090ba39c6e8c83',
+        'pretty_version' => '1.0.11',
+        'version' => '1.0.11.0',
+        'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'erenlabs/priceveil-for-woocommerce' => array(
-            'pretty_version' => 'dev-backup/2026-08-31-code',
-            'version' => 'dev-backup/2026-08-31-code',
-            'reference' => 'c88d8692046338361cfcb193c7090ba39c6e8c83',
+            'pretty_version' => '1.0.11',
+            'version' => '1.0.11.0',
+            'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -44,6 +44,45 @@ final class Bootstrap {
 	}
 
 	/**
+	 * Is PriceVeil running as a module inside another product, rather than as
+	 * a plugin of its own?
+	 *
+	 * A host that bundles this code and loads it itself defines
+	 * PRICEVEIL_EMBEDDED before including the main file. The module then leaves
+	 * to the host everything that belongs to a product, not to the price-hiding
+	 * engine: licensing (the SDK is not loaded, and the licence question is the
+	 * host's to answer on the `can` filter), the Upgrade and Help screens, the
+	 * review request, and the links to this plugin's own product and support
+	 * pages. The engine itself runs exactly as it does standalone, and the host
+	 * shapes it through the documented filters (docs/EMBEDDING.md) - never by
+	 * editing it.
+	 */
+	public static function embedded(): bool {
+		return defined( 'PRICEVEIL_EMBEDDED' ) && PRICEVEIL_EMBEDDED;
+	}
+
+	/**
+	 * Does this install show the Help & FAQ screen?
+	 *
+	 * Always as a plugin of its own. As a module only when the host asks for
+	 * it: a host has its own help and support, but may want these answers too,
+	 * in its own words (priceveil_help_faq) and with its own support address
+	 * (priceveil_support_url).
+	 */
+	public static function has_help(): bool {
+		if ( ! self::embedded() ) {
+			return true;
+		}
+
+		/**
+		 * Whether the Help & FAQ screen exists while PriceVeil runs as a module.
+		 *
+		 * @param bool $show Hidden by default.
+		 */
+		return (bool) apply_filters( 'priceveil_embedded_help', false );
+	}
+
+	/**
 	 * Entry point called from the main plugin file.
 	 */
 	public static function init(): void {

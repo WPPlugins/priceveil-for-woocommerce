@@ -9,6 +9,7 @@
 
 namespace ErenLabs\PriceVeil\Admin;
 
+use ErenLabs\PriceVeil\Bootstrap;
 use ErenLabs\PriceVeil\Vendor\Hakki\WooCore\Core;
 
 defined( 'ABSPATH' ) || exit;
@@ -66,16 +67,12 @@ final class Ui {
 		$nav  = array(
 			'settings' => array( __( 'Settings', 'priceveil-for-woocommerce' ), $page( '' ) ),
 		);
-		if ( $core->can( 'pro' ) ) {
-			// Each Pro area is its own first-class tab (no umbrella "Pro" page).
-			$nav['requests']   = array( __( 'Requests', 'priceveil-for-woocommerce' ), $page( '-requests' ) );
-			$nav['groups']     = array( __( 'Groups', 'priceveil-for-woocommerce' ), $page( '-groups' ) );
-			$nav['targeting']  = array( __( 'Targeting', 'priceveil-for-woocommerce' ), $page( '-targeting' ) );
-			$nav['fields']     = array( __( 'Fields', 'priceveil-for-woocommerce' ), $page( '-fields' ) );
-			$nav['automation'] = array( __( 'Automation', 'priceveil-for-woocommerce' ), $page( '-automation' ) );
+		// A tab only for a screen that exists: as a module of another product
+		// Help is there when the host asked for it, and Upgrade never is.
+		if ( Bootstrap::has_help() ) {
+			$nav['help'] = array( __( 'Help & FAQ', 'priceveil-for-woocommerce' ), $page( '-help' ) );
 		}
-		$nav['help'] = array( __( 'Help & FAQ', 'priceveil-for-woocommerce' ), $page( '-help' ) );
-		if ( ! $core->can( 'pro' ) ) {
+		if ( ! $core->can( 'pro' ) && ! Bootstrap::embedded() ) {
 			$nav['upgrade'] = array( __( 'Upgrade', 'priceveil-for-woocommerce' ), $page( '-upgrade' ) );
 		}
 

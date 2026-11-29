@@ -56,18 +56,24 @@ final class PriceHider {
 	 *
 	 * This one cannot narrow per product the way the other engines do: the
 	 * filter is a catalogue-wide aggregate and the hook is handed no product.
-	 * Targeting a single category does not make it safe either -- core computes
-	 * the range across every product in the result set, hidden ones included, so
-	 * a narrowed rule can still have its extremes read straight off the slider.
-	 * The cost of collapsing it is a filter widget that a shop hiding prices has
-	 * little use for; the cost of leaving it is the top and bottom of the price
-	 * list.
+	 * Core computes the range across every product in the result set, hidden
+	 * ones included, so a narrowed rule could have its extremes read straight
+	 * off the slider. The cost of collapsing it is a filter widget that a shop
+	 * hiding every price has no use for; the cost of leaving it is the top and
+	 * bottom of the price list.
+	 *
+	 * The one case in which the range stands: targeting hides PART of the
+	 * catalogue, and PriceQuery has just had the widget work its range out over
+	 * the priced products alone.
 	 *
 	 * @param mixed $amount Range end computed by core.
 	 * @return mixed
 	 */
 	public function flatten_filter_range( $amount ) {
-		return $this->gate->front_active() ? 0 : $amount;
+		if ( ! $this->gate->front_active() || 'none' === $this->gate->hidden_scope()['mode'] ) {
+			return $amount;
+		}
+		return PriceQuery::widget_range_is_visible_only() ? $amount : 0;
 	}
 
 	/**

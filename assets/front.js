@@ -17,11 +17,43 @@
 		box.classList.toggle( 'qg-feedback--success', ! isError );
 	}
 
+	// A variable product is quoted by variation, and the form asks which one.
+	// Where the theme's own variations form is on the page, the customer has
+	// usually chosen already: copy that choice in rather than ask twice. Only
+	// fields still empty are filled, so a choice made in the form is never undone.
+	function copyChosenOptions( scope ) {
+		var source = document.querySelector( 'form.variations_form' );
+		if ( ! source ) {
+			return;
+		}
+		Array.prototype.forEach.call( scope.querySelectorAll( 'select[data-qg-attribute]' ), function ( field ) {
+			if ( field.value ) {
+				return;
+			}
+			var name = field.getAttribute( 'data-qg-attribute' );
+			var chosen = null;
+			Array.prototype.forEach.call( source.querySelectorAll( 'select, input' ), function ( candidate ) {
+				if ( candidate.name === name && candidate.value ) {
+					chosen = candidate.value;
+				}
+			} );
+			if ( null === chosen ) {
+				return;
+			}
+			Array.prototype.forEach.call( field.options, function ( option ) {
+				if ( option.value === chosen ) {
+					field.value = chosen;
+				}
+			} );
+		} );
+	}
+
 	function openModal( wrap ) {
 		var modal = wrap.querySelector( '.qg-modal' );
 		if ( ! modal ) {
 			return;
 		}
+		copyChosenOptions( modal );
 		lastFocus = wrap.querySelector( '.qg-quote-toggle' );
 		modal.hidden = false;
 		document.body.classList.add( 'qg-modal-open' );
@@ -124,6 +156,11 @@
 					el.hidden = true;
 				} );
 				feedback( form, message, false );
+				// The request is in. Anything on the page that was showing what
+				// it held can put that away now.
+				if ( 'function' === typeof window.CustomEvent ) {
+					document.dispatchEvent( new window.CustomEvent( 'qg:quote-submitted' ) );
+				}
 			} else {
 				feedback( form, message || 'Error', true );
 				if ( submit ) {

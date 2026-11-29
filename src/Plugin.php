@@ -22,6 +22,7 @@ use ErenLabs\PriceVeil\Engine\EmailHider;
 use ErenLabs\PriceVeil\Engine\GraphqlHider;
 use ErenLabs\PriceVeil\Engine\LegacyRestHider;
 use ErenLabs\PriceVeil\Engine\PriceHider;
+use ErenLabs\PriceVeil\Engine\PriceQuery;
 use ErenLabs\PriceVeil\Engine\StoreApiHider;
 use ErenLabs\PriceVeil\Engine\ThirdpartySchema;
 use ErenLabs\PriceVeil\Health\Scanner;
@@ -55,6 +56,7 @@ final class Plugin {
 
 		// Price-hiding engines (the actual product). One Gate drives every decision.
 		new PriceHider( $gate );
+		new PriceQuery( $gate );
 		new StoreApiHider( $gate );
 		new CartHider( $gate );
 		new CatalogMode( $gate );
@@ -75,7 +77,11 @@ final class Plugin {
 		// Keep our own branded screens free of third-party notice clutter.
 		if ( is_admin() ) {
 			new Notices( $this->core );
-			new Review( $this->core );
+			// Bundled in a host product there is no plugin of this name to review
+			// on WordPress.org: the ask is the host's to make, on its own listing.
+			if ( ! Bootstrap::embedded() ) {
+				new Review( $this->core );
+			}
 		}
 
 		// Health scanner + WP-CLI regression guard.

@@ -21,6 +21,7 @@ return array(
     'ErenLabs\\PriceVeil\\Engine\\GraphqlHider' => $baseDir . '/src/Engine/GraphqlHider.php',
     'ErenLabs\\PriceVeil\\Engine\\LegacyRestHider' => $baseDir . '/src/Engine/LegacyRestHider.php',
     'ErenLabs\\PriceVeil\\Engine\\PriceHider' => $baseDir . '/src/Engine/PriceHider.php',
+    'ErenLabs\\PriceVeil\\Engine\\PriceQuery' => $baseDir . '/src/Engine/PriceQuery.php',
     'ErenLabs\\PriceVeil\\Engine\\StoreApiHider' => $baseDir . '/src/Engine/StoreApiHider.php',
     'ErenLabs\\PriceVeil\\Engine\\ThirdpartySchema' => $baseDir . '/src/Engine/ThirdpartySchema.php',
     'ErenLabs\\PriceVeil\\Health\\Scanner' => $baseDir . '/src/Health/Scanner.php',

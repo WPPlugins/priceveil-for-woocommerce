@@ -28,6 +28,12 @@ final class Review {
 	public function __construct( Core $core ) {
 		$this->core = $core;
 
+		// Never as a module of another product: see Plugin::run(). Checked here
+		// as well, so the rule holds for anything that builds this class.
+		if ( \ErenLabs\PriceVeil\Bootstrap::embedded() ) {
+			return;
+		}
+
 		add_action( 'admin_notices', array( $this, 'maybe_render' ) );
 		add_action( 'admin_init', array( $this, 'handle_action' ) );
 	}

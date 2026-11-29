@@ -5,6 +5,9 @@
  * otherwise expose prices. Uses the clean, SUPPORTED
  * woocommerce_rest_prepare_product_object filter.
  *
+ * The shop's own staff and tools are not that third party: Gate::legacy_rest_active()
+ * leaves a caller who may edit products with real prices.
+ *
  * @package ErenLabs\PriceVeil
  */
 
@@ -30,7 +33,7 @@ final class LegacyRestHider {
 	 * @return \WP_REST_Response
 	 */
 	public function blank( $response ) {
-		if ( ! $this->gate->api_active() || ! is_object( $response ) || ! method_exists( $response, 'get_data' ) ) {
+		if ( ! $this->gate->legacy_rest_active() || ! is_object( $response ) || ! method_exists( $response, 'get_data' ) ) {
 			return $response;
 		}
 		$data = $response->get_data();
