@@ -266,8 +266,19 @@ final class HelpPage {
 
 		echo '<div class="wrap qg-wrap qg-help">';
 		Ui::header( $this->core, 'help' );
-		if ( $forum ) {
-			echo '<p class="qg-help-intro">' . esc_html__( 'Everything support gets asked, answered once. Still stuck? Post on the support forum — we read it.', 'priceveil-for-woocommerce' ) . '</p>';
+		/**
+		 * The sentence under the page's heading. Standalone it points at the
+		 * support forum; with another support address there is none, because
+		 * the sentence would name the wrong place. A host that sends people to
+		 * its own support says so here.
+		 *
+		 * @since 1.0.12
+		 * @param string $intro   The sentence ('' = none).
+		 * @param string $support The support address the button opens ('' = no button).
+		 */
+		$intro = apply_filters( 'priceveil_help_intro', $forum ? __( 'Everything support gets asked, answered once. Still stuck? Post on the support forum — we read it.', 'priceveil-for-woocommerce' ) : '', $support );
+		if ( is_string( $intro ) && '' !== trim( $intro ) ) {
+			echo '<p class="qg-help-intro">' . esc_html( $intro ) . '</p>';
 		}
 		echo '<p class="qg-help-actions">';
 		if ( '' !== $support ) {

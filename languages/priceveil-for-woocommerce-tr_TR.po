@@ -562,7 +562,7 @@ msgstr ""
 msgid "What happens when I uninstall?"
 msgstr "Kaldırdığımda ne olur?"
 
-#: src/Admin/HelpPage.php:270
+#: src/Admin/HelpPage.php:279
 msgid ""
 "Everything support gets asked, answered once. Still stuck? Post on the "
 "support forum — we read it."
@@ -570,15 +570,15 @@ msgstr ""
 "Desteğe sorulan her şey, bir kez yanıtlandı. Hâlâ takıldınız mı? Destek "
 "forumunda paylaşın — okuyoruz."
 
-#: src/Admin/HelpPage.php:277
+#: src/Admin/HelpPage.php:288
 msgid "Open the support forum"
 msgstr "Destek forumunu aç"
 
-#: src/Admin/HelpPage.php:279
+#: src/Admin/HelpPage.php:290
 msgid "Go to settings"
 msgstr "Ayarlara git"
 
-#: src/Admin/HelpPage.php:300
+#: src/Admin/HelpPage.php:311
 msgid ""
 "Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
 "site — detected SEO plugins, cache layers and the surfaces to double-check."
@@ -587,11 +587,11 @@ msgstr ""
 "sitenizi yansıtır — algılanan SEO eklentileri, önbellek katmanları ve iki "
 "kez kontrol edilmesi gereken yüzeyler."
 
-#: src/Admin/HelpPage.php:329
+#: src/Admin/HelpPage.php:340
 msgid "Support snapshot"
 msgstr "Destek anlık görüntüsü"
 
-#: src/Admin/HelpPage.php:330
+#: src/Admin/HelpPage.php:341
 msgid ""
 "Copy this block into your support post — it answers the \"which versions?\" "
 "questions up front. It contains no personal data."
@@ -2146,7 +2146,7 @@ msgstr "Şunlar için ideal:"
 msgid "Deleting the plugin removes every option, capability, scheduled task and user-meta entry it created (they all share one unique prefix, so the cleanup is complete). Quote orders are intentionally KEPT — they are your business records. WooCommerce → Orders lists them for as long as PriceVeil is active; once the plugin is gone WooCommerce no longer knows their quote statuses and stops listing them. So before you remove the plugin, move the quotes you want to keep in view to a standard status (Cancelled, for example) and delete the ones you do not need."
 msgstr "Eklentiyi silmek, oluşturduğu her seçeneği, yeteneği, zamanlanmış görevi ve kullanıcı meta girdisini kaldırır (hepsi tek bir benzersiz ön eki paylaşır, bu nedenle temizlik eksiksizdir). Teklif siparişleri bilinçli olarak KORUNUR — bunlar sizin işletme kayıtlarınızdır. WooCommerce → Siparişler, PriceVeil etkin olduğu sürece bunları listeler; eklenti kaldırıldığında WooCommerce teklif durumlarını artık tanımaz ve bu siparişleri listelemeyi bırakır. Bu yüzden eklentiyi kaldırmadan önce, görmeye devam etmek istediğiniz teklifleri standart bir duruma (örneğin İptal edildi) taşıyın, gerek duymadıklarınızı silin."
 
-#: src/Admin/HelpPage.php:277
+#: src/Admin/HelpPage.php:288
 msgid "Contact support"
 msgstr "Desteğe ulaşın"
 

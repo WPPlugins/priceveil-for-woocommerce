@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -153,6 +153,11 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 7. Hide prices for guests only: strangers see "Login to see price", signed-in customers see prices and check out normally.
 
 == Changelog ==
+
+
+= 1.0.12 =
+* Fixed: the translations that ship with the plugin, free and Pro, did not load on WordPress 6.4, so its screens stayed in English there. They now load on every supported WordPress version.
+* For developers: a new filter, priceveil_help_intro, lets a plugin that embeds PriceVeil word the sentence under the Help page's heading (it is told the support address the button opens).
 
 = 1.0.11 =
 * Fixed: a hidden price could still be worked out by asking the catalogue about it - filtering the shop or the Store API by a price range, or sorting by price. While every price is hidden from a visitor, price no longer filters or sorts what that visitor sees, and the price filter block and widget have no range to show. Visitors who are shown every price keep both. Pro: when targeting hides only part of the catalogue, the price filter and price sorting keep working over the products whose price is shown; a hidden product is left out of anything filtered or sorted by price, and of the range the filter shows.

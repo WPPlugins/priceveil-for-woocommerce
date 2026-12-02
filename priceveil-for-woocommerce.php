@@ -3,7 +3,7 @@
  * Plugin Name:       PriceVeil – Hide Prices & Request a Quote for WooCommerce
  * Plugin URI:        https://erenlabs.net/plugins/priceveil/
  * Description:       Leak-tested price hiding for WooCommerce: hides prices across the storefront, Store API, structured data and more, and lets customers request a quote instead of buying.
- * Version:           1.0.11
+ * Version:           1.0.12
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
 // that window free of redeclaration fatals and "already defined" notices so the
 // plugins_loaded yield (Core::should_boot) can run.
 if ( ! defined( 'PRICEVEIL_VERSION' ) ) {
-	define( 'PRICEVEIL_VERSION', '1.0.11' );
+	define( 'PRICEVEIL_VERSION', '1.0.12' );
 	define( 'PRICEVEIL_FILE', __FILE__ );
 	define( 'PRICEVEIL_DIR', plugin_dir_path( __FILE__ ) );
 	define( 'PRICEVEIL_URL', plugin_dir_url( __FILE__ ) );

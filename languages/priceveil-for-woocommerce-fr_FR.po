@@ -577,7 +577,7 @@ msgstr ""
 msgid "What happens when I uninstall?"
 msgstr "Que se passe-t-il lorsque je désinstalle ?"
 
-#: src/Admin/HelpPage.php:270
+#: src/Admin/HelpPage.php:279
 msgid ""
 "Everything support gets asked, answered once. Still stuck? Post on the "
 "support forum — we read it."
@@ -585,15 +585,15 @@ msgstr ""
 "Toutes les questions posées à l'assistance, répondues une bonne fois. "
 "Toujours bloqué ? Publiez sur le forum d'assistance — nous le lisons."
 
-#: src/Admin/HelpPage.php:277
+#: src/Admin/HelpPage.php:288
 msgid "Open the support forum"
 msgstr "Ouvrir le forum d'assistance"
 
-#: src/Admin/HelpPage.php:279
+#: src/Admin/HelpPage.php:290
 msgid "Go to settings"
 msgstr "Aller aux réglages"
 
-#: src/Admin/HelpPage.php:300
+#: src/Admin/HelpPage.php:311
 msgid ""
 "Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
 "site — detected SEO plugins, cache layers and the surfaces to double-check."
@@ -602,11 +602,11 @@ msgstr ""
 "toujours VOTRE site — extensions SEO détectées, couches de cache et surfaces"
 " à revérifier."
 
-#: src/Admin/HelpPage.php:329
+#: src/Admin/HelpPage.php:340
 msgid "Support snapshot"
 msgstr "Instantané d'assistance"
 
-#: src/Admin/HelpPage.php:330
+#: src/Admin/HelpPage.php:341
 msgid ""
 "Copy this block into your support post — it answers the \"which versions?\" "
 "questions up front. It contains no personal data."
@@ -2167,7 +2167,7 @@ msgstr "Idéal pour"
 msgid "Deleting the plugin removes every option, capability, scheduled task and user-meta entry it created (they all share one unique prefix, so the cleanup is complete). Quote orders are intentionally KEPT — they are your business records. WooCommerce → Orders lists them for as long as PriceVeil is active; once the plugin is gone WooCommerce no longer knows their quote statuses and stops listing them. So before you remove the plugin, move the quotes you want to keep in view to a standard status (Cancelled, for example) and delete the ones you do not need."
 msgstr "La suppression de l'extension retire chaque option, capacité, tâche planifiée et entrée de méta-utilisateur qu'elle a créées (elles partagent toutes un préfixe unique, de sorte que le nettoyage est complet). Les commandes de devis sont délibérément CONSERVÉES — ce sont vos documents commerciaux. WooCommerce → Commandes les affiche tant que PriceVeil est actif ; une fois l'extension retirée, WooCommerce ne connaît plus leurs états de devis et cesse de les lister. Avant de retirer l'extension, passez donc à un état standard (Annulée, par exemple) les devis que vous voulez garder sous les yeux et supprimez ceux dont vous n'avez pas besoin."
 
-#: src/Admin/HelpPage.php:277
+#: src/Admin/HelpPage.php:288
 msgid "Contact support"
 msgstr "Contacter l'assistance"
 

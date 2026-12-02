@@ -571,7 +571,7 @@ msgstr ""
 msgid "What happens when I uninstall?"
 msgstr "Cosa succede quando disinstallo?"
 
-#: src/Admin/HelpPage.php:270
+#: src/Admin/HelpPage.php:279
 msgid ""
 "Everything support gets asked, answered once. Still stuck? Post on the "
 "support forum — we read it."
@@ -579,15 +579,15 @@ msgstr ""
 "Tutto ciò che viene chiesto al supporto, con risposta una volta per tutte. "
 "Ancora bloccato? Scrivi sul forum di supporto — lo leggiamo."
 
-#: src/Admin/HelpPage.php:277
+#: src/Admin/HelpPage.php:288
 msgid "Open the support forum"
 msgstr "Apri il forum di supporto"
 
-#: src/Admin/HelpPage.php:279
+#: src/Admin/HelpPage.php:290
 msgid "Go to settings"
 msgstr "Vai alle impostazioni"
 
-#: src/Admin/HelpPage.php:300
+#: src/Admin/HelpPage.php:311
 msgid ""
 "Tip: the settings screen's \"Coverage & health\" panel always reflects YOUR "
 "site — detected SEO plugins, cache layers and the surfaces to double-check."
@@ -596,11 +596,11 @@ msgstr ""
 "impostazioni riflette sempre il TUO sito — plugin SEO rilevati, livelli di "
 "cache e le superfici da ricontrollare."
 
-#: src/Admin/HelpPage.php:329
+#: src/Admin/HelpPage.php:340
 msgid "Support snapshot"
 msgstr "Snapshot di supporto"
 
-#: src/Admin/HelpPage.php:330
+#: src/Admin/HelpPage.php:341
 msgid ""
 "Copy this block into your support post — it answers the \"which versions?\" "
 "questions up front. It contains no personal data."
@@ -2155,7 +2155,7 @@ msgstr "Ideale per"
 msgid "Deleting the plugin removes every option, capability, scheduled task and user-meta entry it created (they all share one unique prefix, so the cleanup is complete). Quote orders are intentionally KEPT — they are your business records. WooCommerce → Orders lists them for as long as PriceVeil is active; once the plugin is gone WooCommerce no longer knows their quote statuses and stops listing them. So before you remove the plugin, move the quotes you want to keep in view to a standard status (Cancelled, for example) and delete the ones you do not need."
 msgstr "L'eliminazione del plugin rimuove ogni opzione, capacità, attività pianificata e voce di user-meta che ha creato (condividono tutti un unico prefisso, quindi la pulizia è completa). Gli ordini preventivo vengono intenzionalmente MANTENUTI — sono i tuoi documenti aziendali. WooCommerce → Ordini li elenca finché PriceVeil è attivo; una volta rimosso il plugin, WooCommerce non riconosce più i loro stati di preventivo e smette di elencarli. Perciò, prima di rimuovere il plugin, sposta in uno stato standard (Annullato, per esempio) i preventivi che vuoi continuare a vedere ed elimina quelli che non ti servono."
 
-#: src/Admin/HelpPage.php:277
+#: src/Admin/HelpPage.php:288
 msgid "Contact support"
 msgstr "Contatta il supporto"
 
