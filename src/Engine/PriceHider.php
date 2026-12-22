@@ -7,6 +7,9 @@
  *  - variable range html (woocommerce_variable_price_html / _empty / _sale)
  *  - per-variation JSON blob (woocommerce_available_variation) + wc-ajax get_variation
  *  - core structured data offers (woocommerce_structured_data_product[_offer])
+ *  - the Open Graph price tags WooCommerce writes in the page head for link previews
+ *  - the figures blocks and templates print beside the price: the product grid's
+ *    data-price, the sale badge's "You save", the label of a grouped set's checkbox
  *
  * Admin screens are never hidden. The Store API surface is handled by StoreApiHider.
  *
@@ -49,6 +52,132 @@ final class PriceHider {
 
 		add_filter( 'woocommerce_structured_data_product_offer', array( $this, 'empty_offer' ), 9999, 2 );
 		add_filter( 'woocommerce_structured_data_product', array( $this, 'strip_product_offers' ), 9999, 2 );
+		add_filter( 'woocommerce_open_graph_tags', array( $this, 'strip_open_graph' ), 9999, 2 );
+
+		add_filter( 'woocommerce_blocks_product_grid_add_to_cart_attributes', array( $this, 'grid_attributes' ), 9999, 2 );
+		add_filter( 'render_block_data', array( $this, 'note_badge' ), 9999 );
+		add_filter( 'woocommerce_sale_badge_text', array( $this, 'badge_text' ), 9999, 2 );
+		add_filter( 'woocommerce_grouped_product_list_column_quantity', array( $this, 'grouped_label' ), 9999, 2 );
+		add_filter( 'render_block_woocommerce/add-to-cart-with-options-grouped-product-item-selector', array( $this, 'grouped_label_block' ), 9999, 3 );
+	}
+
+	/**
+	 * Is the price of the product being printed hidden from this visitor? With
+	 * no product to ask about, the safe answer.
+	 *
+	 * @param mixed $product Product being printed.
+	 */
+	private function hides( $product ): bool {
+		return $this->gate->front_active()
+			&& ( ! $product instanceof \WC_Product || $this->gate->hides_price( $this->target_id( $product ) ) );
+	}
+
+	/**
+	 * The Open Graph tags WooCommerce writes in a product page's head: what a
+	 * link preview, a messaging app or a catalogue crawler reads. Everything
+	 * named after a price goes; title, image and availability stay.
+	 *
+	 * @param mixed $tags    Groups of property => content.
+	 * @param mixed $context Product, term or page the tags describe.
+	 * @return mixed
+	 */
+	public function strip_open_graph( $tags, $context = null ) {
+		if ( ! is_array( $tags ) || ! $this->hides( $context ) ) {
+			return $tags;
+		}
+		foreach ( $tags as $i => $group ) {
+			foreach ( is_array( $group ) ? array_keys( $group ) : array() as $property ) {
+				if ( false !== strpos( (string) $property, 'price' ) ) {
+					unset( $tags[ $i ][ $property ] );
+				}
+			}
+			if ( array() === $tags[ $i ] ) {
+				unset( $tags[ $i ] );
+			}
+		}
+		return array_values( $tags );
+	}
+
+	/**
+	 * The product grid blocks put the bare price in the button's data-price.
+	 *
+	 * @param mixed $attributes Button attributes.
+	 * @param mixed $product    Product of the card.
+	 * @return mixed
+	 */
+	public function grid_attributes( $attributes, $product = null ) {
+		if ( is_array( $attributes ) && isset( $attributes['data-price'] ) && $this->hides( $product ) ) {
+			$attributes['data-price'] = '';
+		}
+		return $attributes;
+	}
+
+	/** @var string|null What the sale badge about to be printed is set to show: "text", "amount" or "percentage". */
+	private $badge_content = null;
+
+	/**
+	 * Remember that setting; the badge's own text filter is not told.
+	 *
+	 * @param mixed $block Parsed block about to be rendered.
+	 * @return mixed
+	 */
+	public function note_badge( $block ) {
+		if ( is_array( $block ) && 'woocommerce/product-sale-badge' === ( $block['blockName'] ?? '' ) ) {
+			$this->badge_content = (string) ( $block['attrs']['badgeContent'] ?? 'text' );
+		}
+		return $block;
+	}
+
+	/**
+	 * A sale badge set to show how much is saved says "$246.91" or "20%". On a
+	 * hidden product it says "Sale". Words the merchant wrote are left alone.
+	 *
+	 * @param mixed $text    Badge text.
+	 * @param mixed $product Product on sale.
+	 * @return mixed
+	 */
+	public function badge_text( $text, $product = null ) {
+		$content             = $this->badge_content;
+		$this->badge_content = null;
+		if ( 'text' === $content || ! preg_match( '/\d/', (string) $text ) || ! $this->hides( $product ) ) {
+			return $text;
+		}
+		return __( 'Sale', 'priceveil-for-woocommerce' );
+	}
+
+	/**
+	 * In a grouped set, an item sold one at a time is a checkbox whose label for
+	 * screen readers reads "Buy one of Mug for $12.00". The amount is replaced,
+	 * the rest of the label stays.
+	 *
+	 * @param mixed $html    The item's quantity cell.
+	 * @param mixed $product The item.
+	 * @return mixed
+	 */
+	public function grouped_label( $html, $product = null ) {
+		if ( ! $product instanceof \WC_Product || ! $this->hides( $product ) ) {
+			return $html;
+		}
+		$amounts = array();
+		foreach ( array( $product->get_price(), $product->get_regular_price() ) as $amount ) {
+			if ( is_numeric( $amount ) ) {
+				$amounts[ esc_html( wp_strip_all_tags( wc_price( $amount ) ) ) ] = esc_html( $this->gate->hidden_label() );
+			}
+		}
+		return $amounts ? strtr( (string) $html, $amounts ) : $html;
+	}
+
+	/**
+	 * The same label in the block version of the form.
+	 *
+	 * @param mixed $html     Rendered block.
+	 * @param mixed $block    Parsed block (unused).
+	 * @param mixed $instance Block instance, which knows the item.
+	 * @return mixed
+	 */
+	public function grouped_label_block( $html, $block = array(), $instance = null ) {
+		$id = $instance instanceof \WP_Block ? (int) ( $instance->context['postId'] ?? 0 ) : 0;
+		return $this->grouped_label( $html, $id > 0 ? wc_get_product( $id ) : ( $GLOBALS['product'] ?? null ) );
 	}
 
 	/**
@@ -85,7 +214,7 @@ final class PriceHider {
 		if ( ! $this->gate->front_active() ) {
 			return $price_html;
 		}
-		if ( $product instanceof \WC_Product && ! $this->gate->hides_product( $this->target_id( $product ) ) ) {
+		if ( $product instanceof \WC_Product && ! $this->gate->hides_price( $this->target_id( $product ) ) ) {
 			return $price_html;
 		}
 		return $this->gate->hidden_label_html();
@@ -133,7 +262,7 @@ final class PriceHider {
 		// Same narrowing every other engine applies. Without it, targeting that
 		// hides ONE category stripped the offer node from the whole catalogue --
 		// including products whose price is rendering normally on the page.
-		if ( $product instanceof \WC_Product && ! $this->gate->hides_product( $this->target_id( $product ) ) ) {
+		if ( $product instanceof \WC_Product && ! $this->gate->hides_price( $this->target_id( $product ) ) ) {
 			return $markup;
 		}
 		return array();
@@ -147,7 +276,7 @@ final class PriceHider {
 		if ( ! $this->gate->front_active() || ! is_array( $markup ) ) {
 			return $markup;
 		}
-		if ( $product instanceof \WC_Product && ! $this->gate->hides_product( $this->target_id( $product ) ) ) {
+		if ( $product instanceof \WC_Product && ! $this->gate->hides_price( $this->target_id( $product ) ) ) {
 			return $markup;
 		}
 		unset( $markup['offers'] );

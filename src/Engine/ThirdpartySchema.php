@@ -32,7 +32,7 @@ final class ThirdpartySchema {
 	 *
 	 * front_active() answers the global question; targeting can narrow hiding to
 	 * a few categories, and every price surface narrows itself with
-	 * Gate::hides_product(). WooCommerce's own structured data already does --
+	 * Gate::hides_price(). WooCommerce's own structured data already does --
 	 * these third-party callbacks kept the old shape and asked only the global
 	 * one, so a product the shop sells normally rendered its real price on the
 	 * page while its schema carried no offers at all.
@@ -51,7 +51,7 @@ final class ThirdpartySchema {
 		if ( $qg_id <= 0 || 'product' !== get_post_type( $qg_id ) ) {
 			return true;
 		}
-		return $this->gate->hides_product( $qg_id );
+		return $this->gate->hides_price( $qg_id );
 	}
 
 	/**

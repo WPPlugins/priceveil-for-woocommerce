@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin settings screen (WooCommerce submenu). One page: the switches every
+ * Admin settings screen (PriceVeil -> Settings). One page: the switches every
  * merchant needs, plus a coverage/health panel that is honest about what is and
  * is not protected. State changes go through admin-post with nonce + capability;
  * the page itself is read-only routing.
@@ -45,6 +45,65 @@ final class SettingsPage {
 		// The header language switcher posts here (any plugin screen); RTL body class.
 		add_action( 'admin_init', array( $this, 'maybe_set_locale' ) );
 		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
+		// A module has no row on the Plugins screen, and its first day is the host's.
+		if ( ! Bootstrap::embedded() ) {
+			add_filter( 'plugin_action_links_' . plugin_basename( $this->core->file() ), array( $this, 'action_links' ) );
+			add_action( 'admin_notices', array( $this, 'first_run_notice' ) );
+			add_action( 'admin_init', array( $this, 'dismiss_first_run' ) );
+		}
+	}
+
+	/**
+	 * "Settings" beside "Deactivate" on the Plugins screen.
+	 *
+	 * @param mixed $links Links of our row.
+	 * @return mixed
+	 */
+	public function action_links( $links ) {
+		if ( ! is_array( $links ) || ! current_user_can( $this->cap() ) ) {
+			return $links;
+		}
+		$link = '<a href="' . esc_url( $this->page_url() ) . '">' . esc_html__( 'Settings', 'priceveil-for-woocommerce' ) . '</a>';
+		return array_merge( array( 'settings' => $link ), $links );
+	}
+
+	/**
+	 * Activating the plugin changes the shop at once: every price is replaced and
+	 * nothing can be bought. Say so on the admin screens until the merchant opens
+	 * the settings or dismisses it — and only while it is still true.
+	 */
+	public function first_run_notice(): void {
+		if ( ! get_option( $this->core->id( 'first_run' ) ) || ! current_user_can( $this->cap() ) ) {
+			return;
+		}
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check.
+		if ( $this->core->slug() === $page ) {
+			delete_option( $this->core->id( 'first_run' ) );
+			return;
+		}
+		$s = $this->settings->all();
+		if ( empty( $s['hide_enabled'] ) || empty( $s['catalog_enabled'] ) || 'everyone' !== $s['hide_for'] ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-info"><p>%1$s</p><p><a class="button button-primary" href="%2$s">%3$s</a> <a class="button" href="%4$s">%5$s</a></p></div>',
+			esc_html__( 'PriceVeil is on: prices are hidden and buying is off for everyone who visits your shop. Customers can ask for a quote instead.', 'priceveil-for-woocommerce' ),
+			esc_url( $this->page_url() ),
+			esc_html__( 'Change this', 'priceveil-for-woocommerce' ),
+			esc_url( wp_nonce_url( add_query_arg( 'priceveil_first_run', 'dismiss' ), 'priceveil_first_run' ) ),
+			esc_html__( 'Dismiss', 'priceveil-for-woocommerce' )
+		);
+	}
+
+	/** The notice was dismissed: forget it and clean the address. */
+	public function dismiss_first_run(): void {
+		if ( ! isset( $_GET['priceveil_first_run'] ) || ! current_user_can( $this->cap() ) ) {
+			return;
+		}
+		check_admin_referer( 'priceveil_first_run' );
+		delete_option( $this->core->id( 'first_run' ) );
+		wp_safe_redirect( remove_query_arg( array( 'priceveil_first_run', '_wpnonce' ) ) );
+		exit;
 	}
 
 	/**

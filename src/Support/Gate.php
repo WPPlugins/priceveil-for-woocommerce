@@ -50,7 +50,7 @@ final class Gate {
 	 * (cookie auth resolves the user in all of them).
 	 */
 	public function active_for_visitor(): bool {
-		if ( ! $this->hide_enabled() ) {
+		if ( ! $this->hide_enabled() || $this->builds_pos_catalog() ) {
 			return false;
 		}
 		if ( 'guests' === $this->settings->get( 'hide_for' ) && is_user_logged_in() ) {
@@ -63,6 +63,20 @@ final class Gate {
 		 * @param bool $active Whether hiding applies to the current visitor.
 		 */
 		return (bool) apply_filters( $this->core->id( 'active' ), true );
+	}
+
+	/**
+	 * Is WooCommerce writing the catalogue its point-of-sale app reads?
+	 *
+	 * Only shop staff can order that file and only they can fetch it, but a
+	 * background job writes it, and there nobody is signed in: the job looked
+	 * like a guest, so the till received every product without a price and not
+	 * for sale. The switch that hides prices from the shop's own tools
+	 * (legacy_rest_active()) still applies here.
+	 */
+	private function builds_pos_catalog(): bool {
+		return doing_action( 'woocommerce_product_feed_generation' )
+			&& (bool) apply_filters( $this->core->id( 'rest_prices_for_staff' ), true ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- documented in legacy_rest_active().
 	}
 
 	/** Hide on the front end / front-AJAX — never inside wp-admin screens. */
@@ -269,6 +283,48 @@ final class Gate {
 		 * @param int  $product_id Product ID.
 		 */
 		return (bool) apply_filters( $this->core->id( 'hide_product' ), true, $product_id );
+	}
+
+	/**
+	 * Per-product decision about the PRICE: hides_product(), and one case more.
+	 *
+	 * A grouped product has no price of its own; WooCommerce prints the range over
+	 * the products in it ("$39.21 – $52.19"). With one of them hidden that range
+	 * names the hidden price, so the group's is hidden as well. Buying is decided
+	 * item by item in the group's form, so catalog mode asks hides_product().
+	 *
+	 * WooCommerce keeps that range over every product in the group, drafts and
+	 * private ones included, and a group can hold another group.
+	 *
+	 * @param int $product_id Product (or variation parent) whose price is printed.
+	 */
+	public function hides_price( int $product_id ): bool {
+		$seen = array();
+		return $this->price_is_hidden( $product_id, $seen );
+	}
+
+	/**
+	 * @param int            $product_id Product being decided.
+	 * @param array<int,true> $seen      Products looked at already: two groups can hold each other.
+	 */
+	private function price_is_hidden( int $product_id, array &$seen ): bool {
+		if ( isset( $seen[ $product_id ] ) ) {
+			return false;
+		}
+		$seen[ $product_id ] = true;
+		if ( $this->hides_product( $product_id ) ) {
+			return true;
+		}
+		$members = get_post_meta( $product_id, '_children', true );
+		if ( ! $members || ! is_array( $members ) || 'grouped' !== \WC_Product_Factory::get_product_type( $product_id ) ) {
+			return false;
+		}
+		foreach ( $members as $member ) {
+			if ( 'product' === get_post_type( (int) $member ) && $this->price_is_hidden( (int) $member, $seen ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** The plain-text placeholder shown where a price used to be. */

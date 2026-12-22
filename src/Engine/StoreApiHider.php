@@ -60,6 +60,9 @@ final class StoreApiHider {
 		if ( ! $this->gate->api_active() ) {
 			return $response;
 		}
+		if ( 0 === strpos( $route, '/wc/ucp/' ) ) {
+			return $this->filter_ucp( $response );
+		}
 		if ( false === strpos( $route, '/wc/store/' ) ) {
 			return $response;
 		}
@@ -82,7 +85,9 @@ final class StoreApiHider {
 
 		$data = $response->get_data();
 
-		if ( $is_checkout ) {
+		if ( $this->has_member( $data, 'code' ) && $this->has_member( $data, 'data' ) ) {
+			$data = $this->blank_refusal( $data );
+		} elseif ( $is_checkout ) {
 			$data = $this->blank_carried_carts( $data );
 		} elseif ( preg_match( '#/cart/coupons(/|$)#', $route ) ) {
 			$data = $this->blank_coupons( $data );
@@ -124,6 +129,82 @@ final class StoreApiHider {
 			}
 		}
 		return $data;
+	}
+
+	/**
+	 * Blank a refusal. When a cart or checkout request is turned down because the
+	 * cart changed, WooCommerce sends the whole cart along inside the error — and
+	 * a checkout sent with too low an "expected_total" is told the real one, in
+	 * figures and in the message.
+	 *
+	 * @param mixed $data Error body: { code, message, data }.
+	 * @return mixed
+	 */
+	private function blank_refusal( $data ) {
+		$detail = $this->blank_carried_carts( $this->get_member( $data, 'data' ) );
+		if ( $this->has_member( $detail, 'actual_total' ) && $this->cart_hides_a_line() ) {
+			$this->set_member( $detail, 'actual_total', '' );
+			$this->set_member( $data, 'message', __( 'The order total changed while you were checking out. Please review your order and place it again.', 'priceveil-for-woocommerce' ) );
+		}
+		$this->set_member( $data, 'data', $detail );
+		return $data;
+	}
+
+	/**
+	 * WooCommerce's catalogue, cart and checkout for AI assistants (UCP, WooCommerce
+	 * 11.4). They are public like the Store API, but build their answers from the
+	 * product itself, so nothing above has blanked them: products carry their
+	 * amounts in price nodes of their own, a cart in its lines, totals and coupons.
+	 *
+	 * @param mixed $response Dispatched response.
+	 * @return mixed
+	 */
+	private function filter_ucp( $response ) {
+		$data = is_object( $response ) && method_exists( $response, 'get_data' ) ? $response->get_data() : null;
+		if ( ! is_array( $data ) ) {
+			return $response;
+		}
+		if ( is_array( $data['product'] ?? null ) && $this->hides_node( $data['product'] ) ) {
+			$data['product'] = $this->blank_amounts( $data['product'] );
+		}
+		foreach ( is_array( $data['products'] ?? null ) ? $data['products'] : array() as $i => $product ) {
+			if ( $this->hides_node( $product ) ) {
+				$data['products'][ $i ] = $this->blank_amounts( $product );
+			}
+		}
+		$hidden = false;
+		foreach ( is_array( $data['line_items'] ?? null ) ? $data['line_items'] : array() as $i => $line ) {
+			if ( $this->hides_node( $line['item'] ?? null ) ) {
+				$hidden                   = true;
+				$line                     = $this->blank_amounts( $line );
+				$line['item']['price']    = null;
+				$data['line_items'][ $i ] = $line;
+			}
+		}
+		// Totals and discounts cover the whole cart: see blank_cart().
+		foreach ( $hidden ? array( 'totals', 'discounts' ) : array() as $sum ) {
+			if ( isset( $data[ $sum ] ) ) {
+				$data[ $sum ] = $this->blank_amounts( $data[ $sum ] );
+			}
+		}
+		$response->set_data( $data );
+		return $response;
+	}
+
+	/**
+	 * Empty every `amount` in a node. Null, not 0: to a machine 0 means free.
+	 *
+	 * @param mixed $node Part of a UCP answer.
+	 * @return mixed
+	 */
+	private function blank_amounts( $node ) {
+		if ( ! is_array( $node ) ) {
+			return $node;
+		}
+		foreach ( $node as $key => $value ) {
+			$node[ $key ] = 'amount' === $key ? null : $this->blank_amounts( $value );
+		}
+		return $node;
 	}
 
 	/**
@@ -254,7 +335,7 @@ final class StoreApiHider {
 	 */
 	private function hides_node( $node ): bool {
 		$id = $this->rule_id( $node );
-		return $id > 0 ? $this->gate->hides_product( $id ) : true;
+		return $id > 0 ? $this->gate->hides_price( $id ) : true;
 	}
 
 	/**

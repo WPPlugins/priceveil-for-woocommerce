@@ -112,7 +112,12 @@ final class Bootstrap {
 		// of use against it, and an install that predates the stamp backfills it
 		// from its first quote request rather than starting the clock again.
 		// add_option, not update_option: re-activating must not restart the clock.
-		add_option( $core->id( 'activated_at' ), time(), '', false );
+		$first = add_option( $core->id( 'activated_at' ), time(), '', false );
+		// The first activation takes every price and the buy buttons off the shop.
+		// The admin says so until somebody has seen it (SettingsPage).
+		if ( $first && ! self::embedded() ) {
+			add_option( $core->id( 'first_run' ), '1', '', false );
+		}
 		( new Settings( $core ) )->seed_defaults();
 		Cache::purge_all();
 		self::migrations( $core )->run();

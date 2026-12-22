@@ -28,7 +28,7 @@
  *    of the range the filter draws. It cannot be located between two visible
  *    prices, because it is never placed among them.
  *
- * The merchant's own API (wc/v3, wc/v2) is the exception to the third case: a
+ * The merchant's own API (wc/v3 and older, wc-analytics) is the exception to the third case: a
  * caller who is refused prices there is refused the price questions outright.
  *
  * @package ErenLabs\PriceVeil
@@ -87,6 +87,9 @@ final class PriceQuery {
 	/** @var array<string,int[]> Scope hash => term_taxonomy ids of its categories and their sub-categories. */
 	private static $tt_memo = array();
 
+	/** @var array<string,int[]> Grouped products that hold a hidden product, per scope. */
+	private static $group_memo = array();
+
 	/** @var bool The "is any product left priced?" query is running. */
 	private static $probing = false;
 
@@ -120,7 +123,7 @@ final class PriceQuery {
 	 * or "partial".
 	 */
 	public function mode(): string {
-		if ( $this->staff_rest() || ! $this->gate->front_active() ) {
+		if ( self::serves_staff_rest() || ! $this->gate->front_active() ) {
 			return 'none';
 		}
 		$scope = $this->gate->hidden_scope();
@@ -139,7 +142,11 @@ final class PriceQuery {
 		return 'all' === $this->mode();
 	}
 
-	private function staff_rest(): bool {
+	/**
+	 * Is the request being answered one from the shop's own staff or tools on
+	 * wc/v3 or wc/v2, who keep real prices (Gate::legacy_rest_active())?
+	 */
+	public static function serves_staff_rest(): bool {
 		return ! empty( self::$staff_rest ) && true === end( self::$staff_rest );
 	}
 
@@ -164,6 +171,7 @@ final class PriceQuery {
 	public static function forget(): void {
 		self::$visible_memo = array();
 		self::$tt_memo      = array();
+		self::$group_memo   = array();
 	}
 
 	/* ---------------- what is hidden, as SQL ---------------- */
@@ -245,12 +253,79 @@ final class PriceQuery {
 	}
 
 	/**
-	 * SQL condition: "the product this column names has its price hidden".
+	 * SQL condition: "the product this column names has its price hidden" — by the
+	 * rule, or because it is a group with a hidden product in it.
 	 *
 	 * @param array    $scope      Gate::hidden_scope(), mode "only" or "except".
 	 * @param string[] $identifier The column, as one or two identifiers (table, column).
 	 */
 	private function hidden_sql( array $scope, array $identifier ): string {
+		global $wpdb;
+		$rule   = $this->rule_sql( $scope, $identifier );
+		$groups = $this->group_ids( $scope );
+		if ( ! $groups ) {
+			return $rule;
+		}
+		$format = implode( '.', array_fill( 0, count( $identifier ), '%i' ) ) . ' IN (' . implode( ',', array_fill( 0, count( $groups ), '%d' ) ) . ')';
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- the format is assembled above from %i and %d placeholders only.
+		return '( ' . $rule . ' OR ' . $wpdb->prepare( $format, array_merge( $identifier, $groups ) ) . ' )';
+	}
+
+	/**
+	 * Gate::hides_price() said about the whole catalogue: the grouped products
+	 * whose price range would name a hidden one.
+	 *
+	 * @param array $scope Gate::hidden_scope(), mode "only" or "except".
+	 * @return int[]
+	 */
+	private function group_ids( array $scope ): array {
+		$key = $this->scope_key( $scope );
+		if ( isset( self::$group_memo[ $key ] ) ) {
+			return self::$group_memo[ $key ];
+		}
+		self::$group_memo[ $key ] = array();
+
+		global $wpdb;
+		$holds = array();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a product query here would run into this engine's own filters; kept for the request.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT m.post_id, m.meta_value FROM %i m INNER JOIN %i p ON p.ID = m.post_id WHERE m.meta_key = %s AND p.post_type = %s', $wpdb->postmeta, $wpdb->posts, '_children', 'product' ) );
+		foreach ( (array) $rows as $row ) {
+			$members = maybe_unserialize( $row->meta_value );
+			$members = is_array( $members ) ? array_filter( array_map( 'absint', $members ) ) : array();
+			if ( $members ) {
+				$holds[ (int) $row->post_id ] = $members;
+			}
+		}
+		if ( ! $holds ) {
+			return array();
+		}
+		$all    = array_values( array_unique( array_merge( ...array_values( $holds ) ) ) );
+		$format = 'SELECT ID FROM %i WHERE post_type = %s AND ID IN (' . implode( ',', array_fill( 0, count( $all ), '%d' ) ) . ')';
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- the format is assembled above from %i, %s and %d placeholders only.
+		$sql = $wpdb->prepare( $format, array_merge( array( $wpdb->posts, 'product' ), $all ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- both halves are prepared.
+		$hidden = array_fill_keys( array_map( 'intval', (array) $wpdb->get_col( $sql . ' AND ' . $this->rule_sql( $scope, array( $wpdb->posts, 'ID' ) ) ) ), true );
+		do {
+			// Again while it finds any: a group can hold a group.
+			$found = false;
+			foreach ( $holds as $id => $members ) {
+				if ( ! isset( $hidden[ $id ] ) && array_intersect_key( array_flip( $members ), $hidden ) && 'grouped' === \WC_Product_Factory::get_product_type( $id ) ) {
+					$found                      = true;
+					$hidden[ $id ]              = true;
+					self::$group_memo[ $key ][] = $id;
+				}
+			}
+		} while ( $found );
+		return self::$group_memo[ $key ];
+	}
+
+	/**
+	 * SQL condition: "the rule hides the product this column names".
+	 *
+	 * @param array    $scope      Gate::hidden_scope(), mode "only" or "except".
+	 * @param string[] $identifier The column, as one or two identifiers (table, column).
+	 */
+	private function rule_sql( array $scope, array $identifier ): string {
 		global $wpdb;
 		$column = implode( '.', array_fill( 0, count( $identifier ), '%i' ) );
 		$listed = array();
@@ -283,13 +358,13 @@ final class PriceQuery {
 	 */
 	public function before_rest( $response, $handler, $request ) {
 		$route  = $request instanceof \WP_REST_Request ? (string) $request->get_route() : '';
-		$legacy = (bool) preg_match( '#^/wc/v\d+/#', $route );
+		$legacy = (bool) preg_match( '#^/(wc/v\d+|wc-analytics)/#', $route );
 		// On the merchant's own API a caller who may edit products keeps real
 		// prices, so there is nothing left to protect by refusing the question.
 		self::$staff_rest[] = $legacy && $this->gate->api_active() && ! $this->gate->legacy_rest_active();
 
 		$visible = false;
-		if ( '' !== $route && preg_match( '#^/wc/(store(/v\d+)?|v\d+)/products(/|$)#', $route ) ) {
+		if ( '' !== $route && preg_match( '#^/(wc/(store(/v\d+)?|v\d+)|wc-analytics)/products(/|$)#', $route ) ) {
 			$mode = $this->mode();
 			if ( 'all' === $mode || ( $legacy && 'partial' === $mode ) ) {
 				self::strip_request( $request );
@@ -301,6 +376,22 @@ final class PriceQuery {
 			}
 		}
 		self::$visible_rest[] = $visible;
+
+		// The catalogue WooCommerce offers to AI assistants takes a price range too.
+		// Its search is a product query, so with part of the catalogue hidden the
+		// hidden products are left out of it (leave_hidden_out()). Its lookups name
+		// the product and answer "in that range" or "not found", so there the range
+		// is dropped whenever anything is hidden.
+		if ( preg_match( '#^/wc/ucp/v\d+/catalog/(\w+)#', $route, $m ) ) {
+			$mode = $this->mode();
+			if ( 'all' === $mode || ( 'partial' === $mode && 'search' !== $m[1] ) ) {
+				$filters = $request->get_param( 'filters' );
+				if ( is_array( $filters ) && isset( $filters['price'] ) ) {
+					unset( $filters['price'] );
+					$request->set_param( 'filters', $filters );
+				}
+			}
+		}
 		return $response;
 	}
 

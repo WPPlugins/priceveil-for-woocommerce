@@ -67,33 +67,9 @@ msgstr "Başlarken"
 msgid "What happens right after I activate the plugin?"
 msgstr "Eklentiyi etkinleştirdikten hemen sonra ne olur?"
 
-#: src/Admin/HelpPage.php:80
-msgid ""
-"Price hiding and catalog mode switch ON immediately for the whole catalog: "
-"prices disappear from the storefront and every machine-readable surface, "
-"add-to-cart buttons are removed, and a \"Request a quote\" button with a "
-"form appears on product pages. Every switch lives under WooCommerce → "
-"PriceVeil."
-msgstr ""
-"Fiyat gizleme ve katalog modu, tüm katalog için hemen AÇILIR: fiyatlar "
-"mağazadan ve makine tarafından okunabilir her yüzeyden kaybolur, sepete ekle"
-" düğmeleri kaldırılır ve ürün sayfalarında formuyla birlikte bir \"Teklif "
-"iste\" düğmesi görünür. Her anahtar WooCommerce → PriceVeil altında yer "
-"alır."
-
 #: src/Admin/HelpPage.php:83
 msgid "How do I change the text shown instead of the price?"
 msgstr "Fiyat yerine gösterilen metni nasıl değiştiririm?"
-
-#: src/Admin/HelpPage.php:84
-msgid ""
-"WooCommerce → PriceVeil → \"Hidden price label\". The quote button text is "
-"configurable on the same screen. Both are translatable strings, so "
-"multilingual plugins can translate them too."
-msgstr ""
-"WooCommerce → PriceVeil → \"Gizli fiyat etiketi\". Teklif düğmesi metni "
-"aynı ekranda yapılandırılabilir. Her ikisi de çevrilebilir dizelerdir, bu "
-"nedenle çok dilli eklentiler de bunları çevirebilir."
 
 #: src/Admin/HelpPage.php:87
 msgid "Can logged-in customers see prices while guests cannot?"
@@ -367,7 +343,7 @@ msgstr ""
 "modunu kapatın; müşteriler hem (Yalnızca misafir modunda) giriş yapılana "
 "kadar gizli fiyatlarla satın alabilir hem de teklif isteyebilir."
 
-#: src/Admin/HelpPage.php:154 src/Admin/SettingsPage.php:209 src/Admin/SettingsPage.php:274
+#: src/Admin/HelpPage.php:154 src/Admin/SettingsPage.php:268 src/Admin/SettingsPage.php:333
 msgid "Catalog mode"
 msgstr "Katalog modu"
 
@@ -599,51 +575,51 @@ msgstr ""
 "Bu bloğu destek gönderinize kopyalayın — \"hangi sürümler?\" sorularını "
 "baştan yanıtlar. Kişisel veri içermez."
 
-#: src/Admin/SettingsPage.php:96 src/Admin/SettingsPage.php:97 src/Admin/Ui.php:81
+#: src/Admin/SettingsPage.php:155 src/Admin/SettingsPage.php:156 src/Admin/Ui.php:81
 msgid "PriceVeil"
 msgstr "PriceVeil"
 
-#: src/Admin/SettingsPage.php:107
+#: src/Admin/SettingsPage.php:166
 msgid "PriceVeil Settings"
 msgstr "PriceVeil Ayarları"
 
-#: src/Admin/SettingsPage.php:108 src/Admin/Ui.php:68
+#: src/Admin/SettingsPage.php:66 src/Admin/SettingsPage.php:167 src/Admin/Ui.php:68
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/Admin/SettingsPage.php:128 src/Admin/SettingsPage.php:377
+#: src/Admin/SettingsPage.php:187 src/Admin/SettingsPage.php:436
 msgid "PriceVeil Pro"
 msgstr "PriceVeil Pro"
 
-#: src/Admin/SettingsPage.php:129
+#: src/Admin/SettingsPage.php:188
 msgid "Upgrade to Pro"
 msgstr "Pro'ya Yükselt"
 
-#: src/Admin/SettingsPage.php:165
+#: src/Admin/SettingsPage.php:224
 msgid "You are not allowed to change these settings."
 msgstr "Bu ayarları değiştirme izniniz yok."
 
-#: src/Admin/SettingsPage.php:208
+#: src/Admin/SettingsPage.php:267
 msgid "Hiding ON"
 msgstr "Gizleme AÇIK"
 
-#: src/Admin/SettingsPage.php:208
+#: src/Admin/SettingsPage.php:267
 msgid "Hiding OFF"
 msgstr "Gizleme KAPALI"
 
-#: src/Admin/SettingsPage.php:209
+#: src/Admin/SettingsPage.php:268
 msgid "Buying enabled"
 msgstr "Satın alma etkin"
 
-#: src/Admin/SettingsPage.php:214
+#: src/Admin/SettingsPage.php:273
 msgid "Settings saved — product and page caches were purged."
 msgstr "Ayarlar kaydedildi — ürün ve sayfa önbellekleri temizlendi."
 
-#: src/Admin/SettingsPage.php:235
+#: src/Admin/SettingsPage.php:294
 msgid "Price hiding"
 msgstr "Fiyat gizleme"
 
-#: src/Admin/SettingsPage.php:236
+#: src/Admin/SettingsPage.php:295
 msgid ""
 "Server-side removal on every surface — storefront, Store API, REST, GraphQL,"
 " schema."
@@ -651,57 +627,57 @@ msgstr ""
 "Her yüzeyde sunucu tarafında kaldırma — mağaza, Store API, REST, GraphQL, "
 "Schema."
 
-#: src/Admin/SettingsPage.php:241
+#: src/Admin/SettingsPage.php:300
 msgid "Hide prices"
 msgstr "Fiyatları gizle"
 
-#: src/Admin/SettingsPage.php:242
+#: src/Admin/SettingsPage.php:301
 msgid "The master switch. Turning it off restores the normal store instantly."
 msgstr "Ana anahtar. Kapatmak normal mağazayı anında geri getirir."
 
-#: src/Admin/SettingsPage.php:245 src/Admin/SettingsPage.php:902
+#: src/Admin/SettingsPage.php:304 src/Admin/SettingsPage.php:961
 msgid "Audience"
 msgstr "Hedef kitle"
 
-#: src/Admin/SettingsPage.php:246
+#: src/Admin/SettingsPage.php:305
 msgid "Who sees the hidden-price experience."
 msgstr "Gizli fiyat deneyimini kimin göreceği."
 
-#: src/Admin/SettingsPage.php:249
+#: src/Admin/SettingsPage.php:308
 msgid "Everyone"
 msgstr "Herkes"
 
-#: src/Admin/SettingsPage.php:250
+#: src/Admin/SettingsPage.php:309
 msgid "Guests only — logged-in users see prices"
 msgstr "Yalnızca misafirler — giriş yapmış kullanıcılar fiyatları görür"
 
-#: src/Admin/SettingsPage.php:260
+#: src/Admin/SettingsPage.php:319
 msgid "Hidden price label"
 msgstr "Gizli fiyat etiketi"
 
-#: src/Admin/SettingsPage.php:261
+#: src/Admin/SettingsPage.php:320
 msgid "Shown wherever a price used to be."
 msgstr "Eskiden fiyatın bulunduğu her yerde gösterilir."
 
-#: src/Admin/SettingsPage.php:268
+#: src/Admin/SettingsPage.php:327
 msgid "Catalog mode & quote requests"
 msgstr "Katalog modu ve teklif talepleri"
 
-#: src/Admin/SettingsPage.php:269
+#: src/Admin/SettingsPage.php:328
 msgid "Replace buying with a spam-protected quote funnel."
 msgstr "Satın almayı spam korumalı bir teklif hunisiyle değiştirin."
 
-#: src/Admin/SettingsPage.php:275
+#: src/Admin/SettingsPage.php:334
 msgid "Removes add-to-cart everywhere and rejects Store API cart writes."
 msgstr ""
 "Sepete ekle düğmesini her yerden kaldırır ve Store API sepet yazma "
 "işlemlerini reddeder."
 
-#: src/Admin/SettingsPage.php:281
+#: src/Admin/SettingsPage.php:340
 msgid "Quote request form"
 msgstr "Teklif talebi formu"
 
-#: src/Admin/SettingsPage.php:282
+#: src/Admin/SettingsPage.php:341
 msgid ""
 "Button + form on product pages; also the [priceveil_form] shortcode. "
 "Requests become non-revenue Quote orders."
@@ -709,31 +685,31 @@ msgstr ""
 "Ürün sayfalarında düğme + form; ayrıca [priceveil_form] kısa kodu. Talepler"
 " gelir dışı Teklif siparişlerine dönüşür."
 
-#: src/Admin/SettingsPage.php:288
+#: src/Admin/SettingsPage.php:347
 msgid "Quote button label"
 msgstr "Teklif düğmesi etiketi"
 
-#: src/Admin/SettingsPage.php:296
+#: src/Admin/SettingsPage.php:355
 msgid "Notification email"
 msgstr "Bildirim e-postası"
 
-#: src/Admin/SettingsPage.php:297
+#: src/Admin/SettingsPage.php:356
 msgid "New requests land here — replies go straight to the customer."
 msgstr "Yeni talepler buraya gelir — yanıtlar doğrudan müşteriye gider."
 
-#: src/Admin/SettingsPage.php:304
+#: src/Admin/SettingsPage.php:363
 msgid "Save changes"
 msgstr "Değişiklikleri kaydet"
 
-#: src/Admin/SettingsPage.php:305
+#: src/Admin/SettingsPage.php:364
 msgid "Caches are purged automatically on save."
 msgstr "Önbellekler kaydetme sırasında otomatik olarak temizlenir."
 
-#: src/Admin/SettingsPage.php:378
+#: src/Admin/SettingsPage.php:437
 msgid "Turn quote requests into paid orders"
 msgstr "Teklif taleplerini ödenmiş siparişlere dönüştürün"
 
-#: src/Admin/SettingsPage.php:379
+#: src/Admin/SettingsPage.php:438
 msgid ""
 "Free hides your prices everywhere and fills your inbox with requests. Pro is"
 " what happens next: group pricing for your B2B customers, one-click priced "
@@ -744,39 +720,39 @@ msgstr ""
 "fiyatlandırması, tek tıkla fiyatlandırılmış teklifler ve ödenmiş bir "
 "siparişe dönüşen güvenli bir kabul bağlantısı."
 
-#: src/Admin/SettingsPage.php:380
+#: src/Admin/SettingsPage.php:439
 msgid "Get PriceVeil Pro"
 msgstr "PriceVeil Pro'yu edinin"
 
-#: src/Admin/SettingsPage.php:381 src/Admin/SettingsPage.php:469
+#: src/Admin/SettingsPage.php:440 src/Admin/SettingsPage.php:528
 msgid "14-day money-back guarantee"
 msgstr "14 günlük para iade garantisi"
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:445
 msgid "Quote #1042"
 msgstr "Teklif #1042"
 
-#: src/Admin/SettingsPage.php:386
+#: src/Admin/SettingsPage.php:445
 msgid "Valid 14 days"
 msgstr "14 gün geçerli"
 
-#: src/Admin/SettingsPage.php:389
+#: src/Admin/SettingsPage.php:448
 msgid "Total"
 msgstr "Toplam"
 
-#: src/Admin/SettingsPage.php:390
+#: src/Admin/SettingsPage.php:449
 msgid "Accept quote & pay"
 msgstr "Teklifi kabul et ve öde"
 
-#: src/Admin/SettingsPage.php:391
+#: src/Admin/SettingsPage.php:450
 msgid "Accepted — order paid"
 msgstr "Kabul edildi — sipariş ödendi"
 
-#: src/Admin/SettingsPage.php:396
+#: src/Admin/SettingsPage.php:455
 msgid "Customer groups & group pricing"
 msgstr "Müşteri grupları ve grup fiyatlandırması"
 
-#: src/Admin/SettingsPage.php:396
+#: src/Admin/SettingsPage.php:455
 msgid ""
 "Retail −10%, Market −20%, Wholesale −30%: each group logs in to its own "
 "prices — consistent across storefront, Store API, REST and GraphQL — and "
@@ -786,11 +762,11 @@ msgstr ""
 "yapar — mağaza, Store API, REST ve GraphQL genelinde tutarlı — ve doğrudan "
 "satın alır."
 
-#: src/Admin/SettingsPage.php:397
+#: src/Admin/SettingsPage.php:456
 msgid "Priced quotes, one click"
 msgstr "Fiyatlandırılmış teklifler, tek tıkla"
 
-#: src/Admin/SettingsPage.php:397
+#: src/Admin/SettingsPage.php:456
 msgid ""
 "Set line prices with WooCommerce's own editor, pick an expiry, hit Send. The"
 " customer accepts from a secure link and the quote becomes a payable order."
@@ -799,11 +775,11 @@ msgstr ""
 "geçerlilik tarihi seçin, Gönder'e basın. Müşteri güvenli bir bağlantıdan "
 "kabul eder ve teklif ödenebilir bir siparişe dönüşür."
 
-#: src/Admin/SettingsPage.php:398
+#: src/Admin/SettingsPage.php:457
 msgid "Targeting rules"
 msgstr "Hedefleme kuralları"
 
-#: src/Admin/SettingsPage.php:398
+#: src/Admin/SettingsPage.php:457
 msgid ""
 "Hide only chosen categories or products — or everything except them — and "
 "whitelist roles that always see prices."
@@ -811,11 +787,11 @@ msgstr ""
 "Yalnızca seçilen kategorileri veya ürünleri — ya da bunlar dışındaki her "
 "şeyi — gizleyin ve fiyatları her zaman gören rolleri beyaz listeye ekleyin."
 
-#: src/Admin/SettingsPage.php:399
+#: src/Admin/SettingsPage.php:458
 msgid "Multi-product quote lists"
 msgstr "Çok ürünlü teklif listeleri"
 
-#: src/Admin/SettingsPage.php:399
+#: src/Admin/SettingsPage.php:458
 msgid ""
 "Customers collect products into one request instead of sending one form per "
 "product. Fewer emails, bigger deals."
@@ -823,11 +799,11 @@ msgstr ""
 "Müşteriler her ürün için ayrı form göndermek yerine ürünleri tek bir talepte"
 " toplar. Daha az e-posta, daha büyük anlaşmalar."
 
-#: src/Admin/SettingsPage.php:400
+#: src/Admin/SettingsPage.php:459
 msgid "Expiry & reminders"
 msgstr "Geçerlilik ve hatırlatmalar"
 
-#: src/Admin/SettingsPage.php:400
+#: src/Admin/SettingsPage.php:459
 msgid ""
 "Quotes expire on the date you set; customers get a reminder 48 hours before."
 " No deal dies of silence."
@@ -835,11 +811,11 @@ msgstr ""
 "Teklifler belirlediğiniz tarihte sona erer; müşteriler 48 saat önce bir "
 "hatırlatma alır. Hiçbir anlaşma sessizlikten ölmez."
 
-#: src/Admin/SettingsPage.php:401
+#: src/Admin/SettingsPage.php:460
 msgid "Extra form fields"
 msgstr "Ek form alanları"
 
-#: src/Admin/SettingsPage.php:401
+#: src/Admin/SettingsPage.php:460
 msgid ""
 "Phone, company and VAT number on the quote form, each with its own required "
 "switch — qualified leads from the first message."
@@ -847,114 +823,114 @@ msgstr ""
 "Teklif formunda telefon, şirket ve VAT numarası, her biri kendi zorunlu "
 "anahtarıyla — ilk mesajdan itibaren nitelikli müşteri adayları."
 
-#: src/Admin/SettingsPage.php:411
+#: src/Admin/SettingsPage.php:470
 msgid ""
 "Leak-tested price hiding (storefront, Store API, REST, GraphQL, schema)"
 msgstr ""
 "Sızıntı testli fiyat gizleme (mağaza, Store API, REST, GraphQL, Schema)"
 
-#: src/Admin/SettingsPage.php:412
+#: src/Admin/SettingsPage.php:471
 msgid "Catalog mode with Store API write rejection"
 msgstr "Store API yazma reddi ile katalog modu"
 
-#: src/Admin/SettingsPage.php:413
+#: src/Admin/SettingsPage.php:472
 msgid "Quote request form + email notification"
 msgstr "Teklif talebi formu + e-posta bildirimi"
 
-#: src/Admin/SettingsPage.php:414
+#: src/Admin/SettingsPage.php:473
 msgid "Coverage panel + WP-CLI selftest"
 msgstr "Kapsam paneli + WP-CLI otomatik testi"
 
-#: src/Admin/SettingsPage.php:415
+#: src/Admin/SettingsPage.php:474
 msgid "Hide for everyone or guests only"
 msgstr "Herkes için veya yalnızca misafirler için gizleyin"
 
-#: src/Admin/SettingsPage.php:416
+#: src/Admin/SettingsPage.php:475
 msgid "Customer groups with percentage pricing"
 msgstr "Yüzde fiyatlandırmalı müşteri grupları"
 
-#: src/Admin/SettingsPage.php:417
+#: src/Admin/SettingsPage.php:476
 msgid "Category / product / role targeting rules"
 msgstr "Kategori / ürün / rol hedefleme kuralları"
 
-#: src/Admin/SettingsPage.php:418
+#: src/Admin/SettingsPage.php:477
 msgid "Send priced quotes with expiry dates"
 msgstr "Geçerlilik tarihli fiyatlandırılmış teklifler gönderin"
 
-#: src/Admin/SettingsPage.php:419
+#: src/Admin/SettingsPage.php:478
 msgid "Customer accept / reject → payable order"
 msgstr "Müşteri kabul eder / reddeder → ödenebilir sipariş"
 
-#: src/Admin/SettingsPage.php:420
+#: src/Admin/SettingsPage.php:479
 msgid "Automatic instant quotes (auto-priced, auto-emailed)"
 msgstr ""
 "Otomatik anlık teklifler (otomatik fiyatlandırılır, otomatik e-postalanır)"
 
-#: src/Admin/SettingsPage.php:421
+#: src/Admin/SettingsPage.php:480
 msgid "Quote reminders before expiry"
 msgstr "Geçerlilik sona ermeden teklif hatırlatmaları"
 
-#: src/Admin/SettingsPage.php:422
+#: src/Admin/SettingsPage.php:481
 msgid "My Account “Quotes” page"
 msgstr "Hesabım “Teklifler” sayfası"
 
-#: src/Admin/SettingsPage.php:423
+#: src/Admin/SettingsPage.php:482
 msgid "Multi-product quote list"
 msgstr "Çoklu ürün teklif listesi"
 
-#: src/Admin/SettingsPage.php:424
+#: src/Admin/SettingsPage.php:483
 msgid "Extra form fields (phone, company, VAT)"
 msgstr "Ek form alanları (telefon, şirket, VAT)"
 
-#: src/Admin/SettingsPage.php:426
+#: src/Admin/SettingsPage.php:485
 msgid "Feature"
 msgstr "Özellik"
 
-#: src/Admin/SettingsPage.php:426
+#: src/Admin/SettingsPage.php:485
 msgid "Free"
 msgstr "Ücretsiz"
 
-#: src/Admin/SettingsPage.php:426
+#: src/Admin/SettingsPage.php:485
 msgid "Pro"
 msgstr "Pro"
 
-#: src/Admin/SettingsPage.php:450
+#: src/Admin/SettingsPage.php:509
 msgid "Simple pricing"
 msgstr "Basit fiyatlandırma"
 
-#: src/Admin/SettingsPage.php:454
+#: src/Admin/SettingsPage.php:513
 msgid "Single site"
 msgstr "Tek site"
 
-#: src/Admin/SettingsPage.php:454 src/Admin/SettingsPage.php:455 src/Admin/SettingsPage.php:456
+#: src/Admin/SettingsPage.php:513 src/Admin/SettingsPage.php:514 src/Admin/SettingsPage.php:515
 msgid "per year"
 msgstr "yıllık"
 
-#: src/Admin/SettingsPage.php:455
+#: src/Admin/SettingsPage.php:514
 msgid "Up to 5 sites"
 msgstr "5 siteye kadar"
 
-#: src/Admin/SettingsPage.php:456
+#: src/Admin/SettingsPage.php:515
 msgid "Up to 20 sites"
 msgstr "20 siteye kadar"
 
-#: src/Admin/SettingsPage.php:462
+#: src/Admin/SettingsPage.php:521
 msgid "Best value"
 msgstr "En iyi değer"
 
-#: src/Admin/SettingsPage.php:467
+#: src/Admin/SettingsPage.php:526
 msgid "Every Pro feature"
 msgstr "Tüm Pro özellikleri"
 
-#: src/Admin/SettingsPage.php:468
+#: src/Admin/SettingsPage.php:527
 msgid "Updates & priority support"
 msgstr "Güncellemeler ve öncelikli destek"
 
-#: src/Admin/SettingsPage.php:471
+#: src/Admin/SettingsPage.php:530
 msgid "Get Pro"
 msgstr "Pro'yu Al"
 
-#: src/Admin/SettingsPage.php:475
+#: src/Admin/SettingsPage.php:534
 msgid ""
 "Not for you? Every licence comes with a no-questions 14-day money-back "
 "guarantee. Keep using the free version — it stays fully functional either "
@@ -964,15 +940,15 @@ msgstr ""
 "garantisiyle gelir. Ücretsiz sürümü kullanmaya devam edin — her iki durumda "
 "da tamamen işlevsel kalır."
 
-#: src/Admin/SettingsPage.php:478
+#: src/Admin/SettingsPage.php:537
 msgid "Purchase FAQ"
 msgstr "Satın Alma SSS"
 
-#: src/Admin/SettingsPage.php:481
+#: src/Admin/SettingsPage.php:540
 msgid "What happens to my settings and quotes when I upgrade?"
 msgstr "Yükseltme yaptığımda ayarlarıma ve tekliflerime ne olur?"
 
-#: src/Admin/SettingsPage.php:482
+#: src/Admin/SettingsPage.php:541
 msgid ""
 "Everything carries over. Pro installs alongside your data — settings, "
 "existing quote orders and labels stay exactly as they are; the free plugin "
@@ -982,11 +958,11 @@ msgstr ""
 "teklif siparişleri ve etiketler olduğu gibi kalır; ücretsiz eklenti otomatik"
 " olarak devreden çekilir."
 
-#: src/Admin/SettingsPage.php:485
+#: src/Admin/SettingsPage.php:544
 msgid "What if I let the licence expire?"
 msgstr "Lisansımın süresi dolmasına izin verirsem ne olur?"
 
-#: src/Admin/SettingsPage.php:486
+#: src/Admin/SettingsPage.php:545
 msgid ""
 "Pro features stop, updates stop, but nothing breaks: hiding, catalog mode "
 "and quote collection keep working exactly like the free version, and your "
@@ -996,19 +972,19 @@ msgstr ""
 " gizleme, katalog modu ve teklif toplama tıpkı ücretsiz sürüm gibi çalışmaya"
 " devam eder ve verilerinize dokunulmaz."
 
-#: src/Admin/SettingsPage.php:489
+#: src/Admin/SettingsPage.php:548
 msgid "Do you charge per quote or per order?"
 msgstr "Teklif başına mı yoksa sipariş başına mı ücret alıyorsunuz?"
 
-#: src/Admin/SettingsPage.php:490
+#: src/Admin/SettingsPage.php:549
 msgid "No. Flat yearly licence, unlimited products, quotes and customers."
 msgstr "Hayır. Sabit yıllık lisans, sınırsız ürün, teklif ve müşteri."
 
-#: src/Admin/SettingsPage.php:493
+#: src/Admin/SettingsPage.php:552
 msgid "Is Pro compatible with my theme, HPOS and block themes?"
 msgstr "Pro; temam, HPOS ve blok temalarla uyumlu mu?"
 
-#: src/Admin/SettingsPage.php:494
+#: src/Admin/SettingsPage.php:553
 msgid ""
 "Yes — Pro uses the same leak-tested engine as free (verified on Storefront, "
 "Astra, Kadence, GeneratePress, OceanWP, Botiga, Flatsome, Elementor and the "
@@ -1018,11 +994,11 @@ msgstr ""
 "(Storefront, Astra, Kadence, GeneratePress, OceanWP, Botiga, Flatsome, "
 "Elementor ve blok temalarında doğrulanmıştır) ve tamamen HPOS uyumludur."
 
-#: src/Admin/SettingsPage.php:497
+#: src/Admin/SettingsPage.php:556
 msgid "How do I get support?"
 msgstr "Nasıl destek alırım?"
 
-#: src/Admin/SettingsPage.php:498
+#: src/Admin/SettingsPage.php:557
 msgid ""
 "Pro licences include priority email support with a real human. Free users "
 "are welcome on the wordpress.org forum."
@@ -1030,7 +1006,7 @@ msgstr ""
 "Pro lisanslar, gerçek bir insanla öncelikli e-posta desteği içerir. Ücretsiz"
 " kullanıcılar wordpress.org forumunda memnuniyetle karşılanır."
 
-#: src/Admin/SettingsPage.php:508
+#: src/Admin/SettingsPage.php:567
 msgid ""
 "Every quote request you answer by hand is a sale waiting on you. Pro answers"
 " it in one click."
@@ -1038,23 +1014,23 @@ msgstr ""
 "Elle yanıtladığınız her teklif talebi, sizi bekleyen bir satıştır. Pro, onu "
 "tek tıklamayla yanıtlar."
 
-#: src/Admin/SettingsPage.php:509
+#: src/Admin/SettingsPage.php:568
 msgid "Upgrade now"
 msgstr "Şimdi yükseltin"
 
-#: src/Admin/SettingsPage.php:1075
+#: src/Admin/SettingsPage.php:1134
 msgid "Protected automatically"
 msgstr "Otomatik olarak korunur"
 
-#: src/Admin/SettingsPage.php:1082
+#: src/Admin/SettingsPage.php:1141
 msgid "Check manually"
 msgstr "Manuel olarak kontrol edin"
 
-#: src/Admin/SettingsPage.php:1091
+#: src/Admin/SettingsPage.php:1150
 msgid "Detected SEO / schema plugins:"
 msgstr "Algılanan SEO / Schema eklentileri:"
 
-#: src/Admin/SettingsPage.php:1093
+#: src/Admin/SettingsPage.php:1152
 msgid ""
 "re-verifies every server-reachable surface after each WooCommerce update and"
 " fails loudly on any leak."
@@ -1099,7 +1075,7 @@ msgstr ""
 "sayfa asla fiyat içermez; tek risk etkinleştirmeden ÖNCE hazırlanan "
 "önbellektir — etkinleştirdikten sonra bir kez temizleyin."
 
-#: src/Health/Scanner.php:42
+#: src/Health/Scanner.php:46
 msgid ""
 "Storefront price HTML: single product, shop loop, related, grouped, variable"
 " ranges and the inline variation JSON."
@@ -1107,7 +1083,7 @@ msgstr ""
 "Mağaza fiyat HTML'i: tekil ürün, mağaza döngüsü, ilgili, gruplu, değişken "
 "aralıklar ve satır içi varyasyon JSON'u."
 
-#: src/Health/Scanner.php:43
+#: src/Health/Scanner.php:47
 msgid ""
 "Store API (block themes): product prices, price_html, collection price-range"
 " and cart totals — numeric fields included."
@@ -1115,7 +1091,7 @@ msgstr ""
 "Store API (blok temalar): ürün fiyatları, price_html, koleksiyon fiyat "
 "aralığı ve sepet toplamları — sayısal alanlar dahil."
 
-#: src/Health/Scanner.php:44
+#: src/Health/Scanner.php:48
 msgid ""
 "Structured data: WooCommerce core JSON-LD offers, plus Rank Math, Yoast, All"
 " in One SEO and SASWP product schema."
@@ -1123,11 +1099,11 @@ msgstr ""
 "Yapılandırılmış veri: WooCommerce çekirdek JSON-LD teklifleri, ayrıca Rank "
 "Math, Yoast, All in One SEO ve SASWP ürün Schema'sı."
 
-#: src/Health/Scanner.php:46
+#: src/Health/Scanner.php:51
 msgid "GraphQL (WPGraphQL / WooGraphQL) product price fields."
 msgstr "GraphQL (WPGraphQL / WooGraphQL) ürün fiyat alanları."
 
-#: src/Health/Scanner.php:47
+#: src/Health/Scanner.php:52
 msgid ""
 "Cart, mini-cart and checkout price output; quote-order emails and My Account"
 " views."
@@ -1135,7 +1111,7 @@ msgstr ""
 "Sepet, mini sepet ve ödeme fiyat çıktısı; teklif siparişi e-postaları ve "
 "Hesabım görünümleri."
 
-#: src/Health/Scanner.php:48
+#: src/Health/Scanner.php:53
 msgid ""
 "Catalog mode: add-to-cart removed and Store API cart writes rejected while "
 "quoting is on."
@@ -1143,7 +1119,7 @@ msgstr ""
 "Katalog modu: teklif özelliği açıkken sepete ekle kaldırılır ve Store API "
 "sepet yazma işlemleri reddedilir."
 
-#: src/Health/Scanner.php:59
+#: src/Health/Scanner.php:64
 msgid ""
 "Product feed plugins (CTX Feed, Google Product Feed, Merchant integrations) "
 "export prices on purpose — disable product feeds while in quote mode."
@@ -1152,7 +1128,7 @@ msgstr ""
 "entegrasyonları) fiyatları bilerek dışa aktarır — teklif modundayken ürün "
 "beslemelerini devre dışı bırakın."
 
-#: src/Health/Scanner.php:60
+#: src/Health/Scanner.php:65
 msgid ""
 "Theme or custom code that calls $product->get_price() directly bypasses "
 "display filters — check custom templates once."
@@ -1160,7 +1136,7 @@ msgstr ""
 "Doğrudan $product->get_price() çağıran tema veya özel kod, görüntüleme "
 "filtrelerini atlar — özel şablonları bir kez kontrol edin."
 
-#: src/Health/Scanner.php:61
+#: src/Health/Scanner.php:66
 msgid ""
 "Page-builder or object caches can re-serve markup rendered before activation"
 " — purge them once after enabling."
@@ -1169,14 +1145,14 @@ msgstr ""
 "işaretlemeyi yeniden sunabilir — etkinleştirdikten sonra bir kez temizleyin."
 
 #. translators: %s: plugin name
-#: src/Health/Scanner.php:81
+#: src/Health/Scanner.php:86
 msgid "Third-party schema: %s detected — price/offers actively stripped."
 msgstr ""
 "Üçüncü taraf Schema: %s algılandı — fiyat/teklifler etkin şekilde "
 "kaldırılıyor."
 
 #. translators: %s: plugin name
-#: src/Health/Scanner.php:83
+#: src/Health/Scanner.php:88
 msgid ""
 "Third-party schema: %s detected — NOT auto-stripped; verify its product "
 "schema manually."
@@ -1196,19 +1172,19 @@ msgid_plural "Quote Sent <span class=\"count\">(%s)</span>"
 msgstr[0] "Teklif Gönderildi <span class=\"count\">(%s)</span>"
 msgstr[1] "Teklif Gönderildi <span class=\"count\">(%s)</span>"
 
-#: src/Admin/SettingsPage.php:836
+#: src/Admin/SettingsPage.php:895
 msgid "Status"
 msgstr "Durum"
 
-#: src/Admin/SettingsPage.php:835 src/Quote/RequestForm.php:627
+#: src/Admin/SettingsPage.php:894 src/Quote/RequestForm.php:627
 msgid "Products"
 msgstr "Ürünler"
 
-#: src/Admin/SettingsPage.php:554
+#: src/Admin/SettingsPage.php:613
 msgid "Product"
 msgstr "Ürün"
 
-#: src/Admin/SettingsPage.php:701
+#: src/Admin/SettingsPage.php:760
 msgid "Qty"
 msgstr "Miktar"
 
@@ -1352,7 +1328,7 @@ msgstr ""
 msgid "Price on request"
 msgstr "Fiyat için teklif isteyin"
 
-#: src/Admin/SettingsPage.php:910 src/Support/Settings.php:80
+#: src/Admin/SettingsPage.php:969 src/Support/Settings.php:80
 msgid "Request a quote"
 msgstr "Teklif iste"
 
@@ -1415,7 +1391,7 @@ msgstr[1] "Teklif Reddedildi <span class=\"count\">(%s)</span>"
 msgid "Review the request"
 msgstr "Talebi görüntüle"
 
-#: src/Admin/SettingsPage.php:768
+#: src/Admin/SettingsPage.php:827
 msgid "New"
 msgstr "Yeni"
 
@@ -1439,677 +1415,677 @@ msgstr "Bu eklentiyi şu dilde göster"
 msgid "Set"
 msgstr "Uygula"
 
-#: src/Admin/SettingsPage.php:515
+#: src/Admin/SettingsPage.php:574
 msgid "Eren Labs Store Suite"
 msgstr "Eren Labs Mağaza Paketi"
 
-#: src/Admin/SettingsPage.php:521 src/Admin/SettingsPage.php:1013 src/Admin/SettingsPage.php:1062
+#: src/Admin/SettingsPage.php:580 src/Admin/SettingsPage.php:1072 src/Admin/SettingsPage.php:1121
 msgid "Get the Store Suite"
 msgstr "Mağaza Paketini alın"
 
-#: src/Admin/SettingsPage.php:936
+#: src/Admin/SettingsPage.php:995
 msgid "You have this"
 msgstr "Bu sizde var"
 
-#: src/Admin/SettingsPage.php:519
+#: src/Admin/SettingsPage.php:578
 msgid "%1$s a year, all six, one site. Bought separately: %2$s."
 msgstr "Yılda %1$s; altısı birden, tek site. Ayrı ayrı alınsa: %2$s."
 
-#: src/Admin/SettingsPage.php:594 src/Admin/SettingsPage.php:667 src/Admin/SettingsPage.php:733
-#: src/Admin/SettingsPage.php:801 src/Admin/SettingsPage.php:869 src/Admin/SettingsPage.php:938
+#: src/Admin/SettingsPage.php:653 src/Admin/SettingsPage.php:726 src/Admin/SettingsPage.php:792
+#: src/Admin/SettingsPage.php:860 src/Admin/SettingsPage.php:928 src/Admin/SettingsPage.php:997
 msgid "%s on its own"
 msgstr "tek başına %s"
 
-#: src/Admin/SettingsPage.php:1015
+#: src/Admin/SettingsPage.php:1074
 msgid "14-day money-back guarantee. Cancel renewal any time."
 msgstr "14 gün koşulsuz iade garantisi. Yenilemeyi dilediğiniz zaman iptal edin."
 
-#: src/Admin/SettingsPage.php:523
+#: src/Admin/SettingsPage.php:582
 msgid "14-day refund. Cancel any time."
 msgstr "14 gün içinde iade. Dilediğiniz zaman iptal edin."
 
-#: src/Admin/SettingsPage.php:549
+#: src/Admin/SettingsPage.php:608
 msgid "3 counters"
 msgstr "3 sayım görevlisi"
 
-#: src/Admin/SettingsPage.php:897
+#: src/Admin/SettingsPage.php:956
 msgid "3 groups"
 msgstr "3 grup"
 
-#: src/Admin/SettingsPage.php:794
+#: src/Admin/SettingsPage.php:853
 msgid "32 of 214 variations match. A row a teammate changed after your run is skipped, never clobbered."
 msgstr "214 varyasyonun 32’si eşleşiyor. Siz çalıştırdıktan sonra bir ekip arkadaşınızın değiştirdiği satır atlanır, asla ezilmez."
 
-#: src/Admin/SettingsPage.php:623
+#: src/Admin/SettingsPage.php:682
 msgid "4 lines"
 msgstr "4 satır"
 
-#: src/Admin/SettingsPage.php:878
+#: src/Admin/SettingsPage.php:937
 msgid "A category you made yourself is never adopted or overwritten, and removing the generator leaves the pages as normal categories you own"
 msgstr "Kendi oluşturduğunuz bir kategori asla sahiplenilmez ya da üzerine yazılmaz; üreteci kaldırdığınızda sayfalar size ait normal kategoriler olarak kalır"
 
-#: src/Admin/SettingsPage.php:736
+#: src/Admin/SettingsPage.php:795
 msgid "A cloud till bills every month, per register, forever — and keeps your sales somewhere else. This one runs inside your own WordPress, and every sale is an ordinary WooCommerce order."
 msgstr "Bulut kasa her ay, her kasa başına, sonsuza kadar fatura keser — ve satışlarınızı başka bir yerde tutar. Bu kasa sizin WordPress’inizin içinde çalışır ve her satış sıradan bir WooCommerce siparişidir."
 
-#: src/Admin/SettingsPage.php:741
+#: src/Admin/SettingsPage.php:800
 msgid "A counter price separate from your website price, plus a library of ready-made discount campaigns"
 msgstr "Web sitesi fiyatınızdan ayrı bir kasa fiyatı ve hazır indirim kampanyalarından oluşan bir kitaplık"
 
-#: src/Admin/SettingsPage.php:670
+#: src/Admin/SettingsPage.php:729
 msgid "A margin report is only as honest as the cost behind it. Purchase orders, part deliveries and freight all move that number, and a spreadsheet loses track of it by the second delivery."
 msgstr "Bir kâr marjı raporu, arkasındaki maliyet kadar dürüsttür. Satın alma siparişleri, kısmi teslimatlar ve navlun bu sayıyı oynatır; bir hesap tablosu ikinci teslimatta izini kaybeder."
 
-#: src/Admin/SettingsPage.php:862
+#: src/Admin/SettingsPage.php:921
 msgid "A page for every combination worth ranking. Empty ones are skipped, so no thin page ever ships."
 msgstr "Sıralamaya değer her kombinasyon için bir sayfa. Boş olanlar atlanır, böylece içi boş bir sayfa asla yayına çıkmaz."
 
-#: src/Admin/SettingsPage.php:742
+#: src/Admin/SettingsPage.php:801
 msgid "A partial payment books the remainder to the customer’s account, with the balance, aging and reminders carried for you"
 msgstr "Kısmi ödeme, kalanı müşterinin hesabına yazar; bakiye, yaşlandırma ve hatırlatmalar sizin için takip edilir"
 
-#: src/Admin/SettingsPage.php:745
+#: src/Admin/SettingsPage.php:804
 msgid "A physical counter that should not need a second system."
 msgstr "İkinci bir sisteme ihtiyaç duymaması gereken fiziksel bir satış noktası."
 
-#: src/Admin/SettingsPage.php:874
+#: src/Admin/SettingsPage.php:933
 msgid "A real category page for every attribute combination worth ranking"
 msgstr "Sıralamaya değer her öznitelik kombinasyonu için gerçek bir kategori sayfası"
 
-#: src/Admin/SettingsPage.php:829
+#: src/Admin/SettingsPage.php:888
 msgid "AND"
 msgstr "VE"
 
-#: src/Admin/SettingsPage.php:904
+#: src/Admin/SettingsPage.php:963
 msgid "Action"
 msgstr "İşlem"
 
-#: src/Admin/SettingsPage.php:441
+#: src/Admin/SettingsPage.php:500
 msgid "Activate in WordPress"
 msgstr "WordPress’te etkinleştirin"
 
-#: src/Admin/SettingsPage.php:915 src/Admin/SettingsPage.php:920 src/Admin/SettingsPage.php:925
+#: src/Admin/SettingsPage.php:974 src/Admin/SettingsPage.php:979 src/Admin/SettingsPage.php:984
 msgid "Add to cart"
 msgstr "Sepete ekle"
 
-#: src/Admin/SettingsPage.php:1007
+#: src/Admin/SettingsPage.php:1066
 msgid "All six plugins, every Pro feature"
 msgstr "Altı eklentinin tamamı, her Pro özellik"
 
-#: src/Admin/SettingsPage.php:1010
+#: src/Admin/SettingsPage.php:1069
 msgid "Automatic updates and priority support"
 msgstr "Otomatik güncellemeler ve öncelikli destek"
 
-#: src/Admin/SettingsPage.php:807
+#: src/Admin/SettingsPage.php:866
 msgid "Before a single value is saved, the run snapshots every field it is about to touch"
 msgstr "Tek bir değer kaydedilmeden önce, çalışma dokunacağı her alanın anlık görüntüsünü alır"
 
-#: src/Admin/SettingsPage.php:550
+#: src/Admin/SettingsPage.php:609
 msgid "Blind count"
 msgstr "Kör sayım"
 
-#: src/Admin/SettingsPage.php:787
+#: src/Admin/SettingsPage.php:846
 msgid "Blue / M — edited by Ayşe"
 msgstr "Mavi / M — Ayşe düzenledi"
 
-#: src/Admin/SettingsPage.php:782
+#: src/Admin/SettingsPage.php:841
 msgid "Blue / S"
 msgstr "Mavi / S"
 
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1051
 msgid "Bought separately"
 msgstr "Ayrı ayrı alınsa"
 
-#: src/Admin/SettingsPage.php:803
+#: src/Admin/SettingsPage.php:862
 msgid "Build and bulk-edit variations without touching them one at a time."
 msgstr "Varyasyonları tek tek elle düzenlemeden oluşturun ve toplu düzenleyin."
 
-#: src/Admin/SettingsPage.php:1021
+#: src/Admin/SettingsPage.php:1080
 msgid "Buy once"
 msgstr "Bir kez satın alın"
 
-#: src/Admin/SettingsPage.php:719
+#: src/Admin/SettingsPage.php:778
 msgid "Cash 50.00 + Card 29.97"
 msgstr "Nakit 50,00 + Kart 29,97"
 
-#: src/Admin/SettingsPage.php:739
+#: src/Admin/SettingsPage.php:798
 msgid "Cash register with opening float, cash-ins and expenses; close the day against a counted total"
 msgstr "Açılış kasası, kasa girişleri ve giderleriyle kasa yönetimi; günü sayılan toplamla kapatın"
 
-#: src/Admin/SettingsPage.php:757
+#: src/Admin/SettingsPage.php:816
 msgid "Catalog Bulk Editor"
 msgstr "Katalog Toplu Düzenleyici"
 
-#: src/Admin/SettingsPage.php:813
+#: src/Admin/SettingsPage.php:872
 msgid "Catalogues where one product means twenty rows."
 msgstr "Bir ürünün yirmi satır demek olduğu kataloglar."
 
-#: src/Admin/SettingsPage.php:881
+#: src/Admin/SettingsPage.php:940
 msgid "Catalogues with attributes people actually search by."
 msgstr "İnsanların gerçekten arattığı özniteliklere sahip kataloglar."
 
-#: src/Admin/SettingsPage.php:806
+#: src/Admin/SettingsPage.php:865
 msgid "Change price, cost, stock, tax, taxonomy and text across everything matching your filters, with an exact preview first"
 msgstr "Filtrelerinize uyan her şeyde fiyatı, maliyeti, stoğu, vergiyi, taksonomiyi ve metni değiştirin — önce birebir önizlemeyle"
 
-#: src/Admin/SettingsPage.php:804
+#: src/Admin/SettingsPage.php:863
 msgid "Changing four hundred variation prices by hand is a day of work and one wrong click from a disaster. The dangerous part is not making the edit — it is not being able to take it back."
 msgstr "Dört yüz varyasyon fiyatını elle değiştirmek bir günlük iştir ve felakete tek yanlış tık uzaklıktadır. Tehlikeli olan düzenlemeyi yapmak değil — onu geri alamamaktır."
 
-#: src/Admin/SettingsPage.php:828
+#: src/Admin/SettingsPage.php:887
 msgid "Colour is Red"
 msgstr "Renk: Kırmızı"
 
-#: src/Admin/SettingsPage.php:876
+#: src/Admin/SettingsPage.php:935
 msgid "Combinations with no products are skipped, so you never ship a thin page"
 msgstr "Ürünü olmayan kombinasyonlar atlanır, böylece içi boş bir sayfa yayınlamazsınız"
 
-#: src/Admin/SettingsPage.php:573 src/Admin/SettingsPage.php:646 src/Admin/SettingsPage.php:714
+#: src/Admin/SettingsPage.php:632 src/Admin/SettingsPage.php:705 src/Admin/SettingsPage.php:773
 msgid "Cotton Tee — S"
 msgstr "Pamuklu Tişört — S"
 
-#: src/Admin/SettingsPage.php:601
+#: src/Admin/SettingsPage.php:660
 msgid "Count box by box across several passes, or book a delivery straight into stock with receiving mode"
 msgstr "Birkaç turda kutu kutu sayın ya da mal kabul kipiyle bir teslimatı doğrudan stoğa işleyin"
 
-#: src/Admin/SettingsPage.php:596
+#: src/Admin/SettingsPage.php:655
 msgid "Count your shelves and reconcile what you find against what WooCommerce thinks."
 msgstr "Raflarınızı sayın ve bulduğunuzu WooCommerce’in bildiğiyle karşılaştırın."
 
-#: src/Admin/SettingsPage.php:556
+#: src/Admin/SettingsPage.php:615
 msgid "Counted"
 msgstr "Sayılan"
 
-#: src/Admin/SettingsPage.php:695
+#: src/Admin/SettingsPage.php:754
 msgid "Counter price"
 msgstr "Kasa fiyatı"
 
-#: src/Admin/SettingsPage.php:943
+#: src/Admin/SettingsPage.php:1002
 msgid "Customer groups with their own pricing, consistent across storefront, Store API, REST and GraphQL"
 msgstr "Kendi fiyatlandırması olan müşteri grupları; vitrinde, Store API’de, REST’te ve GraphQL’de tutarlı"
 
-#: src/Admin/SettingsPage.php:446
+#: src/Admin/SettingsPage.php:505
 msgid "Customer groups, priced quotes with expiry, the targeting rules and the extra form fields show up in this menu."
 msgstr "Müşteri grupları, son tarihli fiyatlı teklifler, hedefleme kuralları ve ek form alanları bu menüde belirir."
 
-#: src/Admin/SettingsPage.php:946
+#: src/Admin/SettingsPage.php:1005
 msgid "Customers collect several products into one request instead of sending a form per product"
 msgstr "Müşteriler her ürün için ayrı form göndermek yerine birkaç ürünü tek bir talepte toplar"
 
-#: src/Admin/SettingsPage.php:557
+#: src/Admin/SettingsPage.php:616
 msgid "Diff"
 msgstr "Fark"
 
-#: src/Admin/SettingsPage.php:1036
+#: src/Admin/SettingsPage.php:1095
 msgid "Do I have to install all six?"
 msgstr "Altısını da kurmak zorunda mıyım?"
 
-#: src/Admin/SettingsPage.php:760
+#: src/Admin/SettingsPage.php:819
 msgid "Dresses"
 msgstr "Elbiseler"
 
-#: src/Admin/SettingsPage.php:622
+#: src/Admin/SettingsPage.php:681
 msgid "Due 12 Sep"
 msgstr "Termin 12 Eyl"
 
-#: src/Admin/SettingsPage.php:1029
+#: src/Admin/SettingsPage.php:1088
 msgid "Each plugin activates itself"
 msgstr "Her eklenti kendini etkinleştirir"
 
-#: src/Admin/SettingsPage.php:660
+#: src/Admin/SettingsPage.php:719
 msgid "Each receipt re-blends the weighted-average cost, so margin is measured against what you really paid."
 msgstr "Her mal kabul, ağırlıklı ortalama maliyeti yeniden harmanlar; böylece kâr marjı gerçekte ödediğinize göre ölçülür."
 
-#: src/Admin/SettingsPage.php:970
+#: src/Admin/SettingsPage.php:1029
 msgid "Enter the key once. Every Suite plugin already installed activates itself from it, and so does the next one you install."
 msgstr "Anahtarı bir kez girin. Kurulu olan her Store Suite eklentisi kendini bu anahtarla etkinleştirir; sonra kuracağınız da öyle."
 
-#: src/Admin/SettingsPage.php:602
+#: src/Admin/SettingsPage.php:661
 msgid "Every apply keeps a restore point: browse the whole history and roll back to any of them, not just the last one"
 msgstr "Her uygulama bir geri yükleme noktası bırakır: tüm geçmişe göz atın ve yalnızca sonuncusuna değil, herhangi birine geri dönün"
 
-#: src/Admin/SettingsPage.php:962
+#: src/Admin/SettingsPage.php:1021
 msgid "Every one of them reads and writes WooCommerce’s own products, orders and stock. Nothing is copied into a second system, and nothing stops working if you switch one off."
 msgstr "Hepsi WooCommerce’in kendi ürünlerini, siparişlerini ve stoğunu okur ve yazar. Hiçbir şey ikinci bir sisteme kopyalanmaz ve birini kapattığınızda hiçbir şey çalışmayı bırakmaz."
 
-#: src/Admin/SettingsPage.php:597
+#: src/Admin/SettingsPage.php:656
 msgid "Every shop’s stock number drifts. The question is never whether it is wrong — it is by how much, on which shelf, and whether the correction can be undone when somebody counts the same box twice."
 msgstr "Her mağazanın stok sayısı kayar. Soru asla yanlış olup olmadığı değil — ne kadar yanlış olduğu, hangi rafta olduğu ve aynı kutuyu biri iki kez saydığında düzeltmenin geri alınıp alınamayacağıdır."
 
-#: src/Admin/SettingsPage.php:740
+#: src/Admin/SettingsPage.php:799
 msgid "Exchange and return at the counter without doing the arithmetic by hand"
 msgstr "Kasada değişim ve iade — hesabı elle yapmadan"
 
-#: src/Admin/SettingsPage.php:834
+#: src/Admin/SettingsPage.php:893
 msgid "Generated page"
 msgstr "Üretilen sayfa"
 
-#: src/Admin/SettingsPage.php:445
+#: src/Admin/SettingsPage.php:504
 msgid "Groups and quoting appear"
 msgstr "Gruplar ve teklif verme belirir"
 
-#: src/Admin/SettingsPage.php:908
+#: src/Admin/SettingsPage.php:967
 msgid "Guest"
 msgstr "Ziyaretçi"
 
-#: src/Admin/SettingsPage.php:896
+#: src/Admin/SettingsPage.php:955
 msgid "Hidden for guests"
 msgstr "Ziyaretçilere gizli"
 
-#: src/Admin/SettingsPage.php:945
+#: src/Admin/SettingsPage.php:1004
 msgid "Hide only chosen categories or products, or everything except them, and whitelist the roles that always see prices"
 msgstr "Yalnızca seçtiğiniz kategorileri ya da ürünleri gizleyin veya onlar dışındaki her şeyi; fiyatları her zaman görecek rolleri beyaz listeye alın"
 
-#: src/Admin/SettingsPage.php:940
+#: src/Admin/SettingsPage.php:999
 msgid "Hide prices from the public and take quote requests instead."
 msgstr "Fiyatları herkese kapatın, yerine teklif talebi alın."
 
-#: src/Admin/SettingsPage.php:1018
+#: src/Admin/SettingsPage.php:1077
 msgid "How it works"
 msgstr "Nasıl çalışır"
 
-#: src/Admin/SettingsPage.php:1044
+#: src/Admin/SettingsPage.php:1103
 msgid "How many sites does one Suite key cover?"
 msgstr "Bir Store Suite anahtarı kaç siteyi kapsar?"
 
-#: src/Admin/SettingsPage.php:958
+#: src/Admin/SettingsPage.php:1017
 msgid "How they fit together"
 msgstr "Birlikte nasıl çalışırlar"
 
-#: src/Admin/SettingsPage.php:1040
+#: src/Admin/SettingsPage.php:1099
 msgid "I already bought one of them. What now?"
 msgstr "Birini zaten satın aldım. Şimdi ne olacak?"
 
-#: src/Admin/SettingsPage.php:809
+#: src/Admin/SettingsPage.php:868
 msgid "If a teammate edited a row after your run, undo skips exactly that row: nothing newer is ever lost"
 msgstr "Siz çalıştırdıktan sonra bir ekip arkadaşınız bir satırı düzenlediyse, geri alma tam olarak o satırı atlar: daha yeni hiçbir şey kaybolmaz"
 
-#: src/Admin/SettingsPage.php:965
+#: src/Admin/SettingsPage.php:1024
 msgid "Install only what you need"
 msgstr "Yalnızca ihtiyacınız olanı kurun"
 
-#: src/Admin/SettingsPage.php:627 src/Admin/SettingsPage.php:700
+#: src/Admin/SettingsPage.php:686 src/Admin/SettingsPage.php:759
 msgid "Item"
 msgstr "Ürün"
 
-#: src/Admin/SettingsPage.php:603
+#: src/Admin/SettingsPage.php:662
 msgid "Let staff count without admin access, see who counted what, and require approval before anything touches live stock"
 msgstr "Personel yönetici erişimi olmadan saysın, kimin ne saydığını görün ve canlı stoğa dokunulmadan önce onay isteyin"
 
-#: src/Admin/SettingsPage.php:702
+#: src/Admin/SettingsPage.php:761
 msgid "Line"
 msgstr "Tutar"
 
-#: src/Admin/SettingsPage.php:567 src/Admin/SettingsPage.php:640
+#: src/Admin/SettingsPage.php:626 src/Admin/SettingsPage.php:699
 msgid "Linen Shirt — L"
 msgstr "Keten Gömlek — L"
 
-#: src/Admin/SettingsPage.php:561 src/Admin/SettingsPage.php:634 src/Admin/SettingsPage.php:709
+#: src/Admin/SettingsPage.php:620 src/Admin/SettingsPage.php:693 src/Admin/SettingsPage.php:768
 msgid "Linen Shirt — M"
 msgstr "Keten Gömlek — M"
 
-#: src/Admin/SettingsPage.php:762
+#: src/Admin/SettingsPage.php:821
 msgid "Margin < 30%"
 msgstr "Kâr marjı < %30"
 
-#: src/Admin/SettingsPage.php:918
+#: src/Admin/SettingsPage.php:977
 msgid "Market group"
 msgstr "Pazar grubu"
 
-#: src/Admin/SettingsPage.php:1037
+#: src/Admin/SettingsPage.php:1096
 msgid "No. Install what you need today; the licence already covers the rest, so adding one later costs nothing and needs no new key."
 msgstr "Hayır. Bugün ihtiyacınız olanı kurun; lisans geri kalanını zaten kapsıyor, bu yüzden sonradan bir tane eklemek ne ücret ne de yeni bir anahtar gerektirir."
 
-#: src/Admin/SettingsPage.php:1050
+#: src/Admin/SettingsPage.php:1109
 msgid "Nothing is deleted and nothing is taken away from your data. The Pro features lock and the free plugins keep running, exactly as they do today."
 msgstr "Hiçbir şey silinmez ve verinizden hiçbir şey alınmaz. Pro özellikler kilitlenir, ücretsiz eklentiler bugün olduğu gibi çalışmayı sürdürür."
 
-#: src/Admin/SettingsPage.php:587
+#: src/Admin/SettingsPage.php:646
 msgid "Nothing touches live stock until you apply — and the apply writes a restore point first."
 msgstr "Siz uygulayana kadar canlı stoğa hiçbir şey dokunmaz — ve uygulama önce bir geri yükleme noktası yazar."
 
-#: src/Admin/SettingsPage.php:767
+#: src/Admin/SettingsPage.php:826
 msgid "Now"
 msgstr "Şimdi"
 
-#: src/Admin/SettingsPage.php:761
+#: src/Admin/SettingsPage.php:820
 msgid "On sale"
 msgstr "İndirimde"
 
-#: src/Admin/SettingsPage.php:930
+#: src/Admin/SettingsPage.php:989
 msgid "One catalogue, four audiences — consistent on the storefront, the Store API, REST and GraphQL."
 msgstr "Tek katalog, dört kitle — vitrinde, Store API’de, REST’te ve GraphQL’de tutarlı."
 
-#: src/Admin/SettingsPage.php:1022
+#: src/Admin/SettingsPage.php:1081
 msgid "One checkout for the whole Suite, not six."
 msgstr "Altı ayrı ödeme değil, tüm Store Suite için tek ödeme."
 
-#: src/Admin/SettingsPage.php:1025
+#: src/Admin/SettingsPage.php:1084
 msgid "One key arrives"
 msgstr "Tek anahtar gelir"
 
-#: src/Admin/SettingsPage.php:969
+#: src/Admin/SettingsPage.php:1028
 msgid "One key does all of it"
 msgstr "Tek anahtar hepsini açar"
 
-#: src/Admin/SettingsPage.php:1008
+#: src/Admin/SettingsPage.php:1067
 msgid "One licence key activates them all"
 msgstr "Tek lisans anahtarı hepsini etkinleştirir"
 
-#: src/Admin/SettingsPage.php:726
+#: src/Admin/SettingsPage.php:785
 msgid "One sale, two tenders, each recorded separately — and it lands as an ordinary WooCommerce order."
 msgstr "Tek satış, iki ödeme türü, her biri ayrı kaydedilir — ve sıradan bir WooCommerce siparişi olarak düşer."
 
-#: src/Admin/SettingsPage.php:1058
+#: src/Admin/SettingsPage.php:1117
 msgid "One shop, one back office, one key"
 msgstr "Tek mağaza, tek arka ofis, tek anahtar"
 
-#: src/Admin/SettingsPage.php:438
+#: src/Admin/SettingsPage.php:497
 msgid "One, five or twenty sites — every plan carries every Pro feature."
 msgstr "Bir, beş veya yirmi site — her plan tüm Pro özellikleri taşır."
 
-#: src/Admin/SettingsPage.php:669
+#: src/Admin/SettingsPage.php:728
 msgid "Order from suppliers, receive the goods, and know what each item really cost."
 msgstr "Tedarikçilerden sipariş verin, malı teslim alın ve her kalemin gerçekte kaça mal olduğunu bilin."
 
-#: src/Admin/SettingsPage.php:628
+#: src/Admin/SettingsPage.php:687
 msgid "Ordered"
 msgstr "Sipariş edildi"
 
-#: src/Admin/SettingsPage.php:621
+#: src/Admin/SettingsPage.php:680
 msgid "Partially received"
 msgstr "Kısmen geldi"
 
-#: src/Admin/SettingsPage.php:1030
+#: src/Admin/SettingsPage.php:1089
 msgid "Paste it into any Suite plugin. The others pick it up on their own."
 msgstr "Herhangi bir Store Suite eklentisine yapıştırın. Diğerleri kendiliğinden alır."
 
-#: src/Admin/SettingsPage.php:442
+#: src/Admin/SettingsPage.php:501
 msgid "Paste the key into this screen. Your settings, your hidden prices and every quote you have already taken carry over untouched."
 msgstr "Anahtarı bu ekrana yapıştırın. Ayarlarınız, gizlediğiniz fiyatlar ve şimdiye kadar aldığınız her teklif olduğu gibi taşınır."
 
-#: src/Admin/SettingsPage.php:437
+#: src/Admin/SettingsPage.php:496
 msgid "Pick your licence"
 msgstr "Lisansınızı seçin"
 
-#: src/Admin/SettingsPage.php:810
+#: src/Admin/SettingsPage.php:869
 msgid "Price straight from cost and a target margin with charm endings, then save the recipe and re-run it"
 msgstr "Maliyet ve hedef kâr marjından, cazip fiyat sonlarıyla doğrudan fiyatlandırın; sonra tarifi kaydedip yeniden çalıştırın"
 
-#: src/Admin/SettingsPage.php:893
+#: src/Admin/SettingsPage.php:952
 msgid "Product page — who sees what"
 msgstr "Ürün sayfası — kim neyi görüyor"
 
-#: src/Admin/SettingsPage.php:1009
+#: src/Admin/SettingsPage.php:1068
 msgid "Products added to the Suite later included"
 msgstr "Store Suite’e sonradan eklenen ürünler dâhil"
 
-#: src/Admin/SettingsPage.php:875
+#: src/Admin/SettingsPage.php:934
 msgid "Products flow in on their own: add a new colour and its page appears, filled and indexable"
 msgstr "Ürünler kendiliğinden akar: yeni bir renk ekleyin, sayfası dolu ve dizine eklenebilir hâlde belirsin"
 
-#: src/Admin/SettingsPage.php:618
+#: src/Admin/SettingsPage.php:677
 msgid "Purchase order PO-1042 — Anadolu Tekstil"
 msgstr "Satın alma siparişi PO-1042 — Anadolu Tekstil"
 
-#: src/Admin/SettingsPage.php:1033
+#: src/Admin/SettingsPage.php:1092
 msgid "Questions about the Suite"
 msgstr "Store Suite hakkında sorular"
 
-#: src/Admin/SettingsPage.php:947
+#: src/Admin/SettingsPage.php:1006
 msgid "Quotes expire on the date you set, with a reminder 48 hours before, so no deal dies of silence"
 msgstr "Teklifler belirlediğiniz tarihte sona erer, 48 saat önce hatırlatma gider; böylece hiçbir iş sessizlikten ölmez"
 
-#: src/Admin/SettingsPage.php:898
+#: src/Admin/SettingsPage.php:957
 msgid "Quotes on"
 msgstr "Teklifler açık"
 
-#: src/Admin/SettingsPage.php:676
+#: src/Admin/SettingsPage.php:735
 msgid "Receive a delivery with your phone camera: no scanner, no app, and no frame ever leaves the device"
 msgstr "Teslimatı telefon kameranızla alın: el terminali yok, uygulama yok ve hiçbir kare cihazdan çıkmaz"
 
-#: src/Admin/SettingsPage.php:629
+#: src/Admin/SettingsPage.php:688
 msgid "Received"
 msgstr "Gelen"
 
-#: src/Admin/SettingsPage.php:777
+#: src/Admin/SettingsPage.php:836
 msgid "Red / M"
 msgstr "Kırmızı / M"
 
-#: src/Admin/SettingsPage.php:772
+#: src/Admin/SettingsPage.php:831
 msgid "Red / S"
 msgstr "Kırmızı / S"
 
-#: src/Admin/SettingsPage.php:840
+#: src/Admin/SettingsPage.php:899
 msgid "Red Dresses"
 msgstr "Kırmızı Elbiseler"
 
-#: src/Admin/SettingsPage.php:845
+#: src/Admin/SettingsPage.php:904
 msgid "Red Midi Dresses"
 msgstr "Kırmızı Midi Elbiseler"
 
-#: src/Admin/SettingsPage.php:850
+#: src/Admin/SettingsPage.php:909
 msgid "Red Summer Dresses"
 msgstr "Kırmızı Yazlık Elbiseler"
 
-#: src/Admin/SettingsPage.php:855
+#: src/Admin/SettingsPage.php:914
 msgid "Red XL Dresses"
 msgstr "Kırmızı XL Elbiseler"
 
-#: src/Admin/SettingsPage.php:913
+#: src/Admin/SettingsPage.php:972
 msgid "Retail customer"
 msgstr "Perakende müşteri"
 
-#: src/Admin/SettingsPage.php:825
+#: src/Admin/SettingsPage.php:884
 msgid "Rule → generated pages"
 msgstr "Kural → üretilen sayfalar"
 
-#: src/Admin/SettingsPage.php:600
+#: src/Admin/SettingsPage.php:659
 msgid "Scan a product at the shelf, see the live per-variant breakdown, and fix a wrong quantity on the spot — audit-logged"
 msgstr "Rafta bir ürünü okutun, varyant bazında canlı dökümü görün ve yanlış miktarı yerinde düzeltin — denetim kaydıyla"
 
-#: src/Admin/SettingsPage.php:696
+#: src/Admin/SettingsPage.php:755
 msgid "Scanning"
 msgstr "Okutuluyor"
 
-#: src/Admin/SettingsPage.php:609 src/Admin/SettingsPage.php:682 src/Admin/SettingsPage.php:748
-#: src/Admin/SettingsPage.php:816 src/Admin/SettingsPage.php:884 src/Admin/SettingsPage.php:953
+#: src/Admin/SettingsPage.php:668 src/Admin/SettingsPage.php:741 src/Admin/SettingsPage.php:807
+#: src/Admin/SettingsPage.php:875 src/Admin/SettingsPage.php:943 src/Admin/SettingsPage.php:1012
 msgid "See the full page"
 msgstr "Ürün sayfasını görün"
 
-#: src/Admin/SettingsPage.php:674
+#: src/Admin/SettingsPage.php:733
 msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck"
 msgstr "Her açık siparişte ürün bazında hâlâ neyin beklediğini görün; böylece yolda olan bir şeyi yeniden satın almazsınız"
 
-#: src/Admin/SettingsPage.php:903
+#: src/Admin/SettingsPage.php:962
 msgid "Sees"
 msgstr "Gördüğü"
 
-#: src/Admin/SettingsPage.php:735
+#: src/Admin/SettingsPage.php:794
 msgid "Sell at the counter on the same products, stock and orders as your shop."
 msgstr "Kasada, mağazanızla aynı ürünler, stok ve siparişler üzerinden satış yapın."
 
-#: src/Admin/SettingsPage.php:944
+#: src/Admin/SettingsPage.php:1003
 msgid "Set line prices in WooCommerce’s own editor, pick an expiry and send — the customer accepts from a secure link and it becomes a payable order"
 msgstr "Satır fiyatlarını WooCommerce’in kendi düzenleyicisinde belirleyin, bir son tarih seçip gönderin — müşteri güvenli bir bağlantıdan kabul eder ve teklif ödenebilir bir siparişe dönüşür"
 
-#: src/Admin/SettingsPage.php:738
+#: src/Admin/SettingsPage.php:797
 msgid "Settle one sale with several tenders, each recorded separately instead of forced into a single box"
 msgstr "Tek satışı birkaç ödeme türüyle kapatın; her biri tek bir kutuya sıkıştırılmak yerine ayrı kaydedilir"
 
-#: src/Admin/SettingsPage.php:872
+#: src/Admin/SettingsPage.php:931
 msgid "Shoppers do not search “dresses”. They search “red xl dress” and “beige summer dress”. Those long-tail queries convert — and building a page for each of them by hand is impossible."
 msgstr "Alıcılar “elbise” aramaz. “kırmızı xl elbise” ve “bej yazlık elbise” arar. Bu uzun kuyruklu aramalar satışa dönüşür — ve her biri için elle sayfa kurmak imkânsızdır."
 
-#: src/Admin/SettingsPage.php:679
+#: src/Admin/SettingsPage.php:738
 msgid "Shops that buy to resell and need a cost they can defend."
 msgstr "Satmak için satın alan ve savunabileceği bir maliyete ihtiyaç duyan mağazalar."
 
-#: src/Admin/SettingsPage.php:606
+#: src/Admin/SettingsPage.php:665
 msgid "Shops whose stock number has stopped matching the shelf."
 msgstr "Stok sayısı rafla örtüşmeyi bırakmış mağazalar."
 
-#: src/Admin/SettingsPage.php:1000
+#: src/Admin/SettingsPage.php:1059
 msgid "Single-site prices. The 5-site and 20-site tiers of each plugin work the same way — ask and we will quote the Suite at your tier."
 msgstr "Tek site fiyatlarıdır. Her eklentinin 5 ve 20 siteli kademeleri de aynı şekilde çalışır — yazın, Store Suite’i kendi kademenizde fiyatlayalım."
 
-#: src/Admin/SettingsPage.php:1060
+#: src/Admin/SettingsPage.php:1119
 msgid "Six plugins that already know your WooCommerce data, for %s a year."
 msgstr "WooCommerce verinizi zaten bilen altı eklenti, yılda %s."
 
-#: src/Admin/SettingsPage.php:516
+#: src/Admin/SettingsPage.php:575
 msgid "Six plugins. One licence key."
 msgstr "Altı eklenti. Tek lisans anahtarı."
 
-#: src/Admin/SettingsPage.php:538
+#: src/Admin/SettingsPage.php:597
 msgid "Six separate plugins. Install the ones you need, when you need them — the licence already covers all of them."
 msgstr "Altı ayrı eklenti. İhtiyacınız olanı, ihtiyacınız olduğunda kurun — lisans hepsini zaten kapsıyor."
 
-#: src/Admin/SettingsPage.php:941
+#: src/Admin/SettingsPage.php:1000
 msgid "Some catalogues should not show one price to everyone — trade pricing, project work, anything negotiated. The difficulty is doing it without breaking the shop for the customers who should see a price."
 msgstr "Bazı kataloglar herkese tek fiyat göstermemeli — bayi fiyatı, proje işi, pazarlığa açık ne varsa. Zor olan, bunu fiyatı görmesi gereken müşteriler için mağazayı bozmadan yapmaktır."
 
-#: src/Admin/SettingsPage.php:599
+#: src/Admin/SettingsPage.php:658
 msgid "Stock Pulse: total units and value, what is selling, what is about to run out, and what has sat still for months"
 msgstr "Stok Nabzı: toplam adet ve değer, ne satıyor, ne bitmek üzere ve aylardır ne kıpırdamıyor"
 
-#: src/Admin/SettingsPage.php:675
+#: src/Admin/SettingsPage.php:734
 msgid "Stock value at cost, spend by supplier and the value still on order — numbers you would otherwise rebuild by hand"
 msgstr "Maliyetle stok değeri, tedarikçi bazında harcama ve hâlâ siparişte olan değer — yoksa elle yeniden kuracağınız sayılar"
 
-#: src/Admin/SettingsPage.php:545
+#: src/Admin/SettingsPage.php:604
 msgid "Stocktake — Session #48"
 msgstr "Stocktake — Sayım #48"
 
-#: src/Admin/SettingsPage.php:994 src/Admin/SettingsPage.php:1003
+#: src/Admin/SettingsPage.php:1053 src/Admin/SettingsPage.php:1062
 msgid "Store Suite"
 msgstr "Store Suite"
 
-#: src/Admin/SettingsPage.php:555
+#: src/Admin/SettingsPage.php:614
 msgid "System"
 msgstr "Sistem"
 
-#: src/Admin/SettingsPage.php:1046
+#: src/Admin/SettingsPage.php:1105
 msgid "The %s tier is one site, the same as each plugin’s single-site tier. Larger tiers exist; ask and we will quote them."
 msgstr "%s kademesi tek sitedir; her eklentinin tek site kademesiyle aynıdır. Daha büyük kademeler de var; yazın, fiyatlayalım."
 
-#: src/Admin/SettingsPage.php:973
+#: src/Admin/SettingsPage.php:1032
 msgid "The arithmetic"
 msgstr "Hesap"
 
-#: src/Admin/SettingsPage.php:517
+#: src/Admin/SettingsPage.php:576
 msgid "The back office of a real shop is not one job. Counting, purchasing, the till, variations, categories and quotes are six of them, and every Eren Labs plugin does exactly one. The Suite is all six for less than half the price of four."
 msgstr "Gerçek bir mağazanın arka ofisi tek bir iş değildir. Sayım, satın alma, kasa, varyasyonlar, kategoriler ve teklifler bunlardan altısıdır ve her Eren Labs eklentisi tam olarak birini yapar. Store Suite, altısının tamamını dördünün yarısından az fiyata verir."
 
-#: src/Admin/SettingsPage.php:1026
+#: src/Admin/SettingsPage.php:1085
 msgid "The same licence key covers every product in the bundle."
 msgstr "Aynı lisans anahtarı paketteki her ürünü kapsar."
 
-#: src/Admin/SettingsPage.php:877
+#: src/Admin/SettingsPage.php:936
 msgid "The template composer shows a live example and the exact page count before you commit"
 msgstr "Şablon düzenleyici, siz onaylamadan önce canlı bir örnek ve tam sayfa sayısını gösterir"
 
-#: src/Admin/SettingsPage.php:966
+#: src/Admin/SettingsPage.php:1025
 msgid "They are six separate plugins, not one big one. Activate the rest the day you need them — the licence already covers them."
 msgstr "Bunlar tek bir büyük eklenti değil, altı ayrı eklentidir. Geri kalanını ihtiyacınız olduğu gün etkinleştirin — lisans onları zaten kapsıyor."
 
-#: src/Admin/SettingsPage.php:961
+#: src/Admin/SettingsPage.php:1020
 msgid "They run on your own shop data"
 msgstr "Kendi mağaza verinizin üzerinde çalışırlar"
 
-#: src/Admin/SettingsPage.php:691
+#: src/Admin/SettingsPage.php:750
 msgid "Till — Register 1"
 msgstr "Satış ekranı — 1. Kasa"
 
-#: src/Admin/SettingsPage.php:950
+#: src/Admin/SettingsPage.php:1009
 msgid "Trade, B2B, and anything priced per deal."
 msgstr "Bayi, B2B ve anlaşma başına fiyatlanan her şey."
 
-#: src/Admin/SettingsPage.php:871
+#: src/Admin/SettingsPage.php:930
 msgid "Turn one category into hundreds of self-updating landing pages."
 msgstr "Tek bir kategoriyi kendi kendini güncelleyen yüzlerce açılış sayfasına dönüştürün."
 
-#: src/Admin/SettingsPage.php:673
+#: src/Admin/SettingsPage.php:732
 msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier"
 msgstr "Yeniden sipariş listesini tek tıkla, tedarikçiye göre gruplanmış taslak satın alma siparişlerine dönüştürün"
 
-#: src/Admin/SettingsPage.php:830
+#: src/Admin/SettingsPage.php:889
 msgid "Type is Dress"
 msgstr "Tür: Elbise"
 
-#: src/Admin/SettingsPage.php:808
+#: src/Admin/SettingsPage.php:867
 msgid "Undo restores a field only if its current value still matches what the run wrote — verified with a hash"
 msgstr "Geri alma bir alanı yalnızca mevcut değeri çalışmanın yazdığıyla hâlâ eşleşiyorsa geri yükler — bir özetle doğrulanır"
 
-#: src/Admin/SettingsPage.php:630
+#: src/Admin/SettingsPage.php:689
 msgid "Unit cost"
 msgstr "Birim maliyet"
 
-#: src/Admin/SettingsPage.php:434
+#: src/Admin/SettingsPage.php:493
 msgid "Upgrading takes a minute"
 msgstr "Yükseltmek bir dakika sürer"
 
-#: src/Admin/SettingsPage.php:766
+#: src/Admin/SettingsPage.php:825
 msgid "Variation"
 msgstr "Varyasyon"
 
-#: src/Admin/SettingsPage.php:694
+#: src/Admin/SettingsPage.php:753
 msgid "Walk-in"
 msgstr "Gelen müşteri"
 
-#: src/Admin/SettingsPage.php:672
+#: src/Admin/SettingsPage.php:731
 msgid "Weighted-average cost that blends what you already hold with what just arrived — the number an honest margin needs"
 msgstr "Elinizdekiyle yeni geleni harmanlayan ağırlıklı ortalama maliyet — dürüst bir kâr marjının ihtiyaç duyduğu sayı"
 
-#: src/Admin/SettingsPage.php:1049
+#: src/Admin/SettingsPage.php:1108
 msgid "What happens when the licence expires?"
 msgstr "Lisans sona erdiğinde ne olur?"
 
-#: src/Admin/SettingsPage.php:537
+#: src/Admin/SettingsPage.php:596
 msgid "What you get"
 msgstr "Neler alıyorsunuz"
 
-#: src/Admin/SettingsPage.php:923
+#: src/Admin/SettingsPage.php:982
 msgid "Wholesale group"
 msgstr "Toptan grubu"
 
-#: src/Admin/SettingsPage.php:1053
+#: src/Admin/SettingsPage.php:1112
 msgid "Will products added to the Suite later be included?"
 msgstr "Store Suite’e sonradan eklenen ürünler dâhil olacak mı?"
 
-#: src/Admin/SettingsPage.php:579 src/Admin/SettingsPage.php:652
+#: src/Admin/SettingsPage.php:638 src/Admin/SettingsPage.php:711
 msgid "Wool Scarf"
 msgstr "Yün Atkı"
 
-#: src/Admin/SettingsPage.php:1041
+#: src/Admin/SettingsPage.php:1100
 msgid "Write to us before you buy the Suite and we will sort out what you already paid — the bundle checkout on its own cannot see your existing licence."
 msgstr "Store Suite’i almadan önce bize yazın, ödediğinizi mahsup edelim — paket ödemesi tek başına mevcut lisansınızı göremez."
 
-#: src/Admin/SettingsPage.php:1054
+#: src/Admin/SettingsPage.php:1113
 msgid "Yes. The bundle is sold as a membership, so a plugin added to it after you buy becomes available to you at no extra cost."
 msgstr "Evet. Paket bir üyelik olarak satılır; bu yüzden siz aldıktan sonra pakete eklenen bir eklenti size ek ücret olmadan açılır."
 
-#: src/Admin/SettingsPage.php:996
+#: src/Admin/SettingsPage.php:1055
 msgid "You keep"
 msgstr "Cebinizde kalan"
 
-#: src/Admin/SettingsPage.php:548
+#: src/Admin/SettingsPage.php:607
 msgid "Zone A"
 msgstr "A Bölgesi"
 
-#: src/Admin/SettingsPage.php:842 src/Admin/SettingsPage.php:847 src/Admin/SettingsPage.php:852
+#: src/Admin/SettingsPage.php:901 src/Admin/SettingsPage.php:906 src/Admin/SettingsPage.php:911
 msgid "indexable"
 msgstr "dizine eklenebilir"
 
-#: src/Admin/SettingsPage.php:1005
+#: src/Admin/SettingsPage.php:1064
 msgid "per year, one site"
 msgstr "yıllık, tek site"
 
-#: src/Admin/SettingsPage.php:789 src/Admin/SettingsPage.php:857
+#: src/Admin/SettingsPage.php:848 src/Admin/SettingsPage.php:916
 msgid "skipped"
 msgstr "atlandı"
 
-#: src/Admin/SettingsPage.php:909
+#: src/Admin/SettingsPage.php:968
 msgid "•••••"
 msgstr "•••••"
 
@@ -2137,8 +2113,8 @@ msgstr "Bir daha sorma"
 msgid "Quote requests are not available for this product."
 msgstr "Bu ürün için teklif talebi alınamıyor."
 
-#: src/Admin/SettingsPage.php:606 src/Admin/SettingsPage.php:679 src/Admin/SettingsPage.php:745
-#: src/Admin/SettingsPage.php:813 src/Admin/SettingsPage.php:881 src/Admin/SettingsPage.php:950
+#: src/Admin/SettingsPage.php:665 src/Admin/SettingsPage.php:738 src/Admin/SettingsPage.php:804
+#: src/Admin/SettingsPage.php:872 src/Admin/SettingsPage.php:940 src/Admin/SettingsPage.php:1009
 msgid "Best for"
 msgstr "Şunlar için ideal:"
 
@@ -2151,7 +2127,7 @@ msgid "Contact support"
 msgstr "Desteğe ulaşın"
 
 #. translators: %s: email address
-#: src/Admin/SettingsPage.php:221
+#: src/Admin/SettingsPage.php:280
 msgid "The notification email you typed is not a valid address, so it was not saved. Requests still go to %s."
 msgstr "Yazdığınız bildirim e-postası geçerli bir adres değil, bu yüzden kaydedilmedi. Talepler hâlâ %s adresine gidiyor."
 
@@ -2188,6 +2164,43 @@ msgstr "Mesajınız çok uzun — lütfen en fazla %d karakter kullanın."
 msgid "The WooCommerce REST API (wc/v3 and wc/v2) is your own back-office API, not a storefront. A caller who can edit products and signs in with a Read/Write or Write API key, an application password or their own login — you, your staff, your stock or accounting software — gets real prices, so those tools keep working. A Read-only API key gets blank price fields whoever it belongs to, and so does any key or login of a user who is not allowed to edit products; neither can filter or sort the list by price. To blank prices for every caller, a developer can return false from the priceveil_for_woocommerce_rest_prices_for_staff filter. The public Store API that themes use never returns a hidden price."
 msgstr "WooCommerce REST API (wc/v3 ve wc/v2) bir vitrin değil, kendi arka ofis API'nizdir. Ürünleri düzenleyebilen ve Okuma/Yazma ya da Yazma yetkili bir API anahtarıyla, bir uygulama parolasıyla veya kendi oturumuyla bağlanan çağıran — siz, ekibiniz, stok veya muhasebe yazılımınız — gerçek fiyatları alır; böylece bu araçlar çalışmaya devam eder. Yalnızca Okuma yetkili bir API anahtarı, kime ait olursa olsun boş fiyat alanları alır; ürünleri düzenleme yetkisi olmayan bir kullanıcının anahtarı veya hesabı da öyle. İkisi de listeyi fiyata göre filtreleyemez ya da sıralayamaz. Fiyatları her çağıran için boşaltmak isterseniz, bir geliştirici priceveil_for_woocommerce_rest_prices_for_staff filtresinden false döndürebilir. Temaların kullandığı herkese açık Store API ise gizli bir fiyatı asla döndürmez."
 
-#: src/Health/Scanner.php:45
+#: src/Health/Scanner.php:50
 msgid "WooCommerce REST API (wc/v3, wc/v2): product and variation price fields, for every read-only API key and every caller who is not allowed to edit products."
 msgstr "WooCommerce REST API (wc/v3, wc/v2): yalnızca okuma yetkili her API anahtarı ve ürünleri düzenleme yetkisi olmayan her çağıran için ürün ve varyasyon fiyat alanları."
+
+#: src/Admin/HelpPage.php:80
+msgid "Price hiding and catalog mode switch ON immediately for the whole catalog: prices disappear from the storefront and every machine-readable surface, add-to-cart buttons are removed, and a \"Request a quote\" button with a form appears on product pages. Every switch lives under PriceVeil → Settings."
+msgstr "Fiyat gizleme ve katalog modu, tüm katalog için hemen AÇILIR: fiyatlar mağazadan ve makine tarafından okunabilir her yüzeyden kaybolur, sepete ekle düğmeleri kaldırılır ve ürün sayfalarında formuyla birlikte bir \"Teklif iste\" düğmesi görünür. Her anahtar PriceVeil → Ayarlar altında yer alır."
+
+#: src/Admin/HelpPage.php:84
+msgid "PriceVeil → Settings → \"Hidden price label\". The quote button text is configurable on the same screen. Both are translatable strings, so multilingual plugins can translate them too."
+msgstr "PriceVeil → Ayarlar → \"Gizli fiyat etiketi\". Teklif düğmesi metni aynı ekranda yapılandırılabilir. Her ikisi de çevrilebilir dizelerdir, bu nedenle çok dilli eklentiler de bunları çevirebilir."
+
+#: src/Engine/PriceHider.php:145
+msgid "Sale"
+msgstr "İndirim"
+
+#. translators: %d: number of items in the cart.
+#: src/Engine/CartHider.php:89
+msgid "Number of items in the cart: %d"
+msgstr "Sepetteki ürün sayısı: %d"
+
+#: src/Engine/StoreApiHider.php:147
+msgid "The order total changed while you were checking out. Please review your order and place it again."
+msgstr "Siz ödeme yaparken sipariş toplamı değişti. Lütfen siparişinizi gözden geçirip yeniden verin."
+
+#: src/Admin/SettingsPage.php:90
+msgid "PriceVeil is on: prices are hidden and buying is off for everyone who visits your shop. Customers can ask for a quote instead."
+msgstr "PriceVeil açık: mağazanızı ziyaret eden herkes için fiyatlar gizli ve satın alma kapalı. Müşteriler bunun yerine teklif isteyebilir."
+
+#: src/Admin/SettingsPage.php:92
+msgid "Change this"
+msgstr "Bunu değiştir"
+
+#: src/Admin/SettingsPage.php:94
+msgid "Dismiss"
+msgstr "Kapat"
+
+#: src/Health/Scanner.php:49
+msgid "Link previews (Open Graph tags), sale badges, product grid blocks, and the catalog WooCommerce offers to AI assistants."
+msgstr "Bağlantı önizlemeleri (Open Graph etiketleri), indirim rozetleri, ürün ızgarası blokları ve WooCommerce’in yapay zekâ asistanlarına sunduğu katalog."

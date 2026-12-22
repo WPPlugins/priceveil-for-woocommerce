@@ -1,11 +1,11 @@
-=== PriceVeil – Request a Quote, Hide Price & Wholesale Pricing for WooCommerce ===
+=== PriceVeil – Request a Quote (RFQ), Hide Price & Wholesale Pricing for WooCommerce ===
 Contributors: erenlabs
-Tags: request a quote, wholesale pricing, b2b ecommerce, call for price, catalog mode
+Tags: request a quote, hide price, rfq, wholesale pricing, catalog mode
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,7 +87,7 @@ Hide prices for everyone, or for guests only so logged-in customers can see pric
 
 1. Upload the `priceveil-for-woocommerce` folder to `/wp-content/plugins/`, or install it through the WordPress Plugins screen.
 2. Activate the plugin. WooCommerce must be installed and active.
-3. Prices are hidden immediately. Fine-tune everything under **WooCommerce → PriceVeil**.
+3. Prices are hidden immediately. Fine-tune everything under **PriceVeil → Settings**.
 
 == Frequently Asked Questions ==
 
@@ -109,6 +109,14 @@ most plugins of this kind is where the hiding happens: the number is gone from
 the Store API, the JSON-LD schema and GraphQL as well as the visible label — and
 from the REST API for anyone who is not shop staff, and for any read-only API key — so a block theme or a feed
 cannot quietly reveal it.
+
+= Is this an RFQ plugin? Can customers send a product inquiry? =
+
+Yes. RFQ means request for quotation, and that is what the button does: the
+customer opens a form on the product, says how many they need and sends it. Some
+shops call it a product inquiry or an enquiry form; you choose the button text.
+It suits dealer prices and made-to-order goods, where the answer depends on who
+is asking. Each request is about one product and arrives as a Quote Request order.
 
 = Can I hide the add to cart button too, and show prices only to logged-in customers? =
 
@@ -154,6 +162,20 @@ Product feed plugins (they export prices on purpose), custom theme code that cal
 
 == Changelog ==
 
+
+= 1.0.13 =
+* Fixed: WooCommerce 11.4 prints a price in several new places without asking whether it may, and a hidden price could be read there. Closed: the price tags in a page's link preview (Open Graph), the add-to-cart button of the product grid blocks, the subtotal of the Mini-Cart block and its drawer, the "you save" amount on a sale badge, and the price in the label a screen reader reads out for a grouped set.
+* Fixed: the catalogue, cart and checkout WooCommerce offers to AI shopping assistants (UCP) gave out hidden prices, and could be asked which products cost more than a given amount. Hidden products are still found there; their amounts are left empty.
+* Fixed: with prices hidden but buying allowed, the block checkout answered a wrong expected total with the right one. It now asks the customer to review the order.
+* Fixed: a Read-only REST API key still got prices from the old wc/v1 products and from the product reports in WooCommerce Analytics. They are now blank there too, as they already were in wc/v3.
+* Fixed: your own tools are told the truth again. The catalogue file WooCommerce writes for its point-of-sale app came out without prices, and wc/v3 told your staff that a hidden product cannot be bought.
+* Fixed: in catalog mode, a grouped product built with the "Add to Cart with Options" block still showed an "Add to cart" button.
+* Fixed: when only some products are hidden (Pro targeting), wishlists and the CURCY currency switcher lost the prices of the others as well.
+* Fixed (Pro): with targeting, a grouped product whose own price is on show gave away the price of a hidden product in it, in its price range and to the price filter. Its range is now hidden while any product in it is.
+* Fixed (Pro): `wp priceveil selftest` reported the price range of the products you sell openly as a leak.
+* New: after the first activation, a notice in the admin says that prices are now hidden and buying is off, with a button to change it. The Plugins screen has a Settings link.
+* Improved: `wp priceveil selftest` also opens the pages of up to ten hidden products as a visitor, prints a product grid and the Mini-Cart, and searches them for the price itself, so it can catch places nobody has listed yet.
+* Fixed: the help page and the readme pointed to "WooCommerce -> PriceVeil"; the settings are under PriceVeil -> Settings.
 
 = 1.0.12 =
 * Fixed: the translations that ship with the plugin, free and Pro, did not load on WordPress 6.4, so its screens stayed in English there. They now load on every supported WordPress version.

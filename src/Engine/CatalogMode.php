@@ -46,6 +46,31 @@ final class CatalogMode {
 		// up. The block path above asks for the type action directly, so a type
 		// first met on a product page (guard_product_type) would be too late there.
 		add_action( 'init', array( $this, 'guard_registered_types' ), 99 );
+		add_filter( 'render_block_woocommerce/product-button', array( $this, 'drop_form_button' ), 9999, 3 );
+	}
+
+	/**
+	 * The newer add-to-cart form is built from blocks and has a button block of
+	 * its own. WooCommerce leaves that button out for a product that cannot be
+	 * bought, but never asks the question for a grouped product: a hidden set
+	 * listed its items with "Request a quote" and ended in "Add to cart".
+	 *
+	 * @param mixed $html     Rendered button block.
+	 * @param mixed $block    Parsed block (unused).
+	 * @param mixed $instance Block instance, which knows the product and the form.
+	 * @return mixed
+	 */
+	public function drop_form_button( $html, $block = array(), $instance = null ) {
+		$context = $instance instanceof \WP_Block ? (array) $instance->context : array();
+		if ( empty( $context['woocommerce/isDescendantOfAddToCartWithOptions'] ) || ! $this->gate->catalog_active() ) {
+			return $html;
+		}
+		$product = ! empty( $context['postId'] ) ? wc_get_product( (int) $context['postId'] ) : ( $GLOBALS['product'] ?? null );
+		if ( ! $product instanceof \WC_Product ) {
+			return $html;
+		}
+		$parent = (int) $product->get_parent_id();
+		return $this->gate->hides_product( $parent > 0 ? $parent : (int) $product->get_id() ) ? '' : $html;
 	}
 
 	public function guard_registered_types(): void {
@@ -138,7 +163,10 @@ final class CatalogMode {
 	 * @return bool
 	 */
 	public function not_purchasable( $purchasable, $product = null ) {
-		if ( ! $this->gate->catalog_active() ) {
+		// The shop's own tools on wc/v3 see real prices (Gate::legacy_rest_active()),
+		// and with them the product's own answer: told "not for sale", the phone
+		// app and the till leave out every product of the catalogue.
+		if ( ! $this->gate->catalog_active() || PriceQuery::serves_staff_rest() ) {
 			return $purchasable;
 		}
 		if ( $product instanceof \WC_Product ) {

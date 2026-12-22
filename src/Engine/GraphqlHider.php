@@ -81,7 +81,7 @@ final class GraphqlHider {
 			return $result;
 		}
 		// Narrow per product, like every other price surface. Rule targeting
-		// rides entirely on Gate::hides_product(), and the two machine-readable
+		// rides entirely on Gate::hides_price(), and the two machine-readable
 		// siblings ask it in one line; this one never did, so a merchant who
 		// targeted a single category got a headless storefront with no prices on
 		// the whole catalogue while REST and the Store API returned the real ones
@@ -89,7 +89,7 @@ final class GraphqlHider {
 		$qg_id = self::source_id( $source );
 		if ( $qg_id > 0 ) {
 			$qg_parent = (int) wp_get_post_parent_id( $qg_id );
-			if ( ! $this->gate->hides_product( $qg_parent > 0 ? $qg_parent : $qg_id ) ) {
+			if ( ! $this->gate->hides_price( $qg_parent > 0 ? $qg_parent : $qg_id ) ) {
 				return $result;
 			}
 		}

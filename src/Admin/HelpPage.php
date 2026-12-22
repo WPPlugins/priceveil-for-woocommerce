@@ -77,11 +77,11 @@ final class HelpPage {
 		$sections[ __( 'Getting started', 'priceveil-for-woocommerce' ) ] = array(
 			array(
 				__( 'What happens right after I activate the plugin?', 'priceveil-for-woocommerce' ),
-				__( 'Price hiding and catalog mode switch ON immediately for the whole catalog: prices disappear from the storefront and every machine-readable surface, add-to-cart buttons are removed, and a "Request a quote" button with a form appears on product pages. Every switch lives under WooCommerce → PriceVeil.', 'priceveil-for-woocommerce' ),
+				__( 'Price hiding and catalog mode switch ON immediately for the whole catalog: prices disappear from the storefront and every machine-readable surface, add-to-cart buttons are removed, and a "Request a quote" button with a form appears on product pages. Every switch lives under PriceVeil → Settings.', 'priceveil-for-woocommerce' ),
 			),
 			array(
 				__( 'How do I change the text shown instead of the price?', 'priceveil-for-woocommerce' ),
-				__( 'WooCommerce → PriceVeil → "Hidden price label". The quote button text is configurable on the same screen. Both are translatable strings, so multilingual plugins can translate them too.', 'priceveil-for-woocommerce' ),
+				__( 'PriceVeil → Settings → "Hidden price label". The quote button text is configurable on the same screen. Both are translatable strings, so multilingual plugins can translate them too.', 'priceveil-for-woocommerce' ),
 			),
 			array(
 				__( 'Can logged-in customers see prices while guests cannot?', 'priceveil-for-woocommerce' ),

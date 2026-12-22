@@ -51,6 +51,51 @@ final class CartHider {
 		// template with no filter of its own (cart-totals.php:80), so that branch
 		// has to be blanked at the source.
 		add_filter( 'woocommerce_cart_tax_totals', array( $this, 'blank_tax_totals' ), 9999 );
+		// The Mini-Cart block works its amount out for itself. Its drawer is made
+		// while the block is, and filled in before the block is handed out, so the
+		// part of the drawer that prints the amount is a moment of its own.
+		add_filter( 'render_block_woocommerce/mini-cart-footer-block', array( $this, 'mini_cart_block' ), 9999 );
+		add_filter( 'render_block_woocommerce/mini-cart', array( $this, 'mini_cart_block' ), 9999 );
+	}
+
+	/**
+	 * The Mini-Cart block writes the cart's subtotal into the page four times: the
+	 * amount beside the icon, the button's name for screen readers, the foot of
+	 * the drawer, and the state its script starts from. None passes a price filter.
+	 *
+	 * The state is emptied here, before WordPress fills the markup from it, and
+	 * the button is named by its item count alone — also in the template the
+	 * script renames it from, which would otherwise end in "Total price of".
+	 *
+	 * @param mixed $html Rendered block.
+	 * @return mixed
+	 */
+	public function mini_cart_block( $html ) {
+		// On the cart and checkout pages the block prints a placeholder without
+		// amounts, and its script does not run.
+		$live = false !== strpos( (string) $html, 'data-wp-interactive="woocommerce/mini-cart"' )
+			|| false !== strpos( (string) $html, 'woocommerce/mini-cart::state.formattedSubtotal' );
+		if ( ! $live || ! $this->gate->front_active() || ! $this->cart_has_hidden() ) {
+			return $html;
+		}
+		// WordPress 6.5. The block has carried this state only since it needed that
+		// version, so on an older one there is nothing to empty.
+		$state  = 'wp_interactivity_state';
+		$config = 'wp_interactivity_config';
+		if ( ! function_exists( $state ) || ! function_exists( $config ) ) {
+			return $html;
+		}
+		/* translators: %d: number of items in the cart */
+		$label = __( 'Number of items in the cart: %d', 'priceveil-for-woocommerce' );
+		$state(
+			'woocommerce/mini-cart',
+			array(
+				'formattedSubtotal' => '',
+				'buttonAriaLabel'   => sprintf( $label, WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0 ),
+			)
+		);
+		$config( 'woocommerce/mini-cart', array( 'buttonAriaLabelTemplate' => $label ) );
+		return $html;
 	}
 
 	/**
